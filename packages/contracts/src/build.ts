@@ -17,6 +17,8 @@ const key = z
   .regex(/^[A-Za-z0-9_:.-]+$/);
 const label = z.string().min(1).max(80);
 const count = (max: number) => z.number().int().min(0).max(max);
+/** The game's hero level cap (70 since decision 303), which skills, supports and auras follow. */
+const gemLevel = z.number().int().min(1).max(70);
 
 /** One line on an item: an implicit, an affix with its tier, a unique's line, a corruption. */
 export const AffixLine = z.object({
@@ -51,13 +53,13 @@ export const GearItem = z.object({
 export const SupportGem = z.object({
   id: key,
   name: label.optional(),
-  level: z.number().int().min(1).max(60),
+  level: gemLevel,
 });
 
 export const SkillGem = z.object({
   id: key,
   name: label.optional(),
-  level: z.number().int().min(1).max(60),
+  level: gemLevel,
   quality: count(40).optional(),
   /** The skill bar's slot, when it is on the bar. */
   slot: count(15).optional(),
@@ -67,7 +69,7 @@ export const SkillGem = z.object({
 export const Aura = z.object({
   id: key,
   name: label.optional(),
-  level: z.number().int().min(1).max(60),
+  level: gemLevel,
   reservedPercent: z.number().min(0).max(100).optional(),
 });
 

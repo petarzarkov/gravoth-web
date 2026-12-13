@@ -101,20 +101,20 @@ describe('BuildSnapshot', () => {
     ).toBe(false);
   });
 
-  test("takes the game's own ranges: gems and auras to 60, items to level 130", () => {
+  test("takes the game's own ranges: gems and auras to 70 (the level cap), items to level 130", () => {
     const skill = build.skills[0];
     const gear = build.gear[0];
     const ok = BuildSnapshot.safeParse({
       ...build,
       skills: [
-        { ...skill, level: 60, supports: [{ id: 'melee_phys', level: 60 }] },
+        { ...skill, level: 70, supports: [{ id: 'melee_phys', level: 70 }] },
       ],
       gear: [{ ...gear, itemLevel: 130 }],
-      auras: [{ id: 'anger', level: 60 }],
+      auras: [{ id: 'anger', level: 70 }],
     });
     expect(ok.success).toBe(true);
     expect(
-      BuildSnapshot.safeParse({ ...build, skills: [{ ...skill, level: 61 }] })
+      BuildSnapshot.safeParse({ ...build, skills: [{ ...skill, level: 71 }] })
         .success,
     ).toBe(false);
     expect(
