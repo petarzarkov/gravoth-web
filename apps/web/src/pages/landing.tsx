@@ -14,48 +14,52 @@ import { DISCORD_URL, PLAY_URL } from '../links.js';
 import { Link } from '../router.js';
 
 const SHOTS = [
-  ['v116-01-boss', 'A boss fight in the crypts'],
-  ['v116-02-pack', 'A marked pack charging'],
-  ['v116-03-hideout', 'The Hideout, every trader by the fire'],
-  ['v116-04-atlas', 'The atlas of the Old Kingdom'],
-  ['v116-05-pit', 'A floor of the Bone Pit'],
-  ['v116-06-talents', 'The talent tree'],
-  ['v116-07-character', 'The character sheet'],
-  ['v116-08-bag', 'The bag and the paper doll'],
+  ['v0150-01-act5-wyrm-road-fight', "Climb the dragon's mountain in Act V"],
+  ['v0150-02-boss-vaelgrim-dragon', 'Face Vaelgrim, the Dragon-Priest'],
+  ['v0150-03-cutthroat-fan-of-knives', 'Carve through packs as the Cutthroat'],
+  ['v0150-04-huntress-skyfall-valkyrie', 'Rain javelins as the Huntress'],
+  ['v0150-05-bone-pit-the-ring', "Survive the Bone Pit's trials"],
+  ['v0150-06-chart-affixed-elite', 'Hunt elite packs across endgame maps'],
+  ['v0150-07-town-lanternhold', 'Rest in the lantern city'],
+  ['v0150-08-loot-temple-city', 'Chase uniques that light the ground'],
 ] as const;
 
 const FEATURES: readonly (readonly [string, string])[] = [
   [
-    'Four acts, the whole story',
-    "Ashfall and its crypts, the buried city of lamps, the Silent Sea with the Halcyon, a galley frozen into the ice, and Act IV, The Name Below: camp at the Hearth and walk Gravoth's back, the First City between its ribs, its throat and its heart.",
+    'Five acts, the whole story',
+    "Ashfall and its crypts, the buried city of lamps, the Silent Sea with the Halcyon frozen into the ice, Gravoth itself in Act IV, and Act V, The Bound Dragon: climb from Highcairn's mountain village past the Cult Fortress and the Temple-City to Vaelgrim, the Dragon-Priest. Every boss has its entrance, its phases and its death.",
+  ],
+  [
+    'Seven fighting styles, level 70',
+    "Melee, bows, spells, void and minions, plus the Cutthroat's daggers and the Huntress's spears and javelins. A talent tree of over 300 nodes with a point at every level up to 70, over twenty ascendancy rites to hold three of, and Marks that keep a hero growing past the cap. The BUILDS guides show a build for every style.",
   ],
   [
     'The endgame, Charts of the Old Kingdom',
-    "Charts drop as loot, each with a tier, up to four modifiers and three lives. Open them at the Chart Table, uncover a 48-place atlas, spend atlas points on a tree that shapes your maps, and meet each act's boss again in his hall. Loot climbs to item level 130, with a seventh affix tier and chart uniques.",
+    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 48-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130.",
+  ],
+  [
+    "The Bone Pit's trials",
+    'An arena of six trials, each its own challenge: an ember walk, oath vaults, a temple stair to hold, a timed wave arena, a crypt to defend and the boss gauntlet. Win them to hold three rites at once.',
   ],
   [
     'The Hideout',
     'Once Gravoth has fallen, travel from anywhere to a small courtyard with every trader, the smith, the stash, the sell-swords and a Chart Table a few steps from the fire.',
   ],
   [
-    'Walk the world without loading screens',
-    'Neighbouring zones join, so you cross from one into the next on foot.',
-  ],
-  [
-    'Five hero styles',
-    'Melee, bows, spells, void and minions, a talent tree of over 300 nodes and twenty-three ascendancy rites. Combine any rites you like, whatever their style: win the trials and hold three at once. Full build stats on the Character page show every number behind your hero.',
-  ],
-  [
     'Monsters that fight back with a plan',
-    'Marked members of every pack charge, slam, poison the ground or burst when they die. Champions, named monsters and bosses each have their own rules.',
-  ],
-  [
-    'The Bone Pit',
-    'An endless descent of generated dungeon floors, each sealed by a Keeper, harder the deeper you go, with a boss every five floors.',
+    'Marked members of every pack charge, slam, poison the ground or burst when they die. Champions, named monsters and elites with affixes each have their own tricks, and bosses their own rules.',
   ],
   [
     'Loot that matters',
-    'Magic, rare and unique items with build-changing powers, a forge to add, raise or remove an affix, a gambler and a stash with tabs, and a sell-sword at your side who wears the gear you give.',
+    'Magic, rare and unique items with build-changing powers. Forge your gear: add, raise, lock or remove an affix, corrupt it once its heat is spent, or spend Remnants on a pick-one-of-three craft. A gambler, a stash with tabs, and a sell-sword at your side who wears the gear you give.',
+  ],
+  [
+    'Your hero, your look',
+    'Five hero bodies to choose from, each with its own leather, iron, plate and Rimeweave looks, and cosmetic frames for your portrait on the boards.',
+  ],
+  [
+    'Walk the world without loading screens',
+    'Neighbouring zones join, so you cross from one into the next on foot.',
   ],
 ];
 
@@ -70,8 +74,8 @@ export const LandingPage = () => {
       <Card className="hero" padding={0}>
         <img
           className="hero-art"
-          src="/img/feature-1024x500.jpg"
-          alt="Gravoth: a hero in the crypts under Ashfall"
+          src="/img/feature-v0148.jpg"
+          alt="Gravoth: a hero calls down lightning on a giant bone beast and its spiders"
           width={1024}
           height={500}
         />
@@ -118,12 +122,12 @@ export const LandingPage = () => {
         <Text>
           Fight through the crypts under Ashfall, the buried city of lamps
           beneath them and the Silent Sea, a frozen ocean deep under the world,
-          then go down into Gravoth itself and end the story by speaking its
-          name. After the story the endgame begins: charts of the Old Kingdom, a
-          48-place atlas, and every act's boss waiting in his hall for a
-          rematch. Build a classless hero from five styles, swear three
-          ascendancy rites, forge your gear and hire a sell-sword to fight
-          beside you.
+          go down into Gravoth itself and speak its name, then climb the
+          mountain to the Bound Dragon. After the story the endgame begins:
+          charts of the Old Kingdom, a 48-place atlas, every act's boss waiting
+          in his hall for a rematch, and the Bone Pit's trials. Build a hero
+          from seven fighting styles up to level 70, swear three ascendancy
+          rites, forge your gear and hire a sell-sword to fight beside you.
         </Text>
       </Card>
 
@@ -163,12 +167,13 @@ export const LandingPage = () => {
         </Text>
         <Text mb="sm">
           Gravoth Online is optional: sign in with the same account as in the
-          game to show your heroes on your player page, to play online heroes
-          whose records stand on the{' '}
+          game to play online heroes kept safe on the server, back up your
+          phone's heroes to the cloud, show your heroes on your player page, set
+          records on the{' '}
           <Anchor component={Link} to="/boards">
             leaderboards
           </Anchor>
-          , each with the whole build that set it, and to keep a friends list.
+          , each with the whole build that set it, and chat with friends.
         </Text>
         <Text size="sm" c="dimmed">
           What the game does and does not collect:{' '}
