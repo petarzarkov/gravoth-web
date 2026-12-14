@@ -232,7 +232,7 @@ export const AVATAR_BORDER_NAMES: Readonly<
     name: 'Hall Gold',
     earned: 'Clear a corner hall at tier 10+ in 2:00',
   },
-  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on all four corner halls' },
+  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on four corner halls' },
   pinnacle: { name: 'Voicebreaker', earned: 'Slay the First Voice' },
   pinnacle_gold: {
     name: 'Last Word',
