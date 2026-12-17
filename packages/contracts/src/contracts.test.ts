@@ -235,11 +235,12 @@ describe('players', () => {
       expect(source).toMatch(/^https:\/\/[a-z0-9.*-]+$/);
   });
 
-  test("the avatar borders are the game's 13 keys, worst to best, each named", () => {
-    expect(AVATAR_BORDERS).toHaveLength(13);
-    expect(new Set(AVATAR_BORDERS).size).toBe(13);
+  test("the avatar borders are the game's 17 keys, worst to best, each named", () => {
+    expect(AVATAR_BORDERS).toHaveLength(17);
+    expect(new Set(AVATAR_BORDERS).size).toBe(17);
     expect(AVATAR_BORDERS[0]).toBe('pit_30');
     expect(AVATAR_BORDERS[12]).toBe('pinnacle_gold');
+    expect(AVATAR_BORDERS[16]).toBe('ruin_100');
     expect(Object.keys(AVATAR_BORDER_NAMES).sort()).toEqual(
       [...AVATAR_BORDERS].sort(),
     );

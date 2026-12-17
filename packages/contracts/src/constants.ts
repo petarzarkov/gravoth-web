@@ -283,6 +283,10 @@ export const AVATAR_BORDERS = [
   'hall_gold_4',
   'pinnacle',
   'pinnacle_gold',
+  'ruin_25',
+  'ruin_50',
+  'ruin_75',
+  'ruin_100',
 ] as const;
 export type AvatarBorder = (typeof AVATAR_BORDERS)[number];
 
@@ -309,12 +313,16 @@ export const AVATAR_BORDER_NAMES: Readonly<
     name: 'Hall Gold',
     earned: 'Clear a corner hall at tier 10+ in 2:00',
   },
-  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on all four corner halls' },
+  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on four corner halls' },
   pinnacle: { name: 'Voicebreaker', earned: 'Slay the First Voice' },
   pinnacle_gold: {
     name: 'Last Word',
     earned: 'Slay the First Voice in gold time',
   },
+  ruin_25: { name: 'Ruinwalker', earned: 'Clear a chart at Ruin 25' },
+  ruin_50: { name: 'Ruinbound', earned: 'Clear a chart at Ruin 50' },
+  ruin_75: { name: 'Ruinlord', earned: 'Clear a chart at Ruin 75' },
+  ruin_100: { name: 'Unmade', earned: 'Clear a chart at Ruin 100' },
 };
 
 /** A build's border key when it is one the website knows; anything else (absent, a later game's) is none. */
