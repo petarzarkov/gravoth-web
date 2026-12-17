@@ -160,7 +160,12 @@ describe('an upload', () => {
   it('needs the lease, builds on the current revision, and lands its checks on the heroes, builds and boards', async () => {
     const data = realmOf(
       heroOf(1, 'Ashgrove', 58, {
-        records: [record('pit_floor', 70, 1), record('chart_tier', 9, 1)],
+        records: [
+          record('marks', 70, 1),
+          record('ruin_s1', 9, 1),
+          // Decision 313: the pre-revamp season's board takes no new record.
+          record('pit_floor', 40, 1),
+        ],
         title: 'Skirmisher',
         path: 'might',
       }),
@@ -196,10 +201,14 @@ describe('an upload', () => {
     expect(stored.size).toBe(Buffer.from(data, 'base64').length);
     expect(stored.same).toBe(true);
 
-    const pit = await board('pit_floor');
+    const pit = await board('marks');
     expect(pit.map((row) => [row.hero.name, row.score, row.verdict])).toEqual([
       ['Ashgrove', 70, 'verified'],
     ]);
+    expect(await board('pit_floor'), 'frozen (decision 313)').toEqual([]);
+    expect(
+      (await board('ruin_s1')).map((row) => [row.hero.name, row.score]),
+    ).toEqual([['Ashgrove', 9]]);
     expect(pit[0]?.build).toMatchObject({
       revision: 0,
       level: 58,
@@ -227,8 +236,8 @@ describe('an upload', () => {
         true,
         58,
         [
-          { board: 'pit_floor', score: 70, rank: 1 },
-          { board: 'chart_tier', score: 9, rank: 1 },
+          { board: 'marks', score: 70, rank: 1 },
+          { board: 'ruin_s1', score: 9, rank: 1 },
         ],
       ],
       ['Wren', true, 44, []],
@@ -256,7 +265,7 @@ describe('an upload', () => {
       'phone',
       1,
       realmOf(
-        heroOf(1, 'Ashgrove', 58, { records: [record('pit_floor', 70, 1)] }),
+        heroOf(1, 'Ashgrove', 58, { records: [record('marks', 70, 1)] }),
         heroOf(2, 'Wren', 44),
       ),
       { reason: 'interval' },
@@ -271,11 +280,11 @@ describe('an upload', () => {
       'phone',
       2,
       realmOf(
-        heroOf(1, 'Ashgrove', 59, { records: [record('pit_floor', 75, 1)] }),
+        heroOf(1, 'Ashgrove', 59, { records: [record('marks', 75, 1)] }),
         heroOf(2, 'Wren', 44),
       ),
     );
-    const pit = await board('pit_floor');
+    const pit = await board('marks');
     expect(
       pit.map((row) => [row.hero.name, row.score, row.build.level]),
     ).toEqual([['Ashgrove', 75, 59]]);
@@ -290,18 +299,18 @@ describe('an upload', () => {
       realmOf(
         heroOf(1, 'Ashgrove', 59, {
           records: [
-            record('pit_floor', 75, 1),
-            record('map_s16', 400_000, 1, { witness: 'invalid' }),
-            record('marks', 90, 1, { plausible: false }),
+            record('marks', 75, 1),
+            record('ruin25_s1', 400_000, 1, { witness: 'invalid' }),
+            record('first_voice', 90_000, 1, { plausible: false }),
             record('trial_v', 500_000, 1, { ranked: false }),
           ],
         }),
         heroOf(2, 'Wren', 44, {
           plausible: false,
           reasons: [
-            'the chart_tier record (Tier 16) is more than the hero has done',
+            'the ruin_s1 record (Ruin 16) is more than the hero has done',
           ],
-          records: [record('chart_tier', 16, 2)],
+          records: [record('ruin_s1', 16, 2)],
         }),
       ),
     );
@@ -311,12 +320,12 @@ describe('an upload', () => {
     );
     const [note] =
       await sql`SELECT flag_note FROM heroes WHERE name = 'Wren' AND user_id = ${ana.id}`;
-    expect(note.flag_note).toContain('Tier 16');
-    expect((await board('chart_tier')).map((row) => row.hero.name)).toEqual([
+    expect(note.flag_note).toContain('Ruin 16');
+    expect((await board('ruin_s1')).map((row) => row.hero.name)).toEqual([
       'Ashgrove',
     ]);
-    expect(await board('map_s16')).toEqual([]);
-    expect(await board('marks')).toEqual([]);
+    expect(await board('ruin25_s1')).toEqual([]);
+    expect(await board('first_voice')).toEqual([]);
   });
 
   it('retires a hero that left the realm, its records kept', async () => {
@@ -325,7 +334,7 @@ describe('an upload', () => {
     expect(realm.body.heroes.map((h) => h.name)).toEqual(['Wren']);
     const page = await call<PlayerPage>(base, 'GET', `/api/players/${ana.id}`);
     expect(page.body.heroes.map((h) => h.hero.name)).toEqual(['Wren']);
-    expect((await board('pit_floor')).map((row) => row.hero.name)).toEqual([
+    expect((await board('marks')).map((row) => row.hero.name)).toEqual([
       'Ashgrove',
     ]);
     // Back in the realm, the same hero (its id) is back, not a new one.
@@ -344,7 +353,7 @@ describe('an upload', () => {
     const garbage = Buffer.from('garbage').toString('base64');
     await upload(ana, 'phone', 6, garbage);
     expect((await read(ana)).body.heroes.every((h) => h.flagged)).toBe(true);
-    expect(await board('pit_floor')).toEqual([]);
+    expect(await board('marks')).toEqual([]);
     await upload(
       ana,
       'phone',
@@ -352,7 +361,7 @@ describe('an upload', () => {
       realmOf(heroOf(1, 'Ashgrove', 59), heroOf(2, 'Wren', 44)),
     );
     expect((await read(ana)).body.heroes.some((h) => h.flagged)).toBe(false);
-    expect((await board('pit_floor')).map((row) => row.hero.name)).toEqual([
+    expect((await board('marks')).map((row) => row.hero.name)).toEqual([
       'Ashgrove',
     ]);
   });
@@ -617,7 +626,7 @@ describe('moving offline heroes online', () => {
 
 describe('the boards, online only', () => {
   it('show the title the rules checker read and filter by the main talent path (decision 230)', async () => {
-    const [ash] = await board('pit_floor');
+    const [ash] = await board('marks');
     expect(ash?.hero).toMatchObject({
       name: 'Ashgrove',
       title: 'Skirmisher',
@@ -626,7 +635,7 @@ describe('the boards, online only', () => {
     const might = await call<BoardPage>(
       base,
       'GET',
-      '/api/leaderboards/pit_floor?path=might',
+      '/api/leaderboards/marks?path=might',
     );
     expect(might.body.entries.data.map((r) => r.hero.name)).toEqual([
       'Ashgrove',
@@ -634,12 +643,11 @@ describe('the boards, online only', () => {
     const voidPath = await call<BoardPage>(
       base,
       'GET',
-      '/api/leaderboards/pit_floor?path=void',
+      '/api/leaderboards/marks?path=void',
     );
     expect(voidPath.body.entries.data).toEqual([]);
     expect(
-      (await call(base, 'GET', '/api/leaderboards/pit_floor?path=templar'))
-        .status,
+      (await call(base, 'GET', '/api/leaderboards/marks?path=templar')).status,
     ).toBe(400);
   });
 
@@ -653,7 +661,7 @@ describe('the boards, online only', () => {
     const scored = await call<SubmitResult>(
       base,
       'POST',
-      '/api/leaderboards/pit_floor/scores',
+      '/api/leaderboards/marks/scores',
       {
         token: bo.token,
         body: {
@@ -677,13 +685,13 @@ describe('the boards, online only', () => {
       entry: { score: 900, verdict: 'pending', rank: null },
       check: { verdict: 'pending' },
     });
-    expect((await board('pit_floor')).map((row) => row.hero.name)).toEqual([
+    expect((await board('marks')).map((row) => row.hero.name)).toEqual([
       'Ashgrove',
     ]);
     const around = await call<{ entry: unknown }>(
       base,
       'GET',
-      '/api/leaderboards/pit_floor/me',
+      '/api/leaderboards/marks/me',
       { token: bo.token },
     );
     expect(around.body.entry).toBeNull();
@@ -695,7 +703,7 @@ describe('the boards, online only', () => {
     const scored = await call<{ error: string }>(
       base,
       'POST',
-      '/api/leaderboards/pit_floor/scores',
+      '/api/leaderboards/marks/scores',
       {
         token: bo.token,
         body: {
@@ -760,6 +768,6 @@ describe('deleting the account', () => {
     const [left] =
       await sql`SELECT (SELECT count(*)::int FROM realms WHERE user_id = ${ana.id}) AS realms, (SELECT count(*)::int FROM realm_transfers WHERE user_id = ${ana.id}) AS transfers`;
     expect([left.realms, left.transfers]).toEqual([0, 0]);
-    expect(await board('pit_floor')).toEqual([]);
+    expect(await board('marks')).toEqual([]);
   });
 });

@@ -30,7 +30,7 @@ import {
 } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
-import { formatCompact, formatScore } from '../format.js';
+import { boardSub, formatCompact, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
 import { isGuest, useSession } from '../session.js';
 
@@ -237,8 +237,8 @@ export const BoardPage = ({ boardKey }: { boardKey: string }) => {
               <Group gap="xs">
                 {board.hardcore ? <HardcoreBadge /> : null}
                 <span>
-                  {board.sort === 'asc' ? 'Fastest first.' : 'Highest first.'}{' '}
-                  Online heroes only; each row opens the build that set it.
+                  {boardSub(board)}. Online heroes only; each row opens the
+                  build that set it.
                 </span>
               </Group>
             }

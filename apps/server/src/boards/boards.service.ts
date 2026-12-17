@@ -30,7 +30,7 @@ import type { PageQuery } from '../http/page-query.js';
 import { avatarView } from '../players/avatars.js';
 import { BuildCheck } from './build-check.js';
 import { shownEntry } from './shown.js';
-import { HARDCORE_PREFIX } from '@gravoth/contracts';
+import { HARDCORE_PREFIX, boardOfGameKey, isFrozen } from '@gravoth/contracts';
 import type {
   BoardPage,
   BoardView,
@@ -74,6 +74,7 @@ export const toBoardView = (board: Leaderboard): BoardView => ({
   format: board.format,
   minScore: board.minScore,
   maxScore: board.maxScore,
+  frozen: isFrozen(board.key),
 });
 
 /**
@@ -123,14 +124,24 @@ export class Boards {
     return rows.map(toBoardView);
   }
 
-  /** A board by the game's key: `hc_pit_floor`, or `pit_floor` with `hardcore`. */
+  /**
+   * A board by the game's key: `hc_pit_floor`, or `pit_floor` with `hardcore`. Decision 313: a seasonal game key
+   * (`ruin_s1`, `hc_ruin25_s1`) names its season itself, which then wins over `season`.
+   */
   async resolve(
     key: string,
     hardcore: boolean | undefined,
     season: number,
   ): Promise<Leaderboard> {
-    const twin = key.startsWith(HARDCORE_PREFIX);
-    const base = twin ? key.slice(HARDCORE_PREFIX.length) : key;
+    const seasonal = boardOfGameKey(key);
+    const inSeason = seasonal !== null && seasonal.season > 0;
+    const twin = inSeason ? seasonal.hardcore : key.startsWith(HARDCORE_PREFIX);
+    const base = inSeason
+      ? seasonal.key
+      : twin
+        ? key.slice(HARDCORE_PREFIX.length)
+        : key;
+    const wanted = inSeason ? seasonal.season : season;
     const [board] = await this.db
       .select()
       .from(leaderboard)
@@ -138,7 +149,7 @@ export class Boards {
         and(
           eq(leaderboard.key, base),
           eq(leaderboard.hardcore, twin || hardcore === true),
-          eq(leaderboard.season, season),
+          eq(leaderboard.season, wanted),
         ),
       )
       .limit(1);

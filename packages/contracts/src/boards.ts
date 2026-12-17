@@ -78,6 +78,8 @@ export interface BoardView {
   readonly format: BoardFormat;
   readonly minScore: number;
   readonly maxScore: number;
+  /** Decision 313: the pre-revamp season's board: shown as it stands, no new record lands on it. */
+  readonly frozen: boolean;
 }
 
 /** `GET /api/leaderboards`. */

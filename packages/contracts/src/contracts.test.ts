@@ -38,7 +38,11 @@ import {
   RegisterHero,
   UpdateProfile,
   avatarBorderOf,
+  boardOfGameKey,
+  gameBoardKey,
   hardcoreTitle,
+  isFrozen,
+  RUIN_SEASON,
 } from './index.js';
 
 const build = {
@@ -143,6 +147,40 @@ describe('boards', () => {
         true,
       );
     }
+  });
+
+  test("decision 313: the Ruin's boards are seasonal, the pre-revamp season's frozen", () => {
+    expect(RUIN_SEASON).toBe(1);
+    expect(gameBoardKey('ruin', 1)).toBe('ruin_s1');
+    expect(gameBoardKey('marks', 0)).toBe('marks');
+    expect(boardOfGameKey('ruin_s1')).toEqual({
+      key: 'ruin',
+      season: 1,
+      hardcore: false,
+    });
+    expect(boardOfGameKey('hc_ruin25_s2')).toEqual({
+      key: 'ruin25',
+      season: 2,
+      hardcore: true,
+    });
+    // The frozen S16 map board is itself, not a season of a `map` board.
+    expect(boardOfGameKey('map_s16')).toEqual({
+      key: 'map_s16',
+      season: 0,
+      hardcore: false,
+    });
+    expect(boardOfGameKey('hc_marks')).toEqual({
+      key: 'marks',
+      season: 0,
+      hardcore: true,
+    });
+    expect(boardOfGameKey('marks_s1')).toBeNull();
+    expect(boardOfGameKey('ruin')).toBeNull();
+    expect(boardOfGameKey('nope')).toBeNull();
+    expect(['pit_floor', 'chart_tier', 'map_s16'].every(isFrozen)).toBe(true);
+    expect(['marks', 'first_voice', 'ruin', 'ruin25'].some(isFrozen)).toBe(
+      false,
+    );
   });
 
   test('a hardcore title reads as a sentence', () => {

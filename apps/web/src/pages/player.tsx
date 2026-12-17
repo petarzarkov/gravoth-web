@@ -5,8 +5,9 @@ import type {
 import {
   AVATAR_BORDERS,
   BOARDS,
-  HARDCORE_PREFIX,
   avatarBorderOf,
+  boardOfGameKey,
+  gameBoardKey,
   hardcoreTitle,
   type AvatarBorder,
 } from '@gravoth/contracts/constants';
@@ -32,14 +33,17 @@ import { Link } from '../router.js';
 export const recordBoard = (
   key: string,
 ): { title: string; format: 'number' | 'time_ms'; path: string } => {
-  const hardcore = key.startsWith(HARDCORE_PREFIX);
-  const base = hardcore ? key.slice(HARDCORE_PREFIX.length) : key;
-  const board = BOARDS.find((b) => b.key === base);
-  if (board === undefined) return { title: key, format: 'number', path: '' };
+  // Decision 313: a season's key (`ruin_s1`) names its board and season.
+  const found = boardOfGameKey(key);
+  const board =
+    found === null ? undefined : BOARDS.find((b) => b.key === found.key);
+  if (found === null || board === undefined)
+    return { title: key, format: 'number', path: '' };
+  const title = found.hardcore ? hardcoreTitle(board.title) : board.title;
   return {
-    title: hardcore ? hardcoreTitle(board.title) : board.title,
+    title: found.season > 0 ? `${title} (season ${found.season})` : title,
     format: board.format,
-    path: `/boards/${base}${hardcore ? '?hardcore=true' : ''}`,
+    path: `/boards/${gameBoardKey(found.key, found.season)}${found.hardcore ? '?hardcore=true' : ''}`,
   };
 };
 

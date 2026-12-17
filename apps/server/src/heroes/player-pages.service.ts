@@ -27,6 +27,7 @@ import { toBuildView } from './builds.service.js';
 import { toHeroView } from './heroes.service.js';
 import {
   HARDCORE_PREFIX,
+  gameBoardKey,
   type PlayerHero,
   type PlayerPage,
   type PlayerRecord,
@@ -141,6 +142,7 @@ export class PlayerPages {
         heroId: sql<string>`${e.heroId}`.as('hero_id'),
         key: sql<string>`${leaderboard.key}`.as('key'),
         hardcore: sql<boolean>`${leaderboard.hardcore}`.as('hardcore'),
+        season: sql<number>`${leaderboard.season}`.as('season'),
         boardId: sql<number>`${e.boardId}`.as('board_id'),
         score: sql<number>`${e.score}`.as('score'),
         rank: sql<number>`(row_number() over (partition by ${e.boardId} order by case when ${leaderboard.sort} = 'desc' then -${e.score} else ${e.score} end, ${e.achievedAt}, ${e.id}))::int`.as(
@@ -165,7 +167,8 @@ export class PlayerPages {
     for (const row of rows) {
       const list = found.get(row.heroId) ?? [];
       list.push({
-        board: row.hardcore ? `${HARDCORE_PREFIX}${row.key}` : row.key,
+        // Decision 313: a season's board by the game's seasonal key (`ruin_s1`).
+        board: `${row.hardcore ? HARDCORE_PREFIX : ''}${gameBoardKey(row.key, Number(row.season))}`,
         score: Number(row.score),
         rank: row.rank,
       });
