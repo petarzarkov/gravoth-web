@@ -35,7 +35,7 @@ const FEATURES: readonly (readonly [string, string])[] = [
   ],
   [
     'The endgame, Charts of the Old Kingdom',
-    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 48-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130.",
+    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 60-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130.",
   ],
   [
     "The Bone Pit's trials",
@@ -124,7 +124,7 @@ export const LandingPage = () => {
           beneath them and the Silent Sea, a frozen ocean deep under the world,
           go down into Gravoth itself and speak its name, then climb the
           mountain to the Bound Dragon. After the story the endgame begins:
-          charts of the Old Kingdom, a 48-place atlas, every act's boss waiting
+          charts of the Old Kingdom, a 60-place atlas, every act's boss waiting
           in his hall for a rematch, and the Bone Pit's trials. Build a hero
           from seven fighting styles up to level 70, swear three ascendancy
           rites, forge your gear and hire a sell-sword to fight beside you.
