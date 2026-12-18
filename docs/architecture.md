@@ -61,6 +61,17 @@ together. The tables (`apps/server/src/database/`):
 | `chat_reports`              | one per message and reporter: the reason, the note, a copy of the message (channel, sender, recipient, body, time), the outcome and who closed it          |
 | `chat_mutes`                | one per player: until when, why, and the moderator; `profiles.chat_rules_at` is when the player accepted the chat rules                                    |
 
+Boards have seasons (decision 313 in the game's `docs/poc-decisions.md`). Season 0
+holds the permanent boards (Marks, the First Voice) and the pre-revamp season's
+frozen ones (`pit_floor`, `chart_tier`, `map_s16`: `frozen` in `BOARDS`). They
+still show, but a realm's records no longer land on them. The Ruin's boards
+(`ruin`, Highest Ruin; `ruin25`, Fastest Ruin 25 clear) are in `RUIN_SEASON`.
+Their game key carries the season (`ruin_s1`, `hc_ruin25_s1`):
+`boardOfGameKey` and `gameBoardKey` convert between the two forms, the routes
+take either one, and the website links a season's board by its game key. A new
+season means bumping `RUIN_SEASON` here and `RuinRules.Season` in the game, in
+the same release.
+
 A player's picture is one of the game's 42 portraits (`AVATAR_PORTRAITS`, a
 random one at sign-up) or their Google or Discord photo. The photo is linked,
 never copied: `users.image` holds the provider's own address, which every

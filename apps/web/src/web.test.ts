@@ -266,6 +266,12 @@ describe('player pages', () => {
     expect(bestBorder([withBorder('pinnacle'), withBorder('hall_gold')])).toBe(
       'pinnacle',
     );
+    expect(
+      bestBorder([withBorder('ruin_25'), withBorder('pinnacle_gold')]),
+    ).toBe('ruin_25');
+    expect(bestBorder([withBorder('ruin_75'), withBorder('ruin_100')])).toBe(
+      'ruin_100',
+    );
   });
 });
 

@@ -166,17 +166,40 @@ describe('the board catalog', () => {
         hardcore: boolean;
         sort: string;
         format: string;
+        season: number;
+        frozen: boolean;
       }[];
     }>('/api/leaderboards');
 
     expect(all.status).toBe(200);
-    expect(all.body.boards).toHaveLength(10);
+    expect(all.body.boards).toHaveLength(14);
     expect(
       all.body.boards.find((b) => b.key === 'map_s16' && !b.hardcore),
     ).toMatchObject({
       title: 'Fastest S16 map clear',
       sort: 'asc',
       format: 'time_ms',
+      season: 0,
+      frozen: true,
+    });
+    // Decision 313: the Ruin's boards, in their season, by the game's seasonal key too.
+    expect(
+      all.body.boards.find((b) => b.key === 'ruin' && !b.hardcore),
+    ).toMatchObject({
+      title: 'Highest Ruin',
+      sort: 'desc',
+      format: 'number',
+      season: 1,
+      frozen: false,
+    });
+    const byGameKey = await getJson<{
+      board: { key: string; season: number; hardcore: boolean };
+    }>('/api/leaderboards/hc_ruin25_s1');
+    expect(byGameKey.status).toBe(200);
+    expect(byGameKey.body.board).toMatchObject({
+      key: 'ruin25',
+      season: 1,
+      hardcore: true,
     });
     const hardcore = await getJson<{
       boards: { title: string; hardcore: boolean }[];

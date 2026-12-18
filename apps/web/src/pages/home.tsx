@@ -1,5 +1,5 @@
 import type { BoardPage, BoardView } from '@gravoth/contracts';
-import { avatarBorderOf } from '@gravoth/contracts/constants';
+import { avatarBorderOf, gameBoardKey } from '@gravoth/contracts/constants';
 import {
   Anchor,
   Card,
@@ -16,11 +16,14 @@ import { PlayerAvatar } from '../components/avatar.js';
 import { Empty, HeroBadges, Loaded } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
-import { formatScore } from '../format.js';
+import { boardSub, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
 
-export const boardHref = (board: Pick<BoardView, 'key' | 'hardcore'>) =>
-  `/boards/${board.key}${board.hardcore ? '?hardcore=true' : ''}`;
+/** A board's page: a season's board by the game's seasonal key (decision 313: `/boards/ruin_s1`), which names its season. */
+export const boardHref = (
+  board: Pick<BoardView, 'key' | 'hardcore'> & { season?: number },
+) =>
+  `/boards/${gameBoardKey(board.key, board.season ?? 0)}${board.hardcore ? '?hardcore=true' : ''}`;
 
 const RANK_COLOURS = ['var(--gold)', '#d9d9d9', '#d98f52'];
 
@@ -32,8 +35,9 @@ const anyBorder = (page: BoardPage): boolean =>
 
 /** One board's card: its top three, and the way in. */
 const BoardCard = ({ board }: { board: BoardView }) => {
-  const [top] = useLoad<BoardPage>(`${board.key}:${board.hardcore}`, () =>
-    api.board(board.key, { hardcore: board.hardcore, take: 3 }),
+  const key = gameBoardKey(board.key, board.season);
+  const [top] = useLoad<BoardPage>(`${key}:${board.hardcore}`, () =>
+    api.board(key, { hardcore: board.hardcore, take: 3 }),
   );
   return (
     <Card className="board-card">
@@ -42,7 +46,7 @@ const BoardCard = ({ board }: { board: BoardView }) => {
           {board.title}
         </Title>
         <Text size="xs" c="dimmed" tt="uppercase" lts="0.12em">
-          {board.sort === 'asc' ? 'Fastest first' : 'Highest first'}
+          {boardSub(board)}
         </Text>
       </UnstyledButton>
       <Loaded load={top}>
@@ -150,7 +154,7 @@ export const BoardsPage = () => {
             <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
               {list.boards.map((board) => (
                 <BoardCard
-                  key={`${board.key}:${board.hardcore}`}
+                  key={`${board.key}:${board.hardcore}:${board.season}`}
                   board={board}
                 />
               ))}

@@ -68,20 +68,41 @@ export interface BoardDefinition {
   readonly format: BoardFormat;
   readonly minScore: number;
   readonly maxScore: number;
+  /**
+   * The board's season: absent (0) for the permanent boards and the pre-revamp
+   * season's. Decision 313: the Ruin's boards are seasonal, a release opens a
+   * season (`Gravoth.Core.Content.Charts.RuinRules.Season`) and the game's key
+   * carries it (`ruin_s1`).
+   */
+  readonly season?: number;
+  /**
+   * Decision 313: the pre-revamp season (the Bone Pit's floors, the chart
+   * tier, the S16 map clear). It shows as it stands; no new record lands on it.
+   */
+  readonly frozen?: boolean;
 }
+
+/**
+ * Decision 313: the Ruin boards' season this release opens
+ * (`Gravoth.Core.Content.Charts.RuinRules.Season`). A new season is a bump here
+ * and in the game, in the same release.
+ */
+export const RUIN_SEASON = 1;
 
 /** The hardcore twin's prefix on the game's keys (`hc_pit_floor`, `Gravoth.Core.Feats.Boards.HardcorePrefix`). */
 export const HARDCORE_PREFIX = 'hc_';
 
 /**
  * The boards, from the game's own definitions (`Gravoth.Core.Feats.Boards`:
- * keys, names, orders and limits), each with a hardcore twin, all in season 0,
- * the permanent one. A new board or season is a line here; a published board's
- * order and format never change.
+ * keys, names, orders and limits), each with a hardcore twin. Season 0 is the
+ * permanent one (Marks, the First Voice) and the pre-revamp season's frozen
+ * boards; decision 313's Ruin boards are in `RUIN_SEASON`. A new board or
+ * season is a line here; a published board's order and format never change.
  */
 export const BOARDS: readonly BoardDefinition[] = [
   {
     key: 'pit_floor',
+    frozen: true,
     title: 'Deepest Bone Pit floor',
     sort: 'desc',
     format: 'number',
@@ -90,6 +111,7 @@ export const BOARDS: readonly BoardDefinition[] = [
   },
   {
     key: 'chart_tier',
+    frozen: true,
     title: 'Highest chart tier',
     sort: 'desc',
     format: 'number',
@@ -98,6 +120,7 @@ export const BOARDS: readonly BoardDefinition[] = [
   },
   {
     key: 'map_s16',
+    frozen: true,
     title: 'Fastest S16 map clear',
     sort: 'asc',
     format: 'time_ms',
@@ -120,7 +143,61 @@ export const BOARDS: readonly BoardDefinition[] = [
     minScore: 30_000,
     maxScore: 86_400_000,
   },
+  {
+    key: 'ruin',
+    title: 'Highest Ruin',
+    sort: 'desc',
+    format: 'number',
+    minScore: 1,
+    maxScore: 200,
+    season: RUIN_SEASON,
+  },
+  {
+    key: 'ruin25',
+    title: 'Fastest Ruin 25 clear',
+    sort: 'asc',
+    format: 'time_ms',
+    minScore: 1,
+    maxScore: 86_400_000,
+    season: RUIN_SEASON,
+  },
 ];
+
+/** A board's season (0 for a permanent or pre-revamp board). */
+export const seasonOf = (board: Pick<BoardDefinition, 'season'>): number =>
+  board.season ?? 0;
+
+/**
+ * The game's key for a board in a season, without the hardcore prefix:
+ * `marks` in season 0, `ruin_s1` (decision 313: `Boards.RuinPrefix`).
+ */
+export const gameBoardKey = (key: string, season: number): string =>
+  season === 0 ? key : `${key}_s${season}`;
+
+/**
+ * A game key's board and season (`hc_ruin25_s2` gives ruin25, season 2,
+ * hardcore), or null for a key no board in `BOARDS` has. A season-0 key is
+ * itself (`map_s16` is the frozen S16 map board, not a season of `map`).
+ */
+export const boardOfGameKey = (
+  gameKey: string,
+): { key: string; season: number; hardcore: boolean } | null => {
+  const hardcore = gameKey.startsWith(HARDCORE_PREFIX);
+  const base = hardcore ? gameKey.slice(HARDCORE_PREFIX.length) : gameKey;
+  const plain = BOARDS.find((b) => b.key === base && seasonOf(b) === 0);
+  if (plain !== undefined) return { key: base, season: 0, hardcore };
+  const match = /^([a-z][a-z0-9_]*)_s([1-9][0-9]*)$/.exec(base);
+  if (match === null) return null;
+  const key = match[1] ?? '';
+  const season = Number(match[2]);
+  return BOARDS.some((b) => b.key === key && seasonOf(b) > 0)
+    ? { key, season, hardcore }
+    : null;
+};
+
+/** Decision 313: whether a board takes no new record (the pre-revamp season's). */
+export const isFrozen = (key: string): boolean =>
+  BOARDS.find((b) => b.key === key)?.frozen === true;
 
 /** "Hardcore deepest Bone Pit floor". */
 export const hardcoreTitle = (title: string): string =>
@@ -206,6 +283,10 @@ export const AVATAR_BORDERS = [
   'hall_gold_4',
   'pinnacle',
   'pinnacle_gold',
+  'ruin_25',
+  'ruin_50',
+  'ruin_75',
+  'ruin_100',
 ] as const;
 export type AvatarBorder = (typeof AVATAR_BORDERS)[number];
 
@@ -232,12 +313,16 @@ export const AVATAR_BORDER_NAMES: Readonly<
     name: 'Hall Gold',
     earned: 'Clear a corner hall at tier 10+ in 2:00',
   },
-  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on all four corner halls' },
+  hall_gold_4: { name: 'Hallmaster', earned: 'Gold on four corner halls' },
   pinnacle: { name: 'Voicebreaker', earned: 'Slay the First Voice' },
   pinnacle_gold: {
     name: 'Last Word',
     earned: 'Slay the First Voice in gold time',
   },
+  ruin_25: { name: 'Ruinwalker', earned: 'Clear a chart at Ruin 25' },
+  ruin_50: { name: 'Ruinbound', earned: 'Clear a chart at Ruin 50' },
+  ruin_75: { name: 'Ruinlord', earned: 'Clear a chart at Ruin 75' },
+  ruin_100: { name: 'Unmade', earned: 'Clear a chart at Ruin 100' },
 };
 
 /** A build's border key when it is one the website knows; anything else (absent, a later game's) is none. */

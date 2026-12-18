@@ -11,12 +11,26 @@ import {
 
 export { BOARDS, HARDCORE_PREFIX, type BoardDefinition };
 
-/** Every board row: each definition, normal and hardcore, in season 0. */
+/**
+ * Every board row: each definition, normal and hardcore, in its season (0 for the permanent and the pre-revamp
+ * boards; decision 313's Ruin boards in `RUIN_SEASON`). A season's rows stay when the next season opens: its board
+ * keeps showing, read-only, under its season.
+ */
 export const boardRows = () =>
-  BOARDS.flatMap((board) => [
-    { ...board, hardcore: false, season: 0 },
-    { ...board, title: hardcoreTitle(board.title), hardcore: true, season: 0 },
-  ]);
+  BOARDS.flatMap(({ key, title, sort, format, minScore, maxScore, season }) => {
+    const row = {
+      key,
+      sort,
+      format,
+      minScore,
+      maxScore,
+      season: season ?? 0,
+    };
+    return [
+      { ...row, title, hardcore: false },
+      { ...row, title: hardcoreTitle(title), hardcore: true },
+    ];
+  });
 
 /** Writes the catalog at boot (after the migrations), so the boards in the database are the ones in the code. */
 export class BoardCatalog implements OnInit {

@@ -1,4 +1,4 @@
-import type { BoardFormat, HeroClass } from '@gravoth/contracts';
+import type { BoardFormat, BoardView, HeroClass } from '@gravoth/contracts';
 
 /** A board's score as the game shows it: a count, or a time (`4:07.250`, `1:02:03`). */
 export const formatScore = (score: number, format: BoardFormat): string => {
@@ -172,3 +172,15 @@ const MESSAGES: Record<string, string> = {
 
 /** Words for an error code; an unknown one is shown as is. */
 export const messageFor = (code: string): string => MESSAGES[code] ?? code;
+
+/** Decision 313: a board's order, with its season or the pre-revamp season's close. */
+export const boardSub = (
+  board: Pick<BoardView, 'sort' | 'season' | 'frozen'>,
+): string =>
+  [
+    board.sort === 'asc' ? 'Fastest first' : 'Highest first',
+    board.frozen ? 'Pre-revamp season, closed' : null,
+    board.season > 0 ? `Season ${board.season}` : null,
+  ]
+    .filter((part) => part !== null)
+    .join(' · ');

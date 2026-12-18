@@ -35,7 +35,8 @@ export abstract class BuildCheck {
  * (`POST /saves/check`), so the server never re-implements the rules in TypeScript.
  *
  * - **verified:** the save reads, the hero is in it with this name, class and level, and the score is no higher than
- *   the save can back (today: the chart tier against `highestChartTier`). The build's DPS, clear DPS, EHP and life
+ *   the save can back (the chart tier against `highestChartTier`; decision 313's Ruin boards against the season's
+ *   `ruin` facts, `ruinContradiction`). The build's DPS, clear DPS, EHP and life
  *   are the checker's own numbers, and its build card (`/saves/card`) is kept with the build.
  * - **pending:** no save came with the score, the checker is unreachable, or it needs a newer build of the game's
  *   rules than it has. The entry shows and is rechecked later.
@@ -112,6 +113,35 @@ export class ValidatorBuildCheck extends BuildCheck {
     ) {
       return `the save's highest chart tier is ${found.highestChartTier}`;
     }
-    return undefined;
+    return ruinContradiction(input.board, input.score, found);
   }
 }
+
+/**
+ * Decision 313: a Ruin board's score against the save's `ruin` record. A season's board takes only that season's
+ * facts: the Highest Ruin no higher than the season's best, the Fastest Ruin 25 clear no faster than its fastest. A
+ * checker before the record reports no Ruin facts and contradicts nothing (the entry stays as the other checks left
+ * it).
+ */
+export const ruinContradiction = (
+  board: Pick<Leaderboard, 'key' | 'season'>,
+  score: number,
+  found: Pick<
+    HeroSummary,
+    'ruinSeason' | 'ruinSeasonBest' | 'ruinSeasonFastestMs'
+  >,
+): string | undefined => {
+  if (board.key !== 'ruin' && board.key !== 'ruin25') return undefined;
+  if (found.ruinSeason === undefined) return undefined;
+  const best =
+    found.ruinSeason === board.season ? (found.ruinSeasonBest ?? 0) : 0;
+  const fastest =
+    found.ruinSeason === board.season ? (found.ruinSeasonFastestMs ?? 0) : 0;
+  if (board.key === 'ruin' && score > best)
+    return `the save's best Ruin in season ${board.season} is ${best}`;
+  if (board.key === 'ruin25' && (fastest === 0 || score < fastest))
+    return fastest === 0
+      ? `the save has no Ruin 25 clear in season ${board.season}`
+      : `the save's fastest Ruin 25 clear in season ${board.season} is ${fastest} ms`;
+  return undefined;
+};

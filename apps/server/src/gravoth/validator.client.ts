@@ -12,6 +12,14 @@ export interface HeroSummary {
   life: number;
   charts: number;
   highestChartTier: number;
+  /** Decision 313: the hero's best Ruin (0 none); absent from a checker before it. */
+  ruinBest?: number;
+  /** Decision 313: the season the next two are of; absent from a checker before it. */
+  ruinSeason?: number;
+  /** Decision 313: the best Ruin cleared in `ruinSeason`; absent from a checker before it. */
+  ruinSeasonBest?: number;
+  /** Decision 313: the fastest Ruin 25+ map clear in `ruinSeason`, ms (0 none); absent from a checker before it. */
+  ruinSeasonFastestMs?: number;
 }
 
 export interface SaveReport {
@@ -56,6 +64,14 @@ export interface HeroCheck {
   ehp: number;
   life: number;
   highestChartTier: number;
+  /** Decision 313: the hero's best Ruin (0 none); absent from a checker before it. */
+  ruinBest?: number;
+  /** Decision 313: the season the next two are of; absent from a checker before it. */
+  ruinSeason?: number;
+  /** Decision 313: the best Ruin cleared in `ruinSeason`; absent from a checker before it. */
+  ruinSeasonBest?: number;
+  /** Decision 313: the fastest Ruin 25+ map clear in `ruinSeason`, ms (0 none); absent from a checker before it. */
+  ruinSeasonFastestMs?: number;
 }
 
 export interface HeroesReport {

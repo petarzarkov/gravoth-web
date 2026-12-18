@@ -3,6 +3,8 @@ import {
   BuildSnapshot,
   HARDCORE_PREFIX,
   HERO_CLASSES,
+  gameBoardKey,
+  isFrozen,
   isHeroPath,
   type HeroClass,
 } from '@gravoth/contracts';
@@ -344,17 +346,20 @@ export class RealmSync {
     }
   }
 
-  /** Season 0's boards by the game's key (`pit_floor`, `hc_pit_floor`). */
+  /**
+   * The boards a realm's records land on, by the game's key: season 0's (`marks`, `hc_marks`) and every season's
+   * (decision 313: `ruin_s1`, `hc_ruin25_s1`). The pre-revamp season's frozen boards (`pit_floor`, `chart_tier`,
+   * `map_s16`) are left out: they show as they stand and take no new record.
+   */
   private async boards(): Promise<Map<string, Leaderboard>> {
-    const rows = await this.db
-      .select()
-      .from(leaderboard)
-      .where(eq(leaderboard.season, 0));
+    const rows = await this.db.select().from(leaderboard);
     return new Map(
-      rows.map((row) => [
-        row.hardcore ? `${HARDCORE_PREFIX}${row.key}` : row.key,
-        row,
-      ]),
+      rows
+        .filter((row) => row.season > 0 || !isFrozen(row.key))
+        .map((row) => {
+          const key = gameBoardKey(row.key, row.season);
+          return [row.hardcore ? `${HARDCORE_PREFIX}${key}` : key, row];
+        }),
     );
   }
 }
