@@ -1,8 +1,10 @@
 import {
   Anchor,
+  Badge,
   Button,
   Card,
   Group,
+  List,
   SimpleGrid,
   Stack,
   Text,
@@ -27,7 +29,7 @@ const SHOTS = [
 const FEATURES: readonly (readonly [string, string])[] = [
   [
     'Five acts, the whole story',
-    "Ashfall and its crypts, the buried city of lamps, the Silent Sea with the Halcyon frozen into the ice, Gravoth itself in Act IV, and Act V, The Bound Dragon: climb from Highcairn's mountain village past the Cult Fortress and the Temple-City to Vaelgrim, the Dragon-Priest. Every boss has its entrance, its phases and its death.",
+    "Ashfall and its crypts, the buried city of lamps, the Silent Sea with the Halcyon frozen into the ice, Gravoth itself in Act IV, and Act V, The Bound Dragon: climb from Highcairn's mountain village past the Cult Fortress and the Temple-City to Vaelgrim, the Dragon-Priest, whose dragon rises for the last phase of his fight. Every boss has its entrance, its phases and its death.",
   ],
   [
     'Seven fighting styles, level 70',
@@ -35,7 +37,7 @@ const FEATURES: readonly (readonly [string, string])[] = [
   ],
   [
     'The endgame, Charts of the Old Kingdom',
-    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 60-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130.",
+    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 60-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130. On tier 16 the Ruin raises the challenge without end, with seasonal leaderboards for the highest Ruin and the fastest Ruin 25.",
   ],
   [
     "The Bone Pit's trials",
@@ -61,6 +63,64 @@ const FEATURES: readonly (readonly [string, string])[] = [
     'Walk the world without loading screens',
     'Neighbouring zones join, so you cross from one into the next on foot.',
   ],
+];
+
+/** The latest releases, newest first, from the game's release notes (player-facing). */
+const UPDATES: readonly {
+  readonly version: string;
+  readonly name: string;
+  readonly date: string;
+  readonly points: readonly string[];
+}[] = [
+  {
+    version: '0.15.4',
+    name: 'The Dragon Wakes',
+    date: '19 Dec 2026',
+    points: [
+      "Vaelgrim's dragon rises out of the temple's drop in the last phase of his fight and breathes fire with each volley.",
+      'Ashwings are reborn as sixteen ribbons of living flame, for every Patron who owns them.',
+      'Fights read more easily: your own ground marks have their own colour, champions show their affixes as icons, and pillars fade when they cover a fight.',
+      'A smoother first hour: items are picked up automatically, hints come one at a time, and talents take one tap.',
+      'Bulwark Shout can no longer reach near-immunity, and saves holding a Ruinous item save normally again.',
+    ],
+  },
+  {
+    version: '0.15.3',
+    name: 'Into the Ruin',
+    date: '18 Dec 2026',
+    points: [
+      'The Ruin: a dial on tier 16 charts that raises the challenge without end, with forced afflictions every 10 Ruin and Ruinous item lines from Ruin 15.',
+      'Seasonal leaderboards for the highest Ruin and the fastest Ruin 25, and four avatar borders to earn.',
+      "Act V joins the atlas as a fifth region of twelve charts, and the Dragon Temple is Vaelgrim's hall.",
+      'Damage over time is reworked so every stack ticks in full, and all five acts got a look pass.',
+    ],
+  },
+  {
+    version: '0.15.2',
+    name: 'Level 70',
+    date: '13 Dec 2026',
+    points: [
+      'Heroes grow to level 70, skills keep growing with them, and supports reach a seventh tier.',
+      'Every Act V quest can be finished, with its scenes and its ending.',
+    ],
+  },
+  {
+    version: '0.15.1',
+    name: 'Stone and Ash',
+    date: '12 Dec 2026',
+    points: [
+      "The Huntress's and the Cutthroat's skills hit harder as they level, and the BUILDS guides are redone for every style.",
+      "The wilds of Acts I, II and V are built from their own stone, and Act IV's ruins look rougher and more natural.",
+    ],
+  },
+  {
+    version: '0.15.0',
+    name: 'The Bound Dragon',
+    date: '11 Dec 2026',
+    points: [
+      "Act V, two new fighting styles (the Cutthroat and the Huntress), the Bone Pit's six trials, five new hero bodies and a deeper endgame.",
+    ],
+  },
 ];
 
 /** gravoth.petarzarkov.com's home: what the game is, its screenshots, the Play link, and the way to the boards. */
@@ -128,6 +188,39 @@ export const LandingPage = () => {
           in his hall for a rematch, and the Bone Pit's trials. Build a hero
           from seven fighting styles up to level 70, swear three ascendancy
           rites, forge your gear and hire a sell-sword to fight beside you.
+        </Text>
+      </Card>
+
+      <Card className="prose">
+        <Title order={2} mb="sm">
+          What&apos;s new
+        </Title>
+        <Text mb="md" c="dimmed">
+          Gravoth is updated every few days. The latest releases:
+        </Text>
+        <Stack gap="lg">
+          {UPDATES.map((update) => (
+            <div key={update.version}>
+              <Group gap="sm" mb={6}>
+                <Badge variant="light" color="gold">
+                  {update.version}
+                </Badge>
+                <Text fw={600}>{update.name}</Text>
+                <Text size="sm" c="dimmed">
+                  {update.date}
+                </Text>
+              </Group>
+              <List spacing={4} size="sm">
+                {update.points.map((point) => (
+                  <List.Item key={point}>{point}</List.Item>
+                ))}
+              </List>
+            </div>
+          ))}
+        </Stack>
+        <Text mt="md" size="sm">
+          Next, in the works: sockets, gems and jewels for your gear, new
+          skills, a fourth aura slot and tougher endgame monsters.
         </Text>
       </Card>
 
