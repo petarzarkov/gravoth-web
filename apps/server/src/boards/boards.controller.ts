@@ -15,6 +15,7 @@ import {
   ListBoards,
   ReadBoard,
   SubmitScore,
+  gameBoardKey,
 } from '@gravoth/contracts';
 import {
   Boards,
@@ -24,6 +25,7 @@ import {
   type SubmitResult,
 } from './boards.service.js';
 import { MarkPresence } from '../presence/presence.js';
+import { isGameClient } from '../auth/game-sessions.js';
 
 const listBoards = { query: ListBoards } as const;
 const readBoard = { params: BoardKey, query: ReadBoard } as const;
@@ -51,9 +53,18 @@ export class BoardsController {
   @Public()
   @Get('/', listBoards)
   async list({
+    req,
     query,
   }: Input<typeof listBoards>): Promise<{ boards: BoardView[] }> {
-    return { boards: await this.boards.list(query) };
+    const boards = await this.boards.list(query);
+    // 2026-12-19: the game (v0.15.3) knows a board by `key` and `hardcore` alone, so a seasonal board (`ruin` in season 1)
+    // read as missing ("The hardcore boards are not open yet") though the game's own key (`hc_ruin_s1`) reads it. The
+    // game is given every board under its game key (`ruin_s1`); the website keeps `key` and `season` apart.
+    return {
+      boards: isGameClient(req.headers)
+        ? boards.map((b) => ({ ...b, key: gameBoardKey(b.key, b.season) }))
+        : boards,
+    };
   }
 
   /** A public read that still knows the caller when there is one: their own hidden name, and the friends view. */

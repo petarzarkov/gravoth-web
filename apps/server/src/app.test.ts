@@ -212,4 +212,22 @@ describe('the board catalog', () => {
       404,
     );
   });
+
+  it('gives the game every board under its game key (a season in the key)', async () => {
+    const response = await fetch(`${base}/api/leaderboards`, {
+      headers: { 'x-gravoth-client': 'game/0.15.3' },
+    });
+    const body = (await response.json()) as {
+      boards: { key: string; hardcore: boolean; season: number }[];
+    };
+    expect(response.status).toBe(200);
+    const keys = body.boards.map((b) => b.key);
+    expect(keys).toContain('ruin_s1');
+    expect(keys).toContain('ruin25_s1');
+    expect(keys).toContain('pit_floor');
+    expect(keys).not.toContain('ruin');
+    expect(
+      body.boards.find((b) => b.key === 'ruin_s1' && b.hardcore),
+    ).toMatchObject({ season: 1 });
+  });
 });
