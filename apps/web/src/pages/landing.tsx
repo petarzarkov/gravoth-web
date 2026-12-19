@@ -16,13 +16,13 @@ import { DISCORD_URL, PLAY_URL } from '../links.js';
 import { Link } from '../router.js';
 
 const SHOTS = [
-  ['v0150-01-act5-wyrm-road-fight', "Climb the dragon's mountain in Act V"],
-  ['v0150-02-boss-vaelgrim-dragon', 'Face Vaelgrim, the Dragon-Priest'],
-  ['v0150-03-cutthroat-fan-of-knives', 'Carve through packs as the Cutthroat'],
-  ['v0150-04-huntress-skyfall-valkyrie', 'Rain javelins as the Huntress'],
-  ['v0150-05-bone-pit-the-ring', "Survive the Bone Pit's trials"],
-  ['v0150-06-chart-affixed-elite', 'Hunt elite packs across endgame maps'],
-  ['v0150-07-town-lanternhold', 'Rest in the lantern city'],
+  ['v0155-01-cult-fortress-fight', 'Storm the Cult Fortress in Act V'],
+  ['v0155-02-vaelgrim-dragon-breath', "Survive Vaelgrim's dragon fire"],
+  ['v0155-03-huntress-forked-lance', 'Shatter packs with Forked Lance'],
+  ['v0155-04-cutthroat-fan-of-knives', 'Fan your knives as the Cutthroat'],
+  ['v0155-05-storm-call', 'Call down the storm on a pack'],
+  ['v0155-06-ruin-affixed-elites', 'Climb the Ruin past tier 16'],
+  ['v0155-07-town-lanternhold', 'Rest in the lantern city'],
   ['v0150-08-loot-temple-city', 'Chase uniques that light the ground'],
 ] as const;
 
@@ -53,7 +53,7 @@ const FEATURES: readonly (readonly [string, string])[] = [
   ],
   [
     'Loot that matters',
-    'Magic, rare and unique items with build-changing powers. Forge your gear: add, raise, lock or remove an affix, corrupt it once its heat is spent, or spend Remnants on a pick-one-of-three craft. A gambler, a stash with tabs, and a sell-sword at your side who wears the gear you give.',
+    'Magic, rare and unique items with build-changing powers, and gear with up to three sockets for gems and jewels. Forge your gear: add, raise, lock or remove an affix, corrupt it once its heat is spent, or spend Remnants on a pick-one-of-three craft. A gambler, a stash with tabs, and a sell-sword at your side who wears the gear you give.',
   ],
   [
     'Your hero, your look',
@@ -72,6 +72,18 @@ const UPDATES: readonly {
   readonly date: string;
   readonly points: readonly string[];
 }[] = [
+  {
+    version: '0.15.5',
+    name: 'Set in Stone',
+    date: '20 Dec 2026',
+    points: [
+      'Sockets, gems and jewels: gear rolls up to three sockets; six gems in five tiers give a bonus by where they sit, and jewels carry lines of their own.',
+      'Two new skills: Thunderstroke throws lightning blades from a melee strike, and Forked Lance is an ice javelin that shatters into forks that chain through a pack.',
+      'A fourth aura slot at level 65, 13 new aura and war cry supports, and new Might talents for melee defence.',
+      "Every player skill's effects are redone, and Vaelgrim's dragon breathes one stream of fire.",
+      'Monsters hit harder from Act 4 on with six new readable affixes, and the first hour is smoother.',
+    ],
+  },
   {
     version: '0.15.4',
     name: 'The Dragon Wakes',
@@ -219,8 +231,8 @@ export const LandingPage = () => {
           ))}
         </Stack>
         <Text mt="md" size="sm">
-          Next, in the works: sockets, gems and jewels for your gear, new
-          skills, a fourth aura slot and tougher endgame monsters.
+          Next, in the works: local item mods with new elemental, ailment and
+          defence lines, and more skill effects.
         </Text>
       </Card>
 
