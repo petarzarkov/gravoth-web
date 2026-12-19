@@ -68,8 +68,11 @@ still show, but a realm's records no longer land on them. The Ruin's boards
 (`ruin`, Highest Ruin; `ruin25`, Fastest Ruin 25 clear) are in `RUIN_SEASON`.
 Their game key carries the season (`ruin_s1`, `hc_ruin25_s1`):
 `boardOfGameKey` and `gameBoardKey` convert between the two forms, the routes
-take either one, and the website links a season's board by its game key. A new
-season means bumping `RUIN_SEASON` here and `RuinRules.Season` in the game, in
+take either one, and the website links a season's board by its game key. The
+catalogue (`GET /api/leaderboards`) gives a game client (`x-gravoth-client:
+game/...`) every board under its game key, since the game knows a board by `key`
+and `hardcore` alone (v0.15.3 read the Ruin's boards as not open, 2026-12-19);
+the website gets `key` and `season` apart. A new season means bumping `RUIN_SEASON` here and `RuinRules.Season` in the game, in
 the same release.
 
 A player's picture is one of the game's 42 portraits (`AVATAR_PORTRAITS`, a
