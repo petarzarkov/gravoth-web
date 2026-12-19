@@ -173,13 +173,13 @@ const MESSAGES: Record<string, string> = {
 /** Words for an error code; an unknown one is shown as is. */
 export const messageFor = (code: string): string => MESSAGES[code] ?? code;
 
-/** Decision 313: a board's order, with its season or the pre-revamp season's close. */
+/** Decision 313: a board's order, with its season or the legacy boards' close. */
 export const boardSub = (
   board: Pick<BoardView, 'sort' | 'season' | 'frozen'>,
 ): string =>
   [
     board.sort === 'asc' ? 'Fastest first' : 'Highest first',
-    board.frozen ? 'Pre-revamp season, closed' : null,
+    board.frozen ? 'Legacy, closed' : null,
     board.season > 0 ? `Season ${board.season}` : null,
   ]
     .filter((part) => part !== null)
