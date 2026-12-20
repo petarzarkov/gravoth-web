@@ -85,6 +85,12 @@ body {
   text-align: right;
 }
 
+/* A player page's record set with an older build: its score opens that build ("As it was for this record"). */
+.record-build {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
 .row-mine {
   background: rgba(255, 199, 89, 0.08);
 }

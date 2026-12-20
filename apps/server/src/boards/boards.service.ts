@@ -25,6 +25,11 @@ import {
 } from '../database/schema.js';
 import { markOf, markOfRow, type Mark } from './board-cursor.js';
 import { Builds, toBuildView } from '../heroes/builds.service.js';
+import {
+  currentBuild,
+  currentBuildOf,
+  currentColumns,
+} from './current-build.js';
 import { Heroes } from '../heroes/heroes.service.js';
 import type { PageQuery } from '../http/page-query.js';
 import { avatarView } from '../players/avatars.js';
@@ -65,7 +70,6 @@ const e = leaderboardEntry;
 const entryColumns = getTableColumns(e);
 /** Every build column but the rules checker's card, which only the build card route sends. */
 const { card: _card, ...buildColumns } = getTableColumns(heroBuild);
-
 export const toBoardView = (board: Leaderboard): BoardView => ({
   key: board.key,
   title: board.title,
@@ -394,11 +398,13 @@ export class Boards {
   ) {
     const ascending = (scope.board.sort === 'asc') !== query.reverse;
     const tie = query.reverse ? desc : asc;
+    // The hero's newest build is read with the row, never kept with it; he has the record's, so he has a newest one.
     return this.db
       .select({
         entry: e,
         hero,
         build: buildColumns,
+        current: currentColumns,
         displayName: profile.displayName,
         publicProfile: profile.publicProfile,
         avatarKind: profile.avatarKind,
@@ -409,6 +415,10 @@ export class Boards {
       .from(e)
       .innerJoin(hero, eq(hero.id, e.heroId))
       .innerJoin(heroBuild, eq(heroBuild.id, e.buildId))
+      .innerJoin(
+        currentBuild,
+        eq(currentBuild.id, this.builds.newestId(e.heroId)),
+      )
       .innerJoin(user, eq(user.id, e.userId))
       .leftJoin(profile, eq(profile.userId, e.userId))
       .where(and(this.scoped(scope), query.where))
@@ -495,6 +505,7 @@ export class Boards {
         hardcore: row.hero.hardcore,
       },
       build: toBuildView(row.build),
+      current: currentBuildOf(row),
       // A hidden player's row says nothing of the player, the badge included.
       ...supporterField(visible && row.supporter),
     };

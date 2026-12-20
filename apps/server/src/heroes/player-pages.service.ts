@@ -148,6 +148,7 @@ export class PlayerPages {
         season: sql<number>`${leaderboard.season}`.as('season'),
         boardId: sql<number>`${e.boardId}`.as('board_id'),
         score: sql<number>`${e.score}`.as('score'),
+        buildId: sql<string>`${e.buildId}`.as('build_id'),
         rank: sql<number>`(row_number() over (partition by ${e.boardId} order by case when ${leaderboard.sort} = 'desc' then -${e.score} else ${e.score} end, ${e.achievedAt}, ${e.id}))::int`.as(
           'rank',
         ),
@@ -174,6 +175,7 @@ export class PlayerPages {
         board: `${row.hardcore ? HARDCORE_PREFIX : ''}${gameBoardKey(row.key, Number(row.season))}`,
         score: Number(row.score),
         rank: row.rank,
+        buildId: row.buildId,
       });
       found.set(row.heroId, list);
     }

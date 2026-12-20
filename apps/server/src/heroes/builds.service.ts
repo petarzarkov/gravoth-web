@@ -1,6 +1,7 @@
 import type { SqlTransaction } from '@dunx/infra/db';
 import { HttpError, HttpStatusCode } from '@dunx/http';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql, type AnyColumn, type SQL } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 import { Db } from '../database/db.js';
 import {
   hero,
@@ -15,8 +16,13 @@ import { supporterField, supporterNow } from '../supporter/supporter-sql.js';
 import type * as schema from '../database/schema.js';
 import type { BuildSnapshot, BuildSummary, CardPage } from '@gravoth/contracts';
 import { toHeroView } from './heroes.service.js';
-import type { BuildCard, BuildView } from '@gravoth/contracts';
-export type { BuildCard, BuildView };
+import type { BuildCard, BuildRef, BuildView } from '@gravoth/contracts';
+export type { BuildCard, BuildRef, BuildView };
+
+/** The `hero_builds` a newest-build subquery reads, apart from any `hero_builds` its outer query joins. */
+const later = alias(heroBuild, 'later_build');
+/** A build card's hero's newest build. */
+const newest = alias(heroBuild, 'newest_build');
 
 /** What the rules checker worked out for a build, laid over what the game sent. */
 export interface CheckedNumbers {
@@ -45,6 +51,20 @@ export const toBuildView = (row: Omit<HeroBuild, 'card'>): BuildView => ({
   auras: row.auras,
   extras: row.extras,
   summary: row.summary,
+  createdAt: row.createdAt.toISOString(),
+});
+
+export const toBuildRef = (row: {
+  readonly id: string;
+  readonly revision: number;
+  readonly gameVersion: string;
+  readonly level: number;
+  readonly createdAt: Date;
+}): BuildRef => ({
+  id: row.id,
+  revision: row.revision,
+  gameVersion: row.gameVersion,
+  level: row.level,
   createdAt: row.createdAt.toISOString(),
 });
 
@@ -79,6 +99,20 @@ export class Builds {
     checked: CheckedNumbers,
   ): Promise<HeroBuild> {
     return (await this.store(tx, owner, build, checked)).build;
+  }
+
+  /**
+   * The id of a hero's newest build (its highest revision; the later of two at one, which the unique key never lets
+   * happen), as SQL a query joins on: read with the query, so a board row or a page always names the build the hero
+   * has now.
+   */
+  newestId(heroId: AnyColumn | SQL): SQL {
+    return sql`(${this.db
+      .select({ id: later.id })
+      .from(later)
+      .where(eq(later.heroId, heroId))
+      .orderBy(desc(later.revision), desc(later.createdAt))
+      .limit(1)})`;
   }
 
   /** The hero's newest build (its highest revision), or undefined before the first. */
@@ -170,9 +204,18 @@ export class Builds {
         profile,
         image: user.image,
         supporter: supporterNow(hero.userId),
+        newest: {
+          id: newest.id,
+          revision: newest.revision,
+          gameVersion: newest.gameVersion,
+          level: newest.level,
+          createdAt: newest.createdAt,
+        },
       })
       .from(heroBuild)
       .innerJoin(hero, eq(hero.id, heroBuild.heroId))
+      // The hero has this build, so he has a newest one.
+      .innerJoin(newest, eq(newest.id, this.newestId(hero.id)))
       .innerJoin(user, eq(user.id, hero.userId))
       .leftJoin(profile, eq(profile.userId, hero.userId))
       .where(eq(heroBuild.id, id))
@@ -193,6 +236,9 @@ export class Builds {
           : null,
       // A hidden player's card says nothing of the player, the badge included.
       ...supporterField(visible && row.supporter),
+      ...(row.newest.id === row.build.id
+        ? {}
+        : { current: toBuildRef(row.newest) }),
     };
   }
 }

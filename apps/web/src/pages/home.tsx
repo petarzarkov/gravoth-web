@@ -16,6 +16,7 @@ import { PlayerAvatar } from '../components/avatar.js';
 import { Empty, HeroBadges, Loaded } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
+import { entryHref, heroNow } from '../current.js';
 import { boardSub, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
 
@@ -30,7 +31,7 @@ const RANK_COLOURS = ['var(--gold)', '#d9d9d9', '#d98f52'];
 /** Whether any of these rows' heroes wears an avatar border (then every picture sits in a frame's square). */
 const anyBorder = (page: BoardPage): boolean =>
   page.entries.data.some(
-    (entry) => avatarBorderOf(entry.build.extras['border']) !== null,
+    (entry) => avatarBorderOf(heroNow(entry).border) !== null,
   );
 
 /** One board's card: its top three, and the way in. */
@@ -76,15 +77,13 @@ const BoardCard = ({ board }: { board: BoardView }) => {
                       avatar={entry.player.avatar}
                       size={30}
                       border={
-                        anyBorder(page)
-                          ? (entry.build.extras['border'] ?? null)
-                          : undefined
+                        anyBorder(page) ? heroNow(entry).border : undefined
                       }
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <UnstyledButton
                         component={Link}
-                        to={`/builds/${entry.build.id}`}
+                        to={entryHref(entry)}
                         display="block"
                       >
                         <Text fw={600} truncate>

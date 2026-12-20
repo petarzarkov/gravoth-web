@@ -530,9 +530,20 @@ describe('a player page', () => {
       revision: 1,
       extras: { border: 'pit_30' },
     });
+    // Each record names the build that set it: here the hero's newest.
     expect(kriso?.records).toEqual([
-      { board: 'pit_floor', score: 44, rank: 1 },
-      { board: 'chart_tier', score: 6, rank: 1 },
+      {
+        board: 'pit_floor',
+        score: 44,
+        rank: 1,
+        buildId: kriso?.build?.id ?? '',
+      },
+      {
+        board: 'chart_tier',
+        score: 6,
+        rank: 1,
+        buildId: kriso?.build?.id ?? '',
+      },
     ]);
     expect(page.body.heroes[3]?.hero.hardcore).toBe(true);
   });
@@ -552,6 +563,7 @@ describe('a player page', () => {
       board: 'pit_floor',
       score: 44,
       rank: 2,
+      buildId: page.body.heroes[0]?.build?.id ?? '',
     });
     const board = await get<{
       entries: { data: { hero: { name: string }; rank: number }[] };

@@ -8,7 +8,7 @@ import {
   type HeroPath,
 } from './constants.js';
 import type { AvatarView } from './avatar.js';
-import { BuildSnapshot, type BuildView } from './build.js';
+import { BuildSnapshot, type BuildRef, type BuildView } from './build.js';
 import { PageQuery, type Page } from './pagination.js';
 
 /** A board's key in a path: the game's own (`pit_floor`, `hc_pit_floor`). */
@@ -91,7 +91,31 @@ export interface BoardList {
 export type ShownVerdict = 'pending' | 'verified';
 export type Verdict = ShownVerdict | 'flagged';
 
-/** One row of a board: its place, the score, who set it, and the whole build that set it. */
+/**
+ * The hero as he is now: his newest build (the highest revision he uploaded), read when the row is, never stored with
+ * the record. The board's own columns (rank, score, time) stay the record's; the hero's (level, DPS, EHP, the border,
+ * the check) are this build's, and the row opens it.
+ */
+export interface CurrentBuild extends BuildRef {
+  readonly ascendancy: string | null;
+  readonly dps: number;
+  readonly clearDps: number;
+  readonly ehp: number;
+  readonly life: number;
+  readonly energyShield: number;
+  /** The hero's best avatar border as this build names it (`extras.border`, one of `AVATAR_BORDERS`), or null. */
+  readonly border: string | null;
+  /**
+   * The record's verdict when this is the record's build. A later build is `verified` when the rules checker made it
+   * (an online hero's build is its read of the realm) or read its save (the build carries its card), else `pending`.
+   */
+  readonly verdict: ShownVerdict;
+}
+
+/**
+ * One row of a board: its place, the score, who set it, and the whole build that set it (`build`, the record's
+ * snapshot, as the game's BOARDS opens it), with the hero as he is now beside it (`current`).
+ */
 export interface EntryView {
   /** 1 for the best, in the view asked for (the whole board, or the caller and their friends). */
   readonly rank: number;
@@ -118,7 +142,10 @@ export interface EntryView {
     readonly path: HeroPath | null;
     readonly hardcore: boolean;
   };
+  /** The build the record was set with: a snapshot that never changes. */
   readonly build: BuildView;
+  /** The hero's newest build; the same build as `build` until the hero uploads another. Absent from a server before it. */
+  readonly current?: CurrentBuild;
   /**
    * The player's account holds an active supporter subscription now (the Lantern-bearer, a thank-you with no gameplay
    * advantage): the website and the game draw the lantern badge. Absent otherwise, and on a hidden player's row.

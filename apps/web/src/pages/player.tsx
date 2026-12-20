@@ -32,6 +32,7 @@ import {
 } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
+import { buildHref } from '../current.js';
 import { CLASS_NAMES, formatCompact, formatScore } from '../format.js';
 import { Link } from '../router.js';
 
@@ -70,7 +71,10 @@ export const bestBorder = (
   return best;
 };
 
-/** One hero as a card: name (to its build), class and hardcore, online, level, DPS and EHP, and its records. */
+/**
+ * One hero as a card: name (to his current build, his newest), class and hardcore, online, level, DPS and EHP, and his
+ * records. A record set with an older build opens his current build with "As it was for this record" from its score.
+ */
 const HeroCard = ({ entry }: { entry: PlayerHero }) => {
   const { hero, build, records } = entry;
   return (
@@ -162,9 +166,23 @@ const HeroCard = ({ entry }: { entry: PlayerHero }) => {
                   </Anchor>
                 )}
                 <Group gap={6} wrap="nowrap">
-                  <Text size="sm" className="score">
-                    {formatScore(record.score, board.format)}
-                  </Text>
+                  {build === null ||
+                  record.buildId === undefined ||
+                  record.buildId === build.id ? (
+                    <Text size="sm" className="score">
+                      {formatScore(record.score, board.format)}
+                    </Text>
+                  ) : (
+                    <Anchor
+                      component={Link}
+                      to={buildHref(build.id, record.buildId)}
+                      size="sm"
+                      className="score record-build"
+                      title="The build this record was set with"
+                    >
+                      {formatScore(record.score, board.format)}
+                    </Anchor>
+                  )}
                   <Badge size="xs" variant="light" color="gray">
                     #{record.rank}
                   </Badge>

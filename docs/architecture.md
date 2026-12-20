@@ -153,6 +153,36 @@ sent them; the website shows the higher of the two numbers
 Board rows and player pages show only the hero's level, which was never capped
 below 100.
 
+**The hero as they are now (2026-12-20).** The developer: "we keep snapshots of
+builds in leaderboards instead of showing the current values of the player
+heros build". Taken as recommended:
+
+- A board row keeps its **record**: rank, score, time and verdict, and `build`,
+  the build that set it, a snapshot that never changes (the game's BOARDS opens
+  it).
+- Beside it the row carries `current` (`CurrentBuild`): the hero's newest build
+  (the highest revision, `Builds.newestId`, a subquery joined with every read
+  and never stored or cached), with its id, level, DPS, EHP, border and check.
+  The check is the record's while that build is the record's; a later build is
+  `verified` when the rules checker made it (an online hero's builds are its
+  reads of the realm) or read its save, else `pending`
+  (`boards/current-build.ts`).
+- The website's hero columns (level, DPS, EHP, the border, the check) are
+  `current`'s, the supporter badge and the class were the hero's already, and
+  a row's score says "set at Lv 60" when the hero has levelled since. A row, a
+  player page's hero and the boards' top three open the current build, naming
+  the record's: `/builds/<current>?record=<record>`. That page switches between
+  "Now" and "As it was for this record" (`?as=record`), each with its level and
+  date (`apps/web/src/current.ts`); a `record` of another hero is ignored.
+- A build card (`GET /api/builds/:id`) names the hero's newest build as
+  `current` when it is not that one, so an older build opened by itself (an old
+  link, the game) offers the way to the hero now. A player page's records name
+  their `buildId`, and a record's score there opens its build the same way.
+- All additive: a client that does not know `current` or `buildId` reads what it
+  always did, and the website reads a server without them as before. A hidden
+  player stays hidden in every one of these. A retired hero's row stays with
+  their last build; a deleted account takes its rows, heroes and builds with it.
+
 ## The online realm (decision 227)
 
 Each account (not a guest) has at most one realm: the game's own save holding all its

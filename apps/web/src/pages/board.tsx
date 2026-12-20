@@ -31,6 +31,7 @@ import {
 } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
+import { entryHref, heroNow } from '../current.js';
 import { boardSub, formatCompact, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
 import { isGuest, useSession } from '../session.js';
@@ -39,6 +40,10 @@ import { isGuest, useSession } from '../session.js';
  * The rank, the hero (with its class and hardcore badges under the names) and the score on a phone; the class, level,
  * DPS, EHP and check columns from `sm` up. Each picture wears its hero's avatar border; while any row has one, every
  * picture sits in a frame's square so the names line up.
+ *
+ * The rank, the score and its time are the record's; the hero's columns (level, DPS, EHP, the border, the check) are
+ * his as he is now, his newest build (`current.ts`), which the row opens. When he has moved on since the record, the
+ * score says the level he set it at.
  */
 const EntryTable = ({
   board,
@@ -50,7 +55,7 @@ const EntryTable = ({
   me?: string | undefined;
 }) => {
   const framed = entries.some(
-    (entry) => avatarBorderOf(entry.build.extras['border']) !== null,
+    (entry) => avatarBorderOf(heroNow(entry).border) !== null,
   );
   return (
     <Table.ScrollContainer minWidth={320}>
@@ -76,85 +81,95 @@ const EntryTable = ({
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          {entries.map((entry) => (
-            <Table.Tr
-              key={entry.id}
-              className={
-                me !== undefined && entry.player.userId === me
-                  ? 'row-mine'
-                  : undefined
-              }
-            >
-              <Table.Td>
-                <Text ff="heading" fz="lg" c="dimmed">
-                  {entry.rank}
-                </Text>
-              </Table.Td>
-              <Table.Td>
-                <Group gap="sm" wrap="nowrap">
-                  <PlayerAvatar
-                    avatar={entry.player.avatar}
-                    size={34}
-                    border={
-                      framed
-                        ? (entry.build.extras['border'] ?? null)
-                        : undefined
-                    }
-                  />
-                  <div style={{ minWidth: 0 }}>
-                    <Anchor
-                      component={Link}
-                      to={`/builds/${entry.build.id}`}
-                      c="gray.0"
-                      fw={600}
-                      className="hero-link"
-                    >
-                      {entry.hero.name}
-                    </Anchor>
-                    {entry.player.userId === null ? (
-                      <Text size="xs" c="dimmed">
-                        {entry.player.displayName}
-                      </Text>
-                    ) : (
-                      <Group gap={4} wrap="nowrap" className="player-line">
-                        <Anchor
-                          component={Link}
-                          to={`/players/${entry.player.userId}`}
-                          size="xs"
-                          c="dimmed"
-                          className="player-link"
-                        >
+          {entries.map((entry) => {
+            const now = heroNow(entry);
+            const then = entry.build.level;
+            return (
+              <Table.Tr
+                key={entry.id}
+                className={
+                  me !== undefined && entry.player.userId === me
+                    ? 'row-mine'
+                    : undefined
+                }
+              >
+                <Table.Td>
+                  <Text ff="heading" fz="lg" c="dimmed">
+                    {entry.rank}
+                  </Text>
+                </Table.Td>
+                <Table.Td>
+                  <Group gap="sm" wrap="nowrap">
+                    <PlayerAvatar
+                      avatar={entry.player.avatar}
+                      size={34}
+                      border={framed ? now.border : undefined}
+                    />
+                    <div style={{ minWidth: 0 }}>
+                      <Anchor
+                        component={Link}
+                        to={entryHref(entry)}
+                        c="gray.0"
+                        fw={600}
+                        className="hero-link"
+                      >
+                        {entry.hero.name}
+                      </Anchor>
+                      {entry.player.userId === null ? (
+                        <Text size="xs" c="dimmed">
                           {entry.player.displayName}
-                        </Anchor>
-                        <SupporterMark supporter={entry.supporter} />
-                      </Group>
-                    )}
-                    <Box hiddenFrom="sm" mt={4}>
-                      <HeroBadges hero={entry.hero} size="xs" />
-                    </Box>
-                  </div>
-                </Group>
-              </Table.Td>
-              <Table.Td visibleFrom="sm">
-                <HeroBadges hero={entry.hero} />
-              </Table.Td>
-              <Table.Td visibleFrom="sm" className="num">
-                {entry.build.level}
-              </Table.Td>
-              <Table.Td className="num score">
-                {formatScore(entry.score, board.format)}
-              </Table.Td>
-              <Table.Td visibleFrom="md" className="num">
-                {formatCompact(entry.build.dps)}
-              </Table.Td>
-              <Table.Td visibleFrom="md" className="num">
-                {formatCompact(entry.build.ehp)}
-              </Table.Td>
-              <Table.Td visibleFrom="md">
-                <VerdictBadge verdict={entry.verdict} />
-              </Table.Td>
-            </Table.Tr>
-          ))}
+                        </Text>
+                      ) : (
+                        <Group gap={4} wrap="nowrap" className="player-line">
+                          <Anchor
+                            component={Link}
+                            to={`/players/${entry.player.userId}`}
+                            size="xs"
+                            c="dimmed"
+                            className="player-link"
+                          >
+                            {entry.player.displayName}
+                          </Anchor>
+                          <SupporterMark supporter={entry.supporter} />
+                        </Group>
+                      )}
+                      <Box hiddenFrom="sm" mt={4}>
+                        <HeroBadges hero={entry.hero} size="xs" />
+                      </Box>
+                    </div>
+                  </Group>
+                </Table.Td>
+                <Table.Td visibleFrom="sm">
+                  <HeroBadges hero={entry.hero} />
+                </Table.Td>
+                <Table.Td visibleFrom="sm" className="num">
+                  {now.level}
+                </Table.Td>
+                <Table.Td className="num score">
+                  {formatScore(entry.score, board.format)}
+                  {now.changed && then !== now.level ? (
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      className="record-level"
+                      title={`Set at level ${then}; level ${now.level} now`}
+                    >
+                      set at Lv {then}
+                    </Text>
+                  ) : null}
+                </Table.Td>
+                <Table.Td visibleFrom="md" className="num">
+                  {formatCompact(now.dps)}
+                </Table.Td>
+                <Table.Td visibleFrom="md" className="num">
+                  {formatCompact(now.ehp)}
+                </Table.Td>
+                <Table.Td visibleFrom="md">
+                  <VerdictBadge verdict={now.verdict} />
+                </Table.Td>
+              </Table.Tr>
+            );
+          })}
         </Table.Tbody>
       </Table>
     </Table.ScrollContainer>
@@ -240,8 +255,9 @@ export const BoardPage = ({ boardKey }: { boardKey: string }) => {
               <Group gap="xs">
                 {board.hardcore ? <HardcoreBadge /> : null}
                 <span>
-                  {boardSub(board)}. Online heroes only; each row opens the
-                  build that set it.
+                  {boardSub(board)}. Online heroes only; each row shows the
+                  hero's newest build, and the build that set the record is a
+                  tap away.
                 </span>
               </Group>
             }

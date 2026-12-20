@@ -1,4 +1,9 @@
-import type { BuildCard, CardPage, SkillGem } from '@gravoth/contracts';
+import type {
+  BuildCard,
+  BuildRef,
+  CardPage,
+  SkillGem,
+} from '@gravoth/contracts';
 import { ITEM_SLOTS, avatarBorderOf } from '@gravoth/contracts/constants';
 import {
   Badge,
@@ -8,13 +13,14 @@ import {
   Grid,
   Group,
   Paper,
+  SegmentedControl,
   SimpleGrid,
   Stack,
   Table,
   Text,
   Title,
 } from '@mantine/core';
-import { api } from '../api.js';
+import { api, withQuery } from '../api.js';
 import { PlayerAvatar } from '../components/avatar.js';
 import {
   Empty,
@@ -24,11 +30,13 @@ import {
   SupporterMark,
 } from '../components/bits.js';
 import { buildFacts } from '../build-facts.js';
+import { buildHref, recordQuery, type BuildShown } from '../current.js';
 import { withTrueLevels } from '../levels.js';
 import { ItemCard } from '../components/item-card.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
 import { CLASS_NAMES, formatCompact, formatDate, titleOf } from '../format.js';
+import { Link, useNavigation, useQuery } from '../router.js';
 
 /** Decision 230: the title the game sent with the build (a game since it does), else null. */
 const titleOfExtras = (extras: Record<string, unknown>): string | null => {
@@ -281,13 +289,107 @@ const Character = ({ build }: { build: BuildCard }) => {
   );
 };
 
+/** One side of the record switch: its name, and the build's level and date. */
+const SwitchLabel = ({ title, build }: { title: string; build: BuildRef }) => (
+  <Stack gap={0} align="center" className="record-switch-label">
+    <Text span fw={600} size="sm">
+      {title}
+    </Text>
+    <Text span size="xs" c="dimmed" className="num">
+      Level {build.level} · {formatDate(build.createdAt)}
+    </Text>
+  </Stack>
+);
+
+/**
+ * The hero now or as he was for a board record: a board row opens his current build and names the record's
+ * (`?record=`), and this switches between the two (`?as=record`), each with its date.
+ */
+const RecordSwitch = ({
+  now,
+  record,
+  shown,
+  onChange,
+}: {
+  now: BuildRef;
+  record: BuildRef;
+  shown: BuildShown;
+  onChange: (shown: BuildShown) => void;
+}) => (
+  <SegmentedControl
+    className="record-switch"
+    aria-label="Which build"
+    fullWidth
+    mb="lg"
+    radius="md"
+    value={shown}
+    onChange={(value) => onChange(value === 'record' ? 'record' : 'now')}
+    data={[
+      { value: 'now', label: <SwitchLabel title="Now" build={now} /> },
+      {
+        value: 'record',
+        label: <SwitchLabel title="As it was for this record" build={record} />,
+      },
+    ]}
+  />
+);
+
+/** An older build opened by itself (an old link, the game's BOARDS): the way to the hero as he is now. */
+const NewerNote = ({
+  build,
+  current,
+}: {
+  build: BuildRef;
+  current: BuildRef;
+}) => (
+  <Paper className="newer-build" p="sm" mb="lg" withBorder>
+    <Group justify="space-between" gap="sm">
+      <Text size="sm">
+        This build is from {formatDate(build.createdAt)}. The hero is level{' '}
+        {current.level} now.
+      </Text>
+      <Button
+        component={Link}
+        to={buildHref(current.id, build.id)}
+        variant="light"
+        size="xs"
+      >
+        See the hero now
+      </Button>
+    </Group>
+  </Paper>
+);
+
 export const BuildPage = ({ id }: { id: string }) => {
+  const query = useQuery();
+  const { navigate } = useNavigation();
+  const { record, shown } = recordQuery(query, id);
   const [build, reload] = useLoad(id, () => api.build(id));
+  const [recorded] = useLoad(`record:${record}`, () =>
+    record === null ? Promise.resolve(null) : api.build(record),
+  );
+  const show = (next: BuildShown) =>
+    navigate(
+      withQuery(`/builds/${encodeURIComponent(id)}`, {
+        record: record ?? undefined,
+        as: next === 'record' ? 'record' : undefined,
+      }),
+      { replace: true },
+    );
   return (
     <Loaded load={build} retry={reload}>
       {(loaded) => {
+        // The record's build, when the link named one of this hero's (a row of another hero's could not mean it).
+        const recordCard =
+          recorded.state === 'ready' &&
+          recorded.value !== null &&
+          recorded.value.heroId === loaded.heroId
+            ? recorded.value
+            : null;
+        const opened =
+          shown === 'record' && recordCard !== null ? recordCard : loaded;
         // A build from before v0.15.5 kept its skills at 40 and its items at 100, the true numbers in `extras.uncapped`.
-        const card = withTrueLevels(loaded);
+        const card = withTrueLevels(opened);
         const border = avatarBorderOf(card.extras['border']);
         return (
           <>
@@ -331,6 +433,18 @@ export const BuildPage = ({ id }: { id: string }) => {
               Build {card.revision} · game {card.gameVersion} ·{' '}
               {formatDate(card.createdAt)}
             </Text>
+            {recordCard === null ? (
+              loaded.current === undefined ? null : (
+                <NewerNote build={loaded} current={loaded.current} />
+              )
+            ) : (
+              <RecordSwitch
+                now={loaded}
+                record={recordCard}
+                shown={shown}
+                onChange={show}
+              />
+            )}
             <Grid gap="lg">
               <Grid.Col span={{ base: 12, md: 5 }}>
                 <Sheet build={card} />

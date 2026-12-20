@@ -199,6 +199,15 @@ export interface BuildView {
   readonly createdAt: string;
 }
 
+/** A build named from elsewhere (a board row's record, a build card's newer build): enough to link it and say when it is from. */
+export interface BuildRef {
+  readonly id: string;
+  readonly revision: number;
+  readonly gameVersion: string;
+  readonly level: number;
+  readonly createdAt: string;
+}
+
 /** `GET /api/builds/:id`: the build, the rules checker's own card pages, the hero, and its player when the profile is public. */
 export interface BuildCard extends BuildView {
   readonly card: CardPage[] | null;
@@ -209,4 +218,10 @@ export interface BuildCard extends BuildView {
   } | null;
   /** The hero's account holds an active supporter subscription now (the lantern badge); absent otherwise, and while `player` is null. */
   readonly supporter?: boolean;
+  /**
+   * The hero's current build (his newest upload, read with the card) when it is not this one: an older build, such as
+   * the one a board record was set with, links to the hero as he is now. Absent when this is the newest (and from a
+   * server before it).
+   */
+  readonly current?: BuildRef;
 }

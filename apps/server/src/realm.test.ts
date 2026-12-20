@@ -236,8 +236,18 @@ describe('an upload', () => {
         true,
         58,
         [
-          { board: 'marks', score: 70, rank: 1 },
-          { board: 'ruin_s1', score: 9, rank: 1 },
+          {
+            board: 'marks',
+            score: 70,
+            rank: 1,
+            buildId: pit[0]?.build.id ?? '',
+          },
+          {
+            board: 'ruin_s1',
+            score: 9,
+            rank: 1,
+            buildId: pit[0]?.build.id ?? '',
+          },
         ],
       ],
       ['Wren', true, 44, []],

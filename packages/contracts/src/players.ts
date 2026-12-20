@@ -12,11 +12,13 @@ export interface PlayerRecord {
   readonly board: string;
   readonly score: number;
   readonly rank: number;
+  /** The build the record was set with, which a later build of the hero leaves as it was. Absent from a server before it. */
+  readonly buildId?: string;
 }
 
 export interface PlayerHero {
   readonly hero: HeroView;
-  /** The hero's newest build (as a board row carries it), or null before the game sent one. */
+  /** The hero's current build: his newest (as a board row's `current` names it), or null before the game sent one. */
   readonly build: BuildView | null;
   readonly records: readonly PlayerRecord[];
 }
