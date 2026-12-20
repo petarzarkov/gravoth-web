@@ -122,6 +122,40 @@ The role counts from the account's next request (no new sign-in), and the
 account page then links Chat moderation. `bun run e2e` runs the same script in
 the e2e stack's container.
 
+## The release order: the server before the game
+
+A game build's snapshot is checked against the contract
+(`packages/contracts/src/build.ts`, `BuildSnapshot`) wherever it arrives: an
+offline hero's build from the game (`POST /api/heroes/:id/builds`) and the
+snapshot the rules checker writes for an online hero's realm
+(`/saves/snapshot`, `realm-sync.ts`). A value the contract does not allow,
+such as a line `kind` it does not list, refuses the whole snapshot: the game's
+post is answered 400 (HeroSync keeps the build due and sends it again later),
+and a realm's new build is not stored (a warning; the hero keeps its last
+build). A key the contract does not name is dropped unread, not refused.
+
+So a release whose game writes something new into its snapshot ships the
+server first. **v0.15.5 (D2b, sockets online)** is one: its Core names an
+item's sockets (`kind: "socket"` for the row, `"socketed"` for each socket with
+its `gem` or `jewel`) and marks local lines (`local: true`).
+
+1. **The server**, with the contract from `d2b` merged into `main`: the GHCR
+   image CI builds from that `main`, and the rules checker of the release's
+   Core, in one `./deploy-pi.sh` (with the developer's OK): `--build` with
+   `GAME_REPO` at the release commit, or `VALIDATOR_TAG` of the release once
+   its image is published. The checker writes the new kinds too, so it never
+   goes out before the server image that accepts them.
+2. **The game**: the Play upload and the GitHub release, only after the
+   server answers with the new contract.
+3. **The website** (Pages, from the same `main`) at any time: it draws an older
+   build exactly as before, and a new one's sockets as a head and a row a
+   socket in the gem's colour; the previous site shows them as plain lines.
+
+The order cannot be avoided any other way in this release: the game sends the
+kinds without asking the server what it accepts, and making it ask is a change
+to the game, not to this repository. The other way round is safe: a server with
+the new contract takes every older game's snapshot as it always did.
+
 ## The developer's setup list
 
 Values never go through an agent. Each line names where a value goes.

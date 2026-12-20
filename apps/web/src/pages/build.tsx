@@ -1,9 +1,4 @@
-import type {
-  BuildCard,
-  CardPage,
-  GearItem,
-  SkillGem,
-} from '@gravoth/contracts';
+import type { BuildCard, CardPage, SkillGem } from '@gravoth/contracts';
 import { ITEM_SLOTS, avatarBorderOf } from '@gravoth/contracts/constants';
 import {
   Badge,
@@ -23,15 +18,10 @@ import { api } from '../api.js';
 import { PlayerAvatar } from '../components/avatar.js';
 import { Empty, HeroBadges, Loaded, Panel } from '../components/bits.js';
 import { buildFacts } from '../build-facts.js';
+import { ItemCard } from '../components/item-card.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
-import {
-  CLASS_NAMES,
-  SLOT_NAMES,
-  formatCompact,
-  formatDate,
-  titleOf,
-} from '../format.js';
+import { CLASS_NAMES, formatCompact, formatDate, titleOf } from '../format.js';
 
 /** Decision 230: the title the game sent with the build (a game since it does), else null. */
 const titleOfExtras = (extras: Record<string, unknown>): string | null => {
@@ -175,50 +165,6 @@ const Skills = ({ build }: { build: BuildCard }) => {
   );
 };
 
-const Item = ({ item }: { item: GearItem }) => (
-  <Paper className={`item rarity-${item.rarity.toLowerCase()}`}>
-    <Text size="xs" c="dimmed" tt="uppercase" lts="0.14em">
-      {SLOT_NAMES[item.slot] ?? item.slot}
-    </Text>
-    <Title order={3} size="h5" className="item-name">
-      {item.name}
-    </Title>
-    {item.rarity === 'Normal' || item.name === item.base ? null : (
-      <Text size="sm" className="item-base">
-        {item.base}
-      </Text>
-    )}
-    <Text size="xs" c="dimmed" mt={6}>
-      Item level {item.itemLevel}
-      {item.quality === undefined || item.quality === 0
-        ? ''
-        : ` · Quality ${item.quality}%`}
-      {item.sockets === undefined || item.sockets === 0
-        ? ''
-        : ` · ${item.sockets} socket${item.sockets === 1 ? '' : 's'}`}
-    </Text>
-    {item.lines.length === 0 ? null : (
-      <ul className="item-lines">
-        {item.lines.map((line, index) => (
-          <li key={index} className={`line-${line.kind ?? 'plain'}`}>
-            {line.text}
-            {line.tier === undefined ? null : (
-              <Text span size="xs" c="dimmed" ml={6}>
-                T{line.tier}
-              </Text>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
-    {item.corrupted === true ? (
-      <Text size="sm" fw={600} mt="xs" className="item-corrupted">
-        Corrupted
-      </Text>
-    ) : null}
-  </Paper>
-);
-
 const Gear = ({ build }: { build: BuildCard }) => {
   const order = (slot: string) => {
     const index = (ITEM_SLOTS as readonly string[]).indexOf(slot);
@@ -232,7 +178,7 @@ const Gear = ({ build }: { build: BuildCard }) => {
       ) : (
         <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm">
           {gear.map((item) => (
-            <Item key={item.slot} item={item} />
+            <ItemCard key={item.slot} item={item} />
           ))}
         </SimpleGrid>
       )}

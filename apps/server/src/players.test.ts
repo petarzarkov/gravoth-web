@@ -217,6 +217,57 @@ describe("a hero's build", () => {
     ).toBeNull();
   });
 
+  it("keeps a d2b game build's sockets and local lines whole, and refuses a line kind no game sends (D2b)", async () => {
+    // A player of its own, so no other test's heroes or pages move.
+    const sola = await signUp(base, 'Sola', 'sola@players.test');
+    await register(sola, 'Gemma');
+    const lines = [
+      { text: '+96 to Evasion Rating', tier: 4, values: [96], local: true },
+      { text: '2 Sockets', kind: 'socket' },
+      {
+        text: 'Bright Bloodstone: +50 to maximum Life',
+        kind: 'socketed',
+        gem: { kind: 'blood', tier: 4, name: 'Bright Bloodstone' },
+      },
+      {
+        text: 'Magic Jewel: 9% increased maximum Life',
+        kind: 'socketed',
+        jewel: {
+          rarity: 'Magic',
+          itemLevel: 58,
+          name: 'Magic Jewel',
+          lines: ['9% increased maximum Life'],
+        },
+      },
+    ] satisfies BuildSnapshot['gear'][number]['lines'];
+    const gear: BuildSnapshot['gear'] = [
+      {
+        slot: 'Chest',
+        name: 'Dread Shroud',
+        base: 'Padded Vest',
+        rarity: 'Rare',
+        itemLevel: 70,
+        lines,
+      },
+    ];
+    const posted = await postBuild(sola, 'Gemma', {
+      build: { ...buildAt(0, 50), gameVersion: '0.15.5', gear },
+    });
+    expect(posted.status).toBe(200);
+    const card = await get<{ gear: BuildSnapshot['gear'] }>(
+      `/api/builds/${posted.body.build.id}`,
+    );
+    expect(card.body.gear[0]?.lines).toEqual(lines);
+
+    const unknown = await postBuild(sola, 'Gemma', {
+      build: {
+        ...buildAt(1, 50),
+        gear: [{ ...gear[0], lines: [{ text: 'x', kind: 'rune' }] }],
+      },
+    });
+    expect(unknown.status).toBe(400);
+  });
+
   it("is refused for another account's hero, a stranger, and a build that is not one", async () => {
     expect(
       (await postBuild(bo, 'Kriso', { build: buildAt(5, 40) })).status,

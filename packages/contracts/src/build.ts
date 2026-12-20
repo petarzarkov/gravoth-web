@@ -20,22 +20,56 @@ const count = (max: number) => z.number().int().min(0).max(max);
 /** The game's hero level cap (70 since decision 303), which skills, supports and auras follow. */
 const gemLevel = z.number().int().min(1).max(70);
 
-/** One line on an item: an implicit, an affix with its tier, a unique's line, a corruption. */
+/** The text of one item line, as the game's item card prints it. */
+const lineText = z.string().min(1).max(160);
+
+/**
+ * D2b (decision 318): a gem in a socket. `kind` is the game's frozen gem key (`cinder`, `rime`, `storm`, `iron`,
+ * `blood`, `hollow`: `Gravoth.Core`'s `GemDef.Key`), which the website colours; any other key is taken and drawn
+ * plain, so a later gem needs no server first.
+ */
+export const SocketGem = z.object({
+  kind: key,
+  /** Dull 1 to Radiant 5. */
+  tier: z.number().int().min(1).max(99),
+  name: label.optional(),
+});
+
+/** D2b (decision 318): a jewel in a socket, with its lines whole (the socket line's one text is cut at 160). */
+export const SocketJewel = z.object({
+  rarity: z.enum(RARITIES),
+  itemLevel: z.number().int().min(1).max(130),
+  name: label.optional(),
+  lines: z.array(lineText).max(8).default([]),
+});
+
+/**
+ * Every kind of item line. An affix has no kind (the game has no prefix and suffix) but its tier. Since D2b an item's
+ * sockets come last: `socket`, the row ("3 Sockets"), then one `socketed` line a socket with its `gem` or `jewel`, or
+ * neither for an empty one. A build from 0.15.4 or earlier carries no socket kinds and reads as it always did.
+ */
+export const LINE_KINDS = [
+  'implicit',
+  'prefix',
+  'suffix',
+  'unique',
+  'crafted',
+  'corrupted',
+  'enchant',
+  'socket',
+  'socketed',
+] as const;
+
+/** One line on an item: an implicit, an affix with its tier, a unique's line, a corruption, a socket. */
 export const AffixLine = z.object({
-  text: z.string().min(1).max(160),
-  kind: z
-    .enum([
-      'implicit',
-      'prefix',
-      'suffix',
-      'unique',
-      'crafted',
-      'corrupted',
-      'enchant',
-    ])
-    .optional(),
+  text: lineText,
+  kind: z.enum(LINE_KINDS).optional(),
   tier: count(99).optional(),
   values: z.array(z.number().finite()).max(8).optional(),
+  /** Decision 332: the line acts on its item only (the game's card marks it "(local)"); absent means global. */
+  local: z.boolean().optional(),
+  gem: SocketGem.optional(),
+  jewel: SocketJewel.optional(),
 });
 
 export const GearItem = z.object({
@@ -126,6 +160,9 @@ export const BuildSnapshot = z
 
 export type BuildSnapshot = z.infer<typeof BuildSnapshot>;
 export type AffixLine = z.infer<typeof AffixLine>;
+export type LineKind = (typeof LINE_KINDS)[number];
+export type SocketGem = z.infer<typeof SocketGem>;
+export type SocketJewel = z.infer<typeof SocketJewel>;
 export type GearItem = z.infer<typeof GearItem>;
 export type SupportGem = z.infer<typeof SupportGem>;
 export type SkillGem = z.infer<typeof SkillGem>;

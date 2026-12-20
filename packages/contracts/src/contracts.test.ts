@@ -137,6 +137,119 @@ describe('BuildSnapshot', () => {
   });
 });
 
+/** D2b: an item as the game's d2b snapshot writes it (BuildSnapshotJson.Lines): a local line, then its sockets last. */
+const socketed = {
+  slot: 'Chest',
+  name: 'Dread Shroud',
+  base: 'Padded Vest',
+  rarity: 'Rare',
+  itemLevel: 70,
+  lines: [
+    { text: 'Evasion Rating: 412' },
+    { text: '+96 to Evasion Rating', tier: 4, values: [96], local: true },
+    { text: '+78 to maximum Life', tier: 4, values: [78] },
+    { text: '3 Sockets', kind: 'socket' },
+    {
+      text: 'Bright Bloodstone: +50 to maximum Life',
+      kind: 'socketed',
+      gem: { kind: 'blood', tier: 4, name: 'Bright Bloodstone' },
+    },
+    { text: 'Empty Socket', kind: 'socketed' },
+    {
+      text: 'Rare Jewel: 9% increased maximum Life, +12% to Fire Resistance, +14% to Critical Strike Multiplier',
+      kind: 'socketed',
+      jewel: {
+        rarity: 'Rare',
+        itemLevel: 72,
+        name: 'Rare Jewel',
+        lines: [
+          '9% increased maximum Life',
+          '+12% to Fire Resistance',
+          '+14% to Critical Strike Multiplier',
+        ],
+      },
+    },
+  ],
+};
+
+describe('BuildSnapshot sockets and local lines (D2b)', () => {
+  test("keeps an item's socket row, each socket's gem or jewel, and the local flag", () => {
+    const parsed = BuildSnapshot.parse({ ...build, gear: [socketed] });
+    // Every field survives: the schema strips what it does not name.
+    expect(parsed.gear[0]?.lines as unknown).toEqual(socketed.lines);
+  });
+
+  test('takes any gem key, so a later gem needs no server first', () => {
+    const line = {
+      text: 'Clear Ashglass: 4% more',
+      kind: 'socketed',
+      gem: { kind: 'ash', tier: 3 },
+    };
+    expect(
+      BuildSnapshot.safeParse({
+        ...build,
+        gear: [{ ...socketed, lines: [line] }],
+      }).success,
+    ).toBe(true);
+  });
+
+  test('refuses an unknown kind, a gem with no tier or a bad key, and a jewel of no rarity', () => {
+    const withLine = (line: object) =>
+      BuildSnapshot.safeParse({
+        ...build,
+        gear: [{ ...socketed, lines: [line] }],
+      }).success;
+    expect(withLine({ text: '3 Sockets', kind: 'sockets' })).toBe(false);
+    expect(
+      withLine({ text: 'x', kind: 'socketed', gem: { kind: 'blood' } }),
+    ).toBe(false);
+    expect(
+      withLine({ text: 'x', kind: 'socketed', gem: { kind: 'a b', tier: 1 } }),
+    ).toBe(false);
+    expect(
+      withLine({
+        text: 'x',
+        kind: 'socketed',
+        jewel: { rarity: 'Legendary', itemLevel: 50 },
+      }),
+    ).toBe(false);
+    expect(withLine({ text: 'x', local: 'yes', tier: 1, values: [1] })).toBe(
+      false,
+    );
+  });
+
+  test('reads a build from 0.15.4 or earlier (no socket kinds, no local) as it was sent', () => {
+    const old = {
+      ...build,
+      gameVersion: '0.15.4',
+      gear: [
+        {
+          ...build.gear[0],
+          lines: [
+            { text: 'Physical Damage: 906-1356' },
+            { text: '32% increased Projectile Damage', kind: 'implicit' },
+            { text: '66% increased Damage over Time', tier: 7, values: [66] },
+          ],
+        },
+      ],
+    };
+    expect(BuildSnapshot.parse(old).gear as unknown).toEqual(old.gear);
+  });
+
+  test('fills a jewel with no lines with none', () => {
+    const line = {
+      text: 'Magic Jewel: 9% increased maximum Life',
+      kind: 'socketed',
+      jewel: { rarity: 'Magic', itemLevel: 40 },
+    };
+    const parsed = BuildSnapshot.parse({
+      ...build,
+      gear: [{ ...socketed, lines: [line] }],
+    });
+    expect(parsed.gear[0]?.lines[0]?.jewel?.lines).toEqual([]);
+  });
+});
+
 describe('boards', () => {
   test('keys are unique and fit the path rule, hardcore twin included', () => {
     const keys = BOARDS.map((board) => board.key);

@@ -150,6 +150,100 @@ body {
   color: #b9a3ff;
 }
 
+/* Decision 332: a line that acts on its item only; quiet, as the game's "(local)". */
+.line-local {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  color: var(--mantine-color-dimmed);
+  cursor: help;
+}
+
+.line-local:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* D2b: an item's sockets (the game's SOCKETS row, then each socket in its gem's colour, an empty one dimmed). */
+.item-sockets {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.item-sockets-head {
+  color: var(--mantine-color-dimmed);
+}
+
+.item-sockets ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #a9b8ff;
+}
+
+.socket {
+  --socket-color: var(--mantine-color-text);
+}
+
+/* Inline, so a wrapped line keeps its pip beside its first word. */
+.socket-pip {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: 0;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.75),
+    var(--socket-color) 45%,
+    color-mix(in srgb, var(--socket-color) 45%, #000) 100%
+  );
+  box-shadow:
+    0 0 0 1px #6e5a3a,
+    0 0 6px color-mix(in srgb, var(--socket-color) 55%, transparent);
+}
+
+/* A jewel sits as a cut stone: a diamond in its rarity's colour. */
+.socket-jewel .socket-pip {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.socket-name {
+  color: var(--socket-color);
+}
+
+.socket-line {
+  display: block;
+}
+
+.line-tags {
+  white-space: nowrap;
+}
+
+.socket-empty {
+  color: var(--mantine-color-dimmed);
+}
+
+.socket-empty .socket-pip {
+  background: #0e0c10;
+  box-shadow:
+    0 0 0 1px #6e5a3a,
+    inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
 .skill {
   border-left: 3px solid var(--gold);
 }
