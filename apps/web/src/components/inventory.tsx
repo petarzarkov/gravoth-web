@@ -198,6 +198,13 @@ const Tile = ({
           aria-label={`${SLOT_NAMES[slot] ?? slot}: ${item.name}, ${look.kind}`}
           onPointerEnter={enter}
           onPointerLeave={leave}
+          // Mantine's Popover hears Esc inside its card only; the focus stays on the tile.
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && shown) {
+              event.preventDefault();
+              setOpen(null);
+            }
+          }}
           onClick={() =>
             setOpen((now) =>
               now?.slot === slot && now.pinned ? null : { slot, pinned: true },

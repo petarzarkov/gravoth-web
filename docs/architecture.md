@@ -183,6 +183,37 @@ heros build". Taken as recommended:
   player stays hidden in every one of these. A retired hero's row stays with
   their last build; a deleted account takes its rows, heroes and builds with it.
 
+**The gear as the game's inventory.** The build page draws the gear as the
+game's equipment panel (`InventoryPanel`, `apps/web/src/components/inventory.tsx`):
+Helm, Chest, Gloves, Belt and Main Hand down the left, Amulet, the two Rings,
+Boots and Off Hand down the right, the hero in the middle (their picture in
+their border, name, level and title) and DPS and EHP under it. Each tile is the
+game's rarity tile (`Glass.Rarity`) with the item's icon, a "2H" mark on a
+two-hander and a pip a socket; an empty slot shows its name dimmed, and an
+empty off hand beside a two-hander the greyed "Two-Handed". A tile opens d2b's
+item card in the game's look (`ItemCard` with a head: the tile, the name, the
+kind line "Rare Two-Handed Weapon", a corruption) on hover, on a tap (a tap
+outside closes it) and on Enter (Esc closes it). Every item's full card is also
+on the page under "Every item's lines", for search and screen readers. A phone
+keeps the layout, the tiles scaled to the width.
+
+The icons are the game's own: it bakes one 256 px icon per item look from each
+base's model into `game/Assets/Gravoth/Game/Resources/Gravoth/ItemIcons.png`
+(the cells in `ItemIcons.asset`). `scripts/item-icons.py` cuts every gear cell
+into `apps/web/public/img/items/<part>-<id>.webp` (128 px, and `@2x` at 256 px)
+and writes `apps/web/src/item-icons.json`: a base's name (what a snapshot's
+`GearItem.base` says) to its icon, its kind line and whether it is two-handed,
+and a unique's name to its own icon (a unique without one wears its base's).
+The names come from the game's Core itself, through a small program
+(`scripts/item-icons/`) built against `Gravoth.Core` in the .NET SDK image, as
+`e2e/savegen` is. A base the manifest does not know draws its slot's glyph,
+never a broken image. Re-run it when a game release adds bases, uniques or
+icons, and commit what it writes (the icons are renders, like screenshots):
+
+```sh
+python3 -I scripts/item-icons.py --game ~/repos/bloodline
+```
+
 ## The online realm (decision 227)
 
 Each account (not a guest) has at most one realm: the game's own save holding all its
