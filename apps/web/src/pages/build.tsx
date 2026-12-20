@@ -4,7 +4,7 @@ import type {
   CardPage,
   SkillGem,
 } from '@gravoth/contracts';
-import { ITEM_SLOTS, avatarBorderOf } from '@gravoth/contracts/constants';
+import { avatarBorderOf } from '@gravoth/contracts/constants';
 import {
   Badge,
   Box,
@@ -32,7 +32,7 @@ import {
 import { buildFacts } from '../build-facts.js';
 import { buildHref, recordQuery, type BuildShown } from '../current.js';
 import { withTrueLevels } from '../levels.js';
-import { ItemCard } from '../components/item-card.js';
+import { Inventory } from '../components/inventory.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
 import { CLASS_NAMES, formatCompact, formatDate, titleOf } from '../format.js';
@@ -175,27 +175,6 @@ const Skills = ({ build }: { build: BuildCard }) => {
             ))}
           </Stack>
         </Box>
-      )}
-    </Panel>
-  );
-};
-
-const Gear = ({ build }: { build: BuildCard }) => {
-  const order = (slot: string) => {
-    const index = (ITEM_SLOTS as readonly string[]).indexOf(slot);
-    return index === -1 ? 99 : index;
-  };
-  const gear = [...build.gear].sort((a, b) => order(a.slot) - order(b.slot));
-  return (
-    <Panel title="Gear">
-      {gear.length === 0 ? (
-        <Empty>No gear.</Empty>
-      ) : (
-        <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm">
-          {gear.map((item) => (
-            <ItemCard key={item.slot} item={item} />
-          ))}
-        </SimpleGrid>
       )}
     </Panel>
   );
@@ -452,7 +431,7 @@ export const BuildPage = ({ id }: { id: string }) => {
                 <Character build={card} />
               </Grid.Col>
               <Grid.Col span={{ base: 12, md: 7 }}>
-                <Gear build={card} />
+                <Inventory build={card} title={titleOfExtras(card.extras)} />
                 {card.card === null || card.card.length === 0 ? null : (
                   <CheckerCard pages={card.card} />
                 )}

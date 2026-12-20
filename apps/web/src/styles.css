@@ -135,12 +135,57 @@ body {
   color: #a9b8ff;
 }
 
+/* The game's line colours (ItemTooltip.Body): the base's numbers and implicits white, rolled lines blue, a unique's in orange italics. */
+.line-plain,
 .line-implicit {
-  color: var(--mantine-color-text);
+  color: #f5f0e6;
+}
+
+.line-affix,
+.line-prefix,
+.line-suffix {
+  color: #99bfff;
 }
 
 .line-unique {
   color: var(--rarity-unique);
+  font-style: italic;
+}
+
+/* A resistance line in its element's colour, wherever it sits (ItemTooltip.ResistColor, CharacterTab's colours). */
+.item-lines .resist-fire {
+  color: #ff6b4d;
+}
+
+.item-lines .resist-cold {
+  color: #73b8ff;
+}
+
+.item-lines .resist-lightning {
+  color: #ffe059;
+}
+
+.item-lines .resist-void {
+  color: #b880ff;
+}
+
+/* An endgame Rare's PREFIXES / SUFFIXES head, small and muted. */
+.line-head {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a847a;
+}
+
+.line-tier {
+  color: #8a847a;
+}
+
+/* A T7 line, which only drops: its tier in gold. */
+.line-tier.tier-top {
+  color: #f0a030;
+  font-weight: 700;
 }
 
 .line-crafted {
@@ -471,4 +516,274 @@ body {
   vertical-align: -0.15em;
   cursor: help;
   filter: drop-shadow(0 0 3px rgba(255, 154, 60, 0.5));
+}
+
+/*
+ * The build page's inventory, the game's paper doll (InventoryPanel): two columns of rarity tiles either side of the hero.
+ * A tile is the game's Glass.Rarity: its rarity's colour 62% toward black at the top and 22% at the bottom, a highlight
+ * and a shadow (UiTheme's tile colours). A phone keeps the layout, the tiles scaled to the width.
+ */
+:root {
+  --tile-normal: #8c8c8c;
+  --tile-magic: #4a7bd0;
+  --tile-rare: #d9b44a;
+  --tile-unique: #c8642a;
+}
+
+.doll {
+  --tile: clamp(54px, 15vw, 80px);
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--tile) minmax(0, 1fr) var(--tile);
+  gap: clamp(8px, 2.5vw, 22px);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vw, 18px);
+  border-radius: 10px;
+  background:
+    radial-gradient(
+      closest-side at 50% 42%,
+      rgba(150, 80, 40, 0.3),
+      transparent 100%
+    ),
+    #0c0a0c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.doll-column {
+  display: grid;
+  gap: clamp(6px, 1.6vw, 12px);
+  align-content: start;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tile-face {
+  --tile-color: var(--tile-normal);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tile-color) 38%, #000),
+    color-mix(in srgb, var(--tile-color) 78%, #000)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.tile-face.rarity-magic {
+  --tile-color: var(--tile-magic);
+}
+
+.tile-face.rarity-rare {
+  --tile-color: var(--tile-rare);
+}
+
+.tile-face.rarity-unique {
+  --tile-color: var(--tile-unique);
+}
+
+.tile:hover .tile-face,
+.tile-open .tile-face {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 2px var(--gold),
+    0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.tile-icon {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  user-select: none;
+}
+
+.slot-glyph {
+  width: 50%;
+  height: 50%;
+}
+
+/* "2H" in the corner (the one- and two-handed icons share silhouettes). */
+.tile-2h {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  font-size: clamp(10px, 2.8vw, 14px);
+  font-weight: 700;
+  color: #e8dfcf;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Decision 318: every tile shows its item's sockets, a pip each in its gem's colour. */
+.tile-pips {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  display: flex;
+  gap: 3px;
+}
+
+.tile-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pip);
+  box-shadow:
+    0 0 4px var(--pip),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.tile-pip-empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+/* An empty slot shows its name, dimmed (InventoryCell's empty label); a two-hander's off hand is greyed "Two-Handed". */
+.tile-empty {
+  display: grid;
+  place-items: center;
+  cursor: default;
+  background: #0f0d0d;
+  box-shadow: inset 0 0 0 2px rgba(82, 71, 61, 0.6);
+}
+
+.tile-label {
+  padding: 2px;
+  font-size: clamp(9px, 2.4vw, 12px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #807870;
+}
+
+.tile-blocked {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.035) 0 6px,
+      transparent 6px 12px
+    ),
+    #0f0d0d;
+  opacity: 0.75;
+}
+
+.doll-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-top: clamp(10px, 5vw, 48px);
+  text-align: center;
+}
+
+.doll-name {
+  color: var(--gold);
+  font-size: clamp(15px, 3.8vw, 21px);
+  overflow-wrap: anywhere;
+}
+
+.doll-level {
+  color: #e8dfcf;
+  font-weight: 600;
+}
+
+.doll-power {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  max-width: 560px;
+  margin: 10px auto 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mantine-color-dimmed);
+  text-align: center;
+}
+
+.doll-power b {
+  color: #e8dfcf;
+}
+
+.item-text {
+  margin-top: 12px;
+}
+
+/* The card on a tile, in the game's look (ItemTooltip): a dark card, the head band in the rarity's colour. */
+.item-pop {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.item-game {
+  padding: 0 14px 14px;
+  text-align: left;
+  background: #0d0a0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -14px;
+  padding: 14px;
+  border-top: 2px solid var(--item-color);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--item-color) 26%, transparent),
+    transparent
+  );
+}
+
+.item-head-tile {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.item-head-text {
+  min-width: 0;
+}
+
+.item-game .item-name {
+  line-height: 1.2;
+}
+
+.item-kind {
+  color: var(--item-color);
+}
+
+.item-game .item-sockets,
+.item-game .item-sockets-head {
+  text-align: left;
 }
