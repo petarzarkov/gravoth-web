@@ -449,6 +449,19 @@ export const SUGGESTION_LIMITS = {
   RECENT_DAYS: 7,
 } as const;
 
+/** The supporter subscription (game 0.15.5): one tier on Google Play, the Lantern-bearer, a thank-you with no gameplay
+ * advantage (a title and badge in the game; online, board rows, player and build pages carry `supporter: true`). */
+export const SUPPORTER_SUBSCRIPTION = 'supporter_lantern_bearer';
+/** The products `POST /api/supporter/verify` knows; any other is 400 `UNKNOWN_PRODUCT`. */
+export const SUPPORTER_PRODUCTS = [SUPPORTER_SUBSCRIPTION] as const;
+export type SupporterProduct = (typeof SUPPORTER_PRODUCTS)[number];
+/** The subscription's base plans as Play Console names them (P1M and P1Y). */
+export const SUPPORTER_PLANS = ['monthly', 'yearly'] as const;
+export type SupporterPlan = (typeof SUPPORTER_PLANS)[number];
+/** The title the game shows, and the badge's tooltip on the website. */
+export const SUPPORTER_TITLE = 'Lantern-bearer';
+export const SUPPORTER_BADGE_LABEL = 'Lantern-bearer, a Gravoth supporter';
+
 export const ERROR_CODES = [
   // Any route that needs a session.
   'UNAUTHENTICATED',
@@ -507,6 +520,11 @@ export const ERROR_CODES = [
   'CANNOT_REPORT_SELF',
   'REPORT_NOT_FOUND',
   'MUTE_NOT_FOUND',
+  // POST /api/supporter/verify: 400 unknown product, 409 another account's purchase, 503 no credentials or no Play.
+  'UNKNOWN_PRODUCT',
+  'PURCHASE_CLAIMED',
+  'NOT_CONFIGURED',
+  'PLAY_UNAVAILABLE',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

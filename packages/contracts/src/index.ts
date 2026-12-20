@@ -11,3 +11,4 @@ export * from './players.js';
 export * from './realm.js';
 export * from './saves.js';
 export * from './social.js';
+export * from './supporter.js';

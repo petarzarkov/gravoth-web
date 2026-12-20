@@ -32,4 +32,6 @@ export interface PlayerPage {
   };
   /** Heroes not retired, the newest build's level first, then by name. */
   readonly heroes: readonly PlayerHero[];
+  /** The player's account holds an active supporter subscription now (the lantern badge); absent otherwise. */
+  readonly supporter?: boolean;
 }

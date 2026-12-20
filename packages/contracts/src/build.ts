@@ -207,4 +207,6 @@ export interface BuildCard extends BuildView {
     readonly displayName: string;
     readonly avatar: AvatarView;
   } | null;
+  /** The hero's account holds an active supporter subscription now (the lantern badge); absent otherwise, and while `player` is null. */
+  readonly supporter?: boolean;
 }

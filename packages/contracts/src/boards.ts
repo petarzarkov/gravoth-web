@@ -119,6 +119,11 @@ export interface EntryView {
     readonly hardcore: boolean;
   };
   readonly build: BuildView;
+  /**
+   * The player's account holds an active supporter subscription now (the Lantern-bearer, a thank-you with no gameplay
+   * advantage): the website and the game draw the lantern badge. Absent otherwise, and on a hidden player's row.
+   */
+  readonly supporter?: boolean;
 }
 
 /** `GET /api/leaderboards/:key`. */
