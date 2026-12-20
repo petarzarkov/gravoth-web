@@ -156,6 +156,100 @@ kinds without asking the server what it accepts, and making it ask is a change
 to the game, not to this repository. The other way round is safe: a server with
 the new contract takes every older game's snapshot as it always did.
 
+## The supporter subscription (game 0.15.5)
+
+The Lantern-bearer subscription (`supporter_lantern_bearer`, base plans
+`monthly` and `yearly`) is a thank-you with no gameplay advantage. Online it is
+a lantern badge: while an account's subscription is paid up, its board rows,
+player page and build pages carry `supporter: true`, and the website and the
+game draw the badge.
+
+The game sends the Play purchase token to `POST /api/supporter/verify` right
+after Play acknowledges a purchase, and at launch while the subscription is
+active and the player is signed in, at most once a day. The server asks the
+**Google Play Developer API** (`purchases.subscriptionsv2.get`) as a service
+account, and keeps the account's entitlement in `supporter_entitlements`: the
+state, the expiry, the plan, and the token's SHA-256 (never the token; one
+account per token, so another account sending it gets 409). The badge shows
+while the expiry is ahead and the state is ACTIVE, IN_GRACE_PERIOD or CANCELED
+(cancelled but paid up), compared at every read, so a lapsed subscription
+loses its badge at its expiry with nothing re-checking it.
+
+Without the service account the route answers 503 `NOT_CONFIGURED`, the game
+shows no online badge, and nothing else changes. So the server can ship before
+the key exists, and the key can come later.
+
+### The developer's steps
+
+Values never go through an agent.
+
+1. **Google Cloud** (the game's project, the one with the OAuth clients):
+   - APIs & Services, Library: enable the **Google Play Android Developer API**.
+   - IAM & Admin, Service accounts: **create a service account** (for example
+     `gravoth-play-verify`). It needs no project role.
+   - On it, Keys, Add key, **Create new key, JSON**. The browser downloads the
+     key file; it is the only copy. (An organization policy
+     `iam.disableServiceAccountKeyCreation` blocks this; personal projects have
+     none.)
+2. **Play Console**, Users and permissions, **Invite new users**: the service
+   account's email (`...@<project>.iam.gserviceaccount.com`). Under App
+   permissions add **Gravoth** with **View financial data, orders, and
+   cancellation survey responses** (and nothing else: the server only reads).
+   Google can take hours, sometimes a day, to honour a new invitation; until
+   then the server's log says `supporter check failed` with
+   `PERMISSION_DENIED`, and the route answers 503 `PLAY_UNAVAILABLE`.
+3. **On the Pi**, the key goes into `~/gravoth/web/.env` as one line (the
+   app's container reads `.env` and mounts no files):
+
+   ```bash
+   # From the machine with the download, to the Pi's home (not into the checkout), with the ssh options in AGENTS.md:
+   scp -o IdentityAgent=none -o IdentitiesOnly=yes -i ~/.ssh/id_dunx_demo gravoth-play-verify-*.json PiLocal:~/play-key.json
+   # On the Pi:
+   printf 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=%s\n' "$(base64 -w0 ~/play-key.json)" >> ~/gravoth/web/.env
+   shred -u ~/play-key.json
+   ```
+
+   Delete the download too, or keep it in a password manager. A new key later
+   replaces the line; deleting the key in Google Cloud ends the old one.
+
+4. **Restart the app** so it reads `.env` (`./deploy-pi.sh`, which also brings
+   the server's release; or `docker compose -f compose.prod.yml up -d app` in
+   `~/gravoth/web`). A key that is not a service account's JSON fails the boot
+   with a message naming the variable, never the value.
+5. **Check:** `docker logs gravoth-api 2>&1 | grep supporter` after a test
+   purchase shows `supporter verified` with the state and plan (and a short
+   hash, `ref`, never the token). A license tester's purchase is stored with
+   `test_purchase` true. Test subscriptions renew every few minutes and lapse
+   after a few renewals, so a tester's badge comes and goes with them.
+
+| Variable                           | What                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | the service account's JSON key, or its base64 on one line (what step 3 writes) |
+| `GOOGLE_PLAY_SERVICE_ACCOUNT_FILE` | instead, a path to the key file, for a host that mounts it; not both           |
+| `GOOGLE_PLAY_PACKAGE_NAME`         | the game's package, default `com.petarzarkov.gravoth`                          |
+
+### The release order
+
+As D2b's, **the server first**: the contract, the migration
+(`0012_supporter_entitlements`, a new table only) and the route, merged into
+`main` and deployed (with the key in place when it exists), **then the game**
+0.15.5. A game that verifies against a server without the route gets 404, and
+one against a server without the key gets 503; it is silent about both and
+tries again at its next launch, so neither breaks anything, but the badge only
+appears once the server has both. The website (Pages) draws the badge whenever
+the API sends the flag, and an older site ignores it.
+
+### Later, optional: real-time notifications
+
+The server hears of a renewal when the game next sends the token (at launch,
+at most daily), so a player who renews but does not play shows no badge after
+the old expiry until their next launch. Play's **Real-time developer
+notifications** (a Pub/Sub topic set in Play Console, Monetization setup,
+pushed to an endpoint on this API) would update the entitlement on every
+renewal, cancellation and expiry without the game. They carry the purchase
+token, which the server finds by its SHA-256. Not built yet: the game's daily
+check covers the badge.
+
 ## The developer's setup list
 
 Values never go through an agent. Each line names where a value goes.
@@ -190,6 +284,10 @@ Values never go through an agent. Each line names where a value goes.
    OAuth2 redirect `https://gravoth-api.petarzarkov.com/api/auth/callback/discord`.
 8. **Deploy** when ready (`./deploy-pi.sh --tunnel`), then, after the first
    nightly backup, the restore drill below.
+9. **The supporter subscription's service account** (game 0.15.5):
+   `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` in `.env`, made as in "The supporter
+   subscription" above. Until it is set the route answers 503 and the game
+   shows no online badge.
 
 A provider shows on the sign-in page and in the game only while both its
 variables are set (`GET /api/account/methods`), so the site works before the

@@ -24,7 +24,7 @@ the game's repository: `docs/online-plan.md` and `docs/poc-decisions.md`
   game's C# client mirrors the same shapes by hand; the OpenAPI document at
   `/api/openapi.json` is the reference for it.
 - **`apps/server`** is the API. Each feature is a dunx module (`auth`,
-  `players`, `social`, `presence`, `heroes`, `boards`, `saves`, `realm`, `chat`, `mail`, `backup`) over one Postgres
+  `players`, `social`, `presence`, `heroes`, `boards`, `saves`, `realm`, `chat`, `supporter`, `mail`, `backup`) over one Postgres
   pool (drizzle over `Bun.SQL`). better-auth serves sign-in under `/api/auth`:
   the game sends `Authorization: Bearer`, the website a first-party cookie.
   `web/` serves the website's build.
@@ -42,24 +42,25 @@ Everything a player has hangs off their user row, so deleting the user deletes
 it all in one statement, and the database refuses data that does not fit
 together. The tables (`apps/server/src/database/`):
 
-| Table                       | What it holds                                                                                                                                              |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `users`, `accounts`         | better-auth's user, and one row per linked sign-in (`credential`, `google`, `discord`)                                                                     |
-| `sessions`, `verifications` | sessions (the bearer token) and mail-link codes                                                                                                            |
-| `profiles`                  | the display name (unique in any case, format-checked, word-filtered), the picture (a portrait or the sign-in's photo), the flags                           |
-| `friendships`, `blocks`     | one row per pair whichever asked (`pending` or `accepted`), never oneself; blocks one way                                                                  |
-| `suggestion_dismissals`     | a player the caller hid from their friend suggestions, and when (30 days, again starts them over), never oneself, gone with either player                  |
-| `heroes`                    | a hero the server knows: name (once per player among the offline ones), class, hardcore, `retired_at`; an online one's realm id, level and `flagged`       |
-| `hero_builds`               | an immutable snapshot of a hero's whole build at a revision (a trigger refuses any update); the sorted numbers lifted to columns                           |
-| `leaderboards`              | a board: the game's key, title, order, format, score range, hardcore, season; written from code at boot                                                    |
-| `leaderboard_entries`       | a hero's best on a board with the build that set it; the database checks that build is the hero's and the hero the player's                                |
-| `cloud_saves`               | the game's cloud save, one per account (never a guest's): the decoded bytes (`bytea`), their size and SHA-256, the description, play time and game version |
-| `realms`                    | the online realm, one per account (never a guest's): the save's bytes, revision, size, SHA-256, the checked revision, the game version, the lease          |
-| `realm_transfers`           | each offline hero moved online, by the rules checker's fingerprint (unique across accounts), with its realm id                                             |
-| `chat_messages`             | both channels in one table (one id orders them): `global` with no recipient, `direct` to one player; the filtered body; `hidden_at`/`hidden_by`            |
-| `chat_reads`                | how far a player has read each conversation (`last_read_id`, never past its newest message)                                                                |
-| `chat_reports`              | one per message and reporter: the reason, the note, a copy of the message (channel, sender, recipient, body, time), the outcome and who closed it          |
-| `chat_mutes`                | one per player: until when, why, and the moderator; `profiles.chat_rules_at` is when the player accepted the chat rules                                    |
+| Table                       | What it holds                                                                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`, `accounts`         | better-auth's user, and one row per linked sign-in (`credential`, `google`, `discord`)                                                                        |
+| `sessions`, `verifications` | sessions (the bearer token) and mail-link codes                                                                                                               |
+| `profiles`                  | the display name (unique in any case, format-checked, word-filtered), the picture (a portrait or the sign-in's photo), the flags                              |
+| `friendships`, `blocks`     | one row per pair whichever asked (`pending` or `accepted`), never oneself; blocks one way                                                                     |
+| `suggestion_dismissals`     | a player the caller hid from their friend suggestions, and when (30 days, again starts them over), never oneself, gone with either player                     |
+| `heroes`                    | a hero the server knows: name (once per player among the offline ones), class, hardcore, `retired_at`; an online one's realm id, level and `flagged`          |
+| `hero_builds`               | an immutable snapshot of a hero's whole build at a revision (a trigger refuses any update); the sorted numbers lifted to columns                              |
+| `leaderboards`              | a board: the game's key, title, order, format, score range, hardcore, season; written from code at boot                                                       |
+| `leaderboard_entries`       | a hero's best on a board with the build that set it; the database checks that build is the hero's and the hero the player's                                   |
+| `cloud_saves`               | the game's cloud save, one per account (never a guest's): the decoded bytes (`bytea`), their size and SHA-256, the description, play time and game version    |
+| `realms`                    | the online realm, one per account (never a guest's): the save's bytes, revision, size, SHA-256, the checked revision, the game version, the lease             |
+| `realm_transfers`           | each offline hero moved online, by the rules checker's fingerprint (unique across accounts), with its realm id                                                |
+| `chat_messages`             | both channels in one table (one id orders them): `global` with no recipient, `direct` to one player; the filtered body; `hidden_at`/`hidden_by`               |
+| `chat_reads`                | how far a player has read each conversation (`last_read_id`, never past its newest message)                                                                   |
+| `chat_reports`              | one per message and reporter: the reason, the note, a copy of the message (channel, sender, recipient, body, time), the outcome and who closed it             |
+| `chat_mutes`                | one per player: until when, why, and the moderator; `profiles.chat_rules_at` is when the player accepted the chat rules                                       |
+| `supporter_entitlements`    | the supporter subscription, one per account: Play's state, the expiry and plan, the purchase token's SHA-256 (unique: one account per token), never the token |
 
 Boards have seasons (decision 313 in the game's `docs/poc-decisions.md`). Season 0
 holds the permanent boards (Marks, the First Voice) and the pre-revamp season's
@@ -183,6 +184,25 @@ SHA-256 of the hero's class, body and hair (fixed at creation) and the first fiv
 entries of its level clock (the play seconds at levels 2-6, never rewritten), or its
 name while the clock is shorter. A save has no creation time and a moved hero gets a
 new id in the realm, so neither can identify it.
+
+## The supporter subscription (game 0.15.5)
+
+The Lantern-bearer subscription is a thank-you with no gameplay advantage; online it
+is a lantern badge (`supporter/`, setup and release order in `docs/deploy.md`):
+
+- `POST /api/supporter/verify` (the game's session, 60 an hour) takes
+  `{ productId, purchaseToken }`, asks Google Play (`purchases.subscriptionsv2.get`,
+  through `PlayDeveloperApi`, which a suite stands in) and answers
+  `{ active, expiresAt, plan }` for that purchase. The account keeps one entitlement,
+  replaced by the purchase just checked unless the kept one is active and the new
+  one is not. 400 `UNKNOWN_PRODUCT`, 409 `PURCHASE_CLAIMED` (another account holds
+  the token), 503 `NOT_CONFIGURED` (no service account) or `PLAY_UNAVAILABLE`.
+- Board rows, build cards and player pages carry `supporter: true` while the
+  account's entitlement is paid up now (ACTIVE, IN_GRACE_PERIOD or CANCELED, its
+  expiry ahead), an `EXISTS` in the read itself (`supporter-sql.ts`), so nothing
+  goes stale. A hidden player's row and card never carry it.
+- The token is kept and logged only as its SHA-256 (a 12-character `ref` in the
+  log); the logger masks the request body's `purchaseToken`.
 
 ## Chat (decision 228)
 
