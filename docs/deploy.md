@@ -158,7 +158,7 @@ the new contract takes every older game's snapshot as it always did.
 
 ## The supporter subscription (game 0.15.5)
 
-The Lantern-bearer subscription (`supporter_lantern_bearer`, base plans
+The Lantern-bearer subscription (Play product id `monthly_sub`, base plans
 `monthly` and `yearly`) is a thank-you with no gameplay advantage. Online it is
 a lantern badge: while an account's subscription is paid up, its board rows,
 player page and build pages carry `supporter: true`, and the website and the

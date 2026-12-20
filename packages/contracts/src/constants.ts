@@ -451,7 +451,8 @@ export const SUGGESTION_LIMITS = {
 
 /** The supporter subscription (game 0.15.5): one tier on Google Play, the Lantern-bearer, a thank-you with no gameplay
  * advantage (a title and badge in the game; online, board rows, player and build pages carry `supporter: true`). */
-export const SUPPORTER_SUBSCRIPTION = 'supporter_lantern_bearer';
+/** Play Console's product id, permanent (the plan's `supporter_lantern_bearer` was never created). */
+export const SUPPORTER_SUBSCRIPTION = 'monthly_sub';
 /** The products `POST /api/supporter/verify` knows; any other is 400 `UNKNOWN_PRODUCT`. */
 export const SUPPORTER_PRODUCTS = [SUPPORTER_SUBSCRIPTION] as const;
 export type SupporterProduct = (typeof SUPPORTER_PRODUCTS)[number];

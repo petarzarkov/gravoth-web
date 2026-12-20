@@ -616,10 +616,16 @@ describe('the supporter subscription', () => {
   });
 
   test('knows the one subscription and its two plans; the in-app packs are not checked here', () => {
-    expect(SUPPORTER_SUBSCRIPTION).toBe('supporter_lantern_bearer');
+    expect(SUPPORTER_SUBSCRIPTION).toBe('monthly_sub');
     expect(SUPPORTER_PLANS).toEqual(['monthly', 'yearly']);
     expect(isSupporterProduct(SUPPORTER_SUBSCRIPTION)).toBe(true);
-    for (const other of ['supporter_bundle_all', 'supporter_tier_1', '', 7])
+    for (const other of [
+      'supporter_bundle_all',
+      'supporter_lantern_bearer',
+      'supporter_tier_1',
+      '',
+      7,
+    ])
       expect(isSupporterProduct(other)).toBe(false);
     for (const code of [
       'UNKNOWN_PRODUCT',

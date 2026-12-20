@@ -25,7 +25,7 @@ export const supporterEntitlement = pgTable(
     userId: uuid('user_id')
       .primaryKey()
       .references(() => user.id, { onDelete: 'cascade' }),
-    /** The Play product (`supporter_lantern_bearer`). */
+    /** The Play product (`monthly_sub`, the Lantern-bearer subscription). */
     productId: text('product_id').notNull(),
     /** The base plan, `monthly` or `yearly`; null for one Gravoth does not know. */
     plan: text('plan'),
