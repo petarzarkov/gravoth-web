@@ -91,7 +91,7 @@ describe('the scaffold examples are gone', () => {
     });
   }
 
-  it('documents exactly the game, account, profile, friends (suggestions too), heroes, player, board, cloud save, realm, chat and moderation routes', async () => {
+  it('documents exactly the game, account, profile, friends (suggestions too), heroes, player, board, cloud save, realm, chat, moderation and supporter routes', async () => {
     const response = await fetch(`${base}/api/openapi.json`);
     expect(response.status).toBe(200);
     const document = (await response.json()) as {
@@ -153,6 +153,7 @@ describe('the scaffold examples are gone', () => {
       '/api/realm/lease',
       '/api/realm/release',
       '/api/saves/me',
+      '/api/supporter/verify',
     ]);
   });
 });
