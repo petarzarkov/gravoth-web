@@ -16,7 +16,13 @@ import {
 } from '@mantine/core';
 import { api } from '../api.js';
 import { PlayerAvatar } from '../components/avatar.js';
-import { Empty, HeroBadges, Loaded, Panel } from '../components/bits.js';
+import {
+  Empty,
+  HeroBadges,
+  Loaded,
+  Panel,
+  SupporterMark,
+} from '../components/bits.js';
 import { buildFacts } from '../build-facts.js';
 import { ItemCard } from '../components/item-card.js';
 import { PageTitle } from '../components/layout.js';
@@ -305,6 +311,7 @@ export const BuildPage = ({ id }: { id: string }) => {
                         ? 'A hidden player'
                         : card.player.displayName}
                     </Text>
+                    <SupporterMark supporter={card.supporter} size={16} />
                   </Group>
                 </Group>
               }

@@ -1,4 +1,5 @@
 import type { HeroClass, HeroPath, ShownVerdict } from '@gravoth/contracts';
+import { SUPPORTER_BADGE_LABEL } from '@gravoth/contracts/constants';
 import {
   Alert,
   Badge,
@@ -8,6 +9,7 @@ import {
   Loader,
   Text,
   Title,
+  Tooltip,
 } from '@mantine/core';
 import type { ReactNode } from 'react';
 import type { ApiError } from '../api.js';
@@ -222,3 +224,80 @@ export const Empty = ({ children }: { children: ReactNode }) => (
     {children}
   </Text>
 );
+
+/** The lantern's glass and flame, the game's ember. */
+const EMBER = '#ff9a3c';
+
+/**
+ * The Lantern-bearer's badge (the supporter subscription, game 0.15.5): a small lantern in the site's gold beside a
+ * supporter's name, with its tooltip ("Lantern-bearer, a Gravoth supporter") on hover, focus or a tap, and the same
+ * words for a screen reader. A thank-you, never a rank: it sits after the name and takes no more room than a letter.
+ */
+export const SupporterBadge = ({ size = 14 }: { size?: number }) => (
+  <Tooltip
+    label={SUPPORTER_BADGE_LABEL}
+    withArrow
+    openDelay={150}
+    events={{ hover: true, focus: true, touch: true }}
+  >
+    <span
+      className="supporter-badge"
+      role="img"
+      aria-label={SUPPORTER_BADGE_LABEL}
+      style={{ width: size, height: size }}
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width={size}
+        height={size}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle
+          cx="8"
+          cy="2.1"
+          r="1.3"
+          fill="none"
+          stroke="var(--gold)"
+          strokeWidth="1"
+        />
+        <path d="M5.2 4.6h5.6l-1-1.3H6.2z" fill="var(--gold)" />
+        <rect
+          x="5"
+          y="4.6"
+          width="6"
+          height="7.4"
+          rx="1.1"
+          fill={EMBER}
+          fillOpacity="0.22"
+          stroke="var(--gold)"
+          strokeWidth="1"
+        />
+        <path
+          d="M8 6.1c1.5 1.6 1.7 2.9.9 3.9-.3.4-.6.5-.9.5s-.6-.1-.9-.5c-.8-1-.6-2.3.9-3.9z"
+          fill={EMBER}
+        />
+        <rect
+          x="4.3"
+          y="12"
+          width="7.4"
+          height="1.8"
+          rx=".6"
+          fill="var(--gold)"
+        />
+      </svg>
+    </span>
+  </Tooltip>
+);
+
+/** The badge when `supporter` is true (a board row, a player page, a build card), else nothing. */
+export const SupporterMark = ({
+  supporter,
+  size,
+}: {
+  supporter?: boolean | undefined;
+  size?: number;
+}) =>
+  supporter === true ? (
+    <SupporterBadge {...(size === undefined ? {} : { size })} />
+  ) : null;

@@ -155,10 +155,13 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 /** The page's heading, and the browser tab's title. */
 export const PageTitle = ({
   title,
+  mark,
   sub,
   children,
 }: {
   title: string;
+  /** Beside the title, outside the heading (the supporter's lantern on a player page). */
+  mark?: ReactNode;
   sub?: ReactNode;
   children?: ReactNode;
 }) => {
@@ -168,7 +171,14 @@ export const PageTitle = ({
   return (
     <Group justify="space-between" align="flex-end" mb="lg" gap="md">
       <div>
-        <Title order={1}>{title}</Title>
+        {mark === undefined || mark === null ? (
+          <Title order={1}>{title}</Title>
+        ) : (
+          <Group gap={10} wrap="nowrap" className="page-title-marked">
+            <Title order={1}>{title}</Title>
+            {mark}
+          </Group>
+        )}
         {sub === undefined ? null : (
           <Text
             c="dimmed"

@@ -26,6 +26,7 @@ import {
   Loaded,
   Panel,
   Spinner,
+  SupporterMark,
   VerdictBadge,
 } from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
@@ -115,16 +116,18 @@ const EntryTable = ({
                         {entry.player.displayName}
                       </Text>
                     ) : (
-                      <Anchor
-                        component={Link}
-                        to={`/players/${entry.player.userId}`}
-                        size="xs"
-                        c="dimmed"
-                        display="block"
-                        className="player-link"
-                      >
-                        {entry.player.displayName}
-                      </Anchor>
+                      <Group gap={4} wrap="nowrap" className="player-line">
+                        <Anchor
+                          component={Link}
+                          to={`/players/${entry.player.userId}`}
+                          size="xs"
+                          c="dimmed"
+                          className="player-link"
+                        >
+                          {entry.player.displayName}
+                        </Anchor>
+                        <SupporterMark supporter={entry.supporter} size={13} />
+                      </Group>
                     )}
                     <Box hiddenFrom="sm" mt={4}>
                       <HeroBadges hero={entry.hero} size="xs" />

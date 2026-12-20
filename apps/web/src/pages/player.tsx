@@ -23,7 +23,13 @@ import {
 } from '@mantine/core';
 import { api } from '../api.js';
 import { PlayerAvatar } from '../components/avatar.js';
-import { Empty, ErrorNote, HeroBadges, Spinner } from '../components/bits.js';
+import {
+  Empty,
+  ErrorNote,
+  HeroBadges,
+  Spinner,
+  SupporterBadge,
+} from '../components/bits.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
 import { CLASS_NAMES, formatCompact, formatScore } from '../format.js';
@@ -213,6 +219,7 @@ export const PlayerPage = ({ userId }: { userId: string }) => {
         <div style={{ minWidth: 0 }}>
           <PageTitle
             title={view.player.displayName}
+            mark={view.supporter === true ? <SupporterBadge size={22} /> : null}
             sub={
               <span>
                 {view.heroes.length === 1
