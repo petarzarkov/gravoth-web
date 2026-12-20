@@ -117,6 +117,14 @@ const rowOf = async (name: string, who?: Player) => {
   if (row === undefined) throw new Error(`${name} is not on the board`);
   return row;
 };
+/** The heroes' realm, stood in for: online (on the boards) or offline (builds accepted from the hero builds route). */
+const setOnline = async (online: boolean, ...names: string[]) => {
+  for (const name of names)
+    await db
+      .update(hero)
+      .set({ online })
+      .where(eq(hero.id, ids[name] ?? ''));
+};
 const cardOf = async (id: string) => {
   const card = await get<BuildCard>(`/api/builds/${id}`);
   expect(card.status).toBe(200);
@@ -158,11 +166,7 @@ beforeAll(async () => {
   await record(ana, 'Lyra', 20, buildAt(1, 80, 9_000));
   ids['Lyra.now'] = await later(ana, 'Lyra', buildAt(2, 1, 10));
 
-  for (const name of ['Kriso', 'Mott', 'Vex', 'Lyra'])
-    await db
-      .update(hero)
-      .set({ online: true })
-      .where(eq(hero.id, ids[name] ?? ''));
+  await setOnline(true, 'Kriso', 'Mott', 'Vex', 'Lyra');
 });
 
 afterAll(async () => {
@@ -221,7 +225,10 @@ describe('a board row', () => {
   });
 
   it('reads the newest build with every request, never a stale one', async () => {
+    // An online hero's builds come from his realm; the hero builds route stands in for it while he is offline.
+    await setOnline(false, 'Kriso');
     const third = await later(ana, 'Kriso', buildAt(3, 70, 6_500));
+    await setOnline(true, 'Kriso');
     const kriso = await rowOf('Kriso');
     expect(kriso.current).toMatchObject({ id: third, revision: 3, dps: 6_500 });
     expect(kriso.score).toBe(40);
