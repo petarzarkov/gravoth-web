@@ -24,6 +24,7 @@ import {
   SupporterMark,
 } from '../components/bits.js';
 import { buildFacts } from '../build-facts.js';
+import { withTrueLevels } from '../levels.js';
 import { ItemCard } from '../components/item-card.js';
 import { PageTitle } from '../components/layout.js';
 import { useLoad } from '../components/use-load.js';
@@ -284,7 +285,9 @@ export const BuildPage = ({ id }: { id: string }) => {
   const [build, reload] = useLoad(id, () => api.build(id));
   return (
     <Loaded load={build} retry={reload}>
-      {(card) => {
+      {(loaded) => {
+        // A build from before v0.15.5 kept its skills at 40 and its items at 100, the true numbers in `extras.uncapped`.
+        const card = withTrueLevels(loaded);
         const border = avatarBorderOf(card.extras['border']);
         return (
           <>

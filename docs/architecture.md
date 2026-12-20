@@ -140,6 +140,19 @@ rules checker's read of a realm or an offline hero's latest build. Board rows,
 player pages and the website show the title; the boards filter by `?path=`
 (`?class=` stays for older clients).
 
+## Build pages
+
+**True levels.** Until v0.15.5 the game kept the contract's old caps: skill,
+support and aura levels at most 40, item levels at most 100, with the true
+number of anything past them in `extras.uncapped` (`skills` by the skill's id,
+which covers an aura on the bar too, and `gear` by the item's slot; the game's
+`BuildSnapshotJson.cs`). v0.15.5 sends levels to 70 and 130 itself and keeps
+only what is past those there. Stored builds are immutable and stay as the game
+sent them; the website shows the higher of the two numbers
+(`apps/web/src/levels.ts`), so an old build of a level-70 hero reads 70, not 40.
+Board rows and player pages show only the hero's level, which was never capped
+below 100.
+
 ## The online realm (decision 227)
 
 Each account (not a guest) has at most one realm: the game's own save holding all its
