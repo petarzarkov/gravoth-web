@@ -186,7 +186,10 @@ Values never go through an agent.
 1. **Google Cloud** (the game's project, the one with the OAuth clients):
    - APIs & Services, Library: enable the **Google Play Android Developer API**.
    - IAM & Admin, Service accounts: **create a service account** (for example
-     `gravoth-play-verify`). It needs no project role.
+     `gravoth-play-verify`), or use one the project already has. It needs no
+     project role. (The OAuth clients under Credentials, `GravothWeb` and
+     `Gravoth`, are sign-in clients, not service accounts; they stay as they
+     are.)
    - On it, Keys, Add key, **Create new key, JSON**. The browser downloads the
      key file; it is the only copy. (An organization policy
      `iam.disableServiceAccountKeyCreation` blocks this; personal projects have
