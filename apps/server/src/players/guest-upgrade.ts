@@ -1,7 +1,8 @@
 import { Logger } from '@dunx/core';
 import { eq } from 'drizzle-orm';
 import { Db } from '../database/db.js';
-import { hero, profile } from '../database/schema.js';
+import { hero, profile, supporterEntitlement } from '../database/schema.js';
+import { isActiveAt } from '../supporter/supporter-sql.js';
 
 /**
  * A guest who signs up or signs in (email, Google, Discord) becomes that account, and better-auth then deletes the
@@ -9,7 +10,8 @@ import { hero, profile } from '../database/schema.js';
  * follow their hero through `ON UPDATE CASCADE` on `(hero_id, user_id)`), renaming a hero whose name the account
  * already uses; its chosen display name, when the account's own is still the one made at sign-up; and its chosen
  * picture (a portrait: a guest has no photo), when the account's is still the one made at sign-up. Guests have no
- * friends (friends need an account), so there is nothing else to move. Step 3 moves the cloud saves here too.
+ * friends (friends need an account), so there is nothing else to move. Step 3 moves the cloud saves here too. The
+ * supporter subscription's entitlement (game 0.15.5) moves too, unless the account holds an active one of its own.
  */
 export class GuestUpgrade {
   constructor(
@@ -80,6 +82,29 @@ export class GuestUpgrade {
             updatedAt: new Date(),
           })
           .where(eq(profile.userId, userId));
+      }
+
+      // The supporter subscription's entitlement goes with the guest, unless the account's own is active.
+      const [guestEntitlement] = await tx
+        .select()
+        .from(supporterEntitlement)
+        .where(eq(supporterEntitlement.userId, guestId))
+        .limit(1);
+      if (guestEntitlement !== undefined) {
+        const [own] = await tx
+          .select()
+          .from(supporterEntitlement)
+          .where(eq(supporterEntitlement.userId, userId))
+          .limit(1);
+        if (own === undefined || !isActiveAt(own, new Date())) {
+          await tx
+            .delete(supporterEntitlement)
+            .where(eq(supporterEntitlement.userId, userId));
+          await tx
+            .update(supporterEntitlement)
+            .set({ userId, updatedAt: new Date() })
+            .where(eq(supporterEntitlement.userId, guestId));
+        }
       }
       return heroes.length;
     });

@@ -5,8 +5,13 @@ import {
   type DynamicModule,
   LogLevel,
 } from '@dunx/core';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
+import {
+  parseServiceAccount,
+  type ServiceAccount,
+} from './supporter/service-account.js';
 
 /** What `AUTH_SECRET` is when nothing sets it. Public, so never good enough for production. */
 const DEVELOPMENT_SECRET = 'dunx-development-secret-not-for-production';
@@ -24,7 +29,8 @@ export const DEFAULT_PUBLIC_URL = 'https://gravoth-api.petarzarkov.com';
  *
  * `.default()` is where a value comes from when the variable is unset, so a clean
  * checkout boots with no `.env` at all. Bun loads `.env` and `.env.local` itself,
- * so there is nothing here that reads a file.
+ * so the one file read here is a Google Play service account's key, and only when
+ * `GOOGLE_PLAY_SERVICE_ACCOUNT_FILE` names it.
  */
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(0).max(65535).default(3000),
@@ -125,6 +131,19 @@ const envSchema = z.object({
   VALIDATOR_URL: z.url().default('http://localhost:8080'),
   /** The website's build (`bun run build` in apps/web). Absent: apps/web/dist beside this app. */
   WEB_ROOT: z.string().min(1).optional(),
+  /** The game's Play package, whose subscriptions `POST /api/supporter/verify` asks Google Play about. */
+  GOOGLE_PLAY_PACKAGE_NAME: z
+    .string()
+    .regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/)
+    .default('com.petarzarkov.gravoth'),
+  /**
+   * The service account the server asks the Google Play Developer API with (docs/deploy.md, "Supporter subscription"):
+   * its JSON key, or that JSON's base64 on one line (`base64 -w0 key.json`), in server/.env. Or `..._FILE`, a path to
+   * the key file, for a host that mounts it. Neither: `POST /api/supporter/verify` answers 503 `NOT_CONFIGURED` and
+   * nothing else changes.
+   */
+  GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: z.string().min(1).optional(),
+  GOOGLE_PLAY_SERVICE_ACCOUNT_FILE: z.string().min(1).optional(),
 });
 
 /** apps/web/dist, from apps/server/src. */
@@ -182,6 +201,11 @@ export interface AppConfig {
   readonly validator: { readonly url: string };
   /** The website's build directory, served at `/`. */
   readonly web: { readonly root: string };
+  /** The supporter subscription's check: the package, and the service account (undefined: 503 `NOT_CONFIGURED`). */
+  readonly googlePlay: {
+    readonly packageName: string;
+    readonly serviceAccount: ServiceAccount | undefined;
+  };
 }
 
 /**
@@ -248,6 +272,24 @@ export const validate = (env: ConfigSource): AppConfig => {
     problems.push(
       'R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET are set together or not at all.',
     );
+  }
+  let serviceAccount: ServiceAccount | undefined;
+  if (
+    value.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON !== undefined &&
+    value.GOOGLE_PLAY_SERVICE_ACCOUNT_FILE !== undefined
+  ) {
+    problems.push(
+      'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON and GOOGLE_PLAY_SERVICE_ACCOUNT_FILE: set one, not both.',
+    );
+  } else {
+    try {
+      serviceAccount = serviceAccountOf(
+        value.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON,
+        value.GOOGLE_PLAY_SERVICE_ACCOUNT_FILE,
+      );
+    } catch (error) {
+      problems.push((error as Error).message);
+    }
   }
   if (problems.length > 0)
     throw new Error(`Configuration is invalid:\n - ${problems.join('\n - ')}`);
@@ -317,7 +359,30 @@ export const validate = (env: ConfigSource): AppConfig => {
           ? DEFAULT_WEB_ROOT
           : resolve(value.WEB_ROOT),
     },
+    googlePlay: {
+      packageName: value.GOOGLE_PLAY_PACKAGE_NAME,
+      serviceAccount,
+    },
   };
+};
+
+/** The service account from its JSON (or base64) in the environment, or from its key file; neither, undefined. */
+const serviceAccountOf = (
+  json: string | undefined,
+  file: string | undefined,
+): ServiceAccount | undefined => {
+  if (json !== undefined)
+    return parseServiceAccount(json, 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON');
+  if (file === undefined) return undefined;
+  let text: string;
+  try {
+    text = readFileSync(resolve(file), 'utf8');
+  } catch (error) {
+    throw new Error(
+      `GOOGLE_PLAY_SERVICE_ACCOUNT_FILE: cannot read ${resolve(file)} (${(error as NodeJS.ErrnoException).code ?? 'unreadable'}).`,
+    );
+  }
+  return parseServiceAccount(text, 'GOOGLE_PLAY_SERVICE_ACCOUNT_FILE');
 };
 
 /**

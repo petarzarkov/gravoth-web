@@ -23,6 +23,7 @@ import {
 } from '../database/schema.js';
 import { shownEntry } from '../boards/shown.js';
 import { avatarView } from '../players/avatars.js';
+import { supporterField, supporterNow } from '../supporter/supporter-sql.js';
 import { toBuildView } from './builds.service.js';
 import { toHeroView } from './heroes.service.js';
 import {
@@ -51,7 +52,7 @@ export class PlayerPages {
 
   async page(userId: string, caller: string | undefined): Promise<PlayerPage> {
     const [owner] = await this.db
-      .select({ profile, image: user.image })
+      .select({ profile, image: user.image, supporter: supporterNow(user.id) })
       .from(user)
       .innerJoin(profile, eq(profile.userId, user.id))
       .where(eq(user.id, userId))
@@ -101,6 +102,8 @@ export class PlayerPages {
         hidden,
       },
       heroes: list,
+      // Shown to whoever may see the page: a hidden player's friends and the player.
+      ...supporterField(owner.supporter),
     };
   }
 

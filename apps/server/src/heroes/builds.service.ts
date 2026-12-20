@@ -11,6 +11,7 @@ import {
   type HeroBuild,
 } from '../database/schema.js';
 import { avatarView } from '../players/avatars.js';
+import { supporterField, supporterNow } from '../supporter/supporter-sql.js';
 import type * as schema from '../database/schema.js';
 import type { BuildSnapshot, BuildSummary, CardPage } from '@gravoth/contracts';
 import { toHeroView } from './heroes.service.js';
@@ -168,6 +169,7 @@ export class Builds {
         hero,
         profile,
         image: user.image,
+        supporter: supporterNow(hero.userId),
       })
       .from(heroBuild)
       .innerJoin(hero, eq(hero.id, heroBuild.heroId))
@@ -177,6 +179,7 @@ export class Builds {
       .limit(1);
     if (row === undefined)
       throw new HttpError(HttpStatusCode.NOT_FOUND, 'BUILD_NOT_FOUND');
+    const visible = row.profile?.publicProfile === true;
     return {
       ...toBuildView(row.build),
       card: row.build.card,
@@ -188,6 +191,8 @@ export class Builds {
               avatar: avatarView(row.profile, row.image),
             }
           : null,
+      // A hidden player's card says nothing of the player, the badge included.
+      ...supporterField(visible && row.supporter),
     };
   }
 }

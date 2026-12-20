@@ -30,6 +30,7 @@ import type { PageQuery } from '../http/page-query.js';
 import { avatarView } from '../players/avatars.js';
 import { BuildCheck } from './build-check.js';
 import { shownEntry } from './shown.js';
+import { supporterField, supporterNow } from '../supporter/supporter-sql.js';
 import { HARDCORE_PREFIX, boardOfGameKey, isFrozen } from '@gravoth/contracts';
 import type {
   BoardPage,
@@ -403,6 +404,7 @@ export class Boards {
         avatarKind: profile.avatarKind,
         avatarPortrait: profile.avatarPortrait,
         image: user.image,
+        supporter: supporterNow(e.userId),
       })
       .from(e)
       .innerJoin(hero, eq(hero.id, e.heroId))
@@ -493,6 +495,8 @@ export class Boards {
         hardcore: row.hero.hardcore,
       },
       build: toBuildView(row.build),
+      // A hidden player's row says nothing of the player, the badge included.
+      ...supporterField(visible && row.supporter),
     };
   }
 }

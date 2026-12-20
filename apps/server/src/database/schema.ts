@@ -11,3 +11,4 @@ export * from './boards.schema.js';
 export * from './saves.schema.js';
 export * from './realms.schema.js';
 export * from './chat.schema.js';
+export * from './supporter.schema.js';
