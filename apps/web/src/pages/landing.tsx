@@ -80,8 +80,10 @@ const UPDATES: readonly {
       'Sockets, gems and jewels: gear rolls up to three sockets; six gems in five tiers give a bonus by where they sit, and jewels carry lines of their own.',
       'Two new skills: Thunderstroke throws lightning blades from a melee strike, and Forked Lance is an ice javelin that shatters into forks that chain through a pack.',
       'A fourth aura slot at level 65, 13 new aura and war cry supports, and new Might talents for melee defence.',
-      "Every player skill's effects are redone, and Vaelgrim's dragon breathes one stream of fire.",
+      "Item mods: a weapon's and an armour piece's own lines act on that item, with 33 new affixes, rares that hold up to six lines, and item cards that mark local lines.",
+      "Every player skill's effects are redone in colours of their own, attacks take their damage's colour, and Vaelgrim's dragon breathes one stream of fire.",
       'Monsters hit harder from Act 4 on with six new readable affixes, and the first hour is smoother.',
+      'Supporting Gravoth: the Every lantern lit bundle and the Lantern-bearer subscription, with a lantern badge on the boards. Cosmetic only.',
     ],
   },
   {
