@@ -244,6 +244,7 @@ export const SupporterBadge = ({ size = 14 }: { size?: number }) => (
       className="supporter-badge"
       role="img"
       aria-label={SUPPORTER_BADGE_LABEL}
+      tabIndex={0}
       style={{ width: size, height: size }}
     >
       <svg

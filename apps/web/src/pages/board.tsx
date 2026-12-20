@@ -126,7 +126,7 @@ const EntryTable = ({
                         >
                           {entry.player.displayName}
                         </Anchor>
-                        <SupporterMark supporter={entry.supporter} size={13} />
+                        <SupporterMark supporter={entry.supporter} />
                       </Group>
                     )}
                     <Box hiddenFrom="sm" mt={4}>
