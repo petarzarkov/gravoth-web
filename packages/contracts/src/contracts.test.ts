@@ -43,6 +43,10 @@ import {
   hardcoreTitle,
   isFrozen,
   RUIN_SEASON,
+  SUPPORTER_PLANS,
+  SUPPORTER_SUBSCRIPTION,
+  VerifySupporter,
+  isSupporterProduct,
 } from './index.js';
 
 const build = {
@@ -588,6 +592,41 @@ describe('friend suggestions', () => {
 
   test('need no error code of their own', () => {
     for (const code of ['GUEST_ACCOUNT', 'PLAYER_NOT_FOUND'])
+      expect(ERROR_CODES as readonly string[]).toContain(code);
+  });
+});
+
+describe('the supporter subscription', () => {
+  test('a check names a product and carries the Play token, trimmed', () => {
+    expect(
+      VerifySupporter.parse({
+        productId: SUPPORTER_SUBSCRIPTION,
+        purchaseToken: '  abc.AO-J1O  ',
+      }),
+    ).toEqual({
+      productId: SUPPORTER_SUBSCRIPTION,
+      purchaseToken: 'abc.AO-J1O',
+    });
+    for (const body of [
+      { productId: SUPPORTER_SUBSCRIPTION },
+      { productId: SUPPORTER_SUBSCRIPTION, purchaseToken: ' ' },
+      { productId: SUPPORTER_SUBSCRIPTION, purchaseToken: 'x'.repeat(4097) },
+    ])
+      expect(VerifySupporter.safeParse(body).success).toBe(false);
+  });
+
+  test('knows the one subscription and its two plans; the in-app packs are not checked here', () => {
+    expect(SUPPORTER_SUBSCRIPTION).toBe('supporter_lantern_bearer');
+    expect(SUPPORTER_PLANS).toEqual(['monthly', 'yearly']);
+    expect(isSupporterProduct(SUPPORTER_SUBSCRIPTION)).toBe(true);
+    for (const other of ['supporter_bundle_all', 'supporter_tier_1', '', 7])
+      expect(isSupporterProduct(other)).toBe(false);
+    for (const code of [
+      'UNKNOWN_PRODUCT',
+      'PURCHASE_CLAIMED',
+      'NOT_CONFIGURED',
+      'PLAY_UNAVAILABLE',
+    ])
       expect(ERROR_CODES as readonly string[]).toContain(code);
   });
 });
