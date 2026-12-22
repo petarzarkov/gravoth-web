@@ -73,6 +73,18 @@ const UPDATES: readonly {
   readonly points: readonly string[];
 }[] = [
   {
+    version: '0.15.6',
+    name: 'Weight of Iron',
+    date: '22 Dec 2026',
+    points: [
+      'A slower, heavier fight: attack, cast and movement speed give less at the top end, and an attack or a spell holds you in place until its hit lands.',
+      'Four new auras: Precision for critical strikes, Pyre for added fire damage, Bastion for armour and block, and Thirst for life leech and life on kill.',
+      'Auras, war cries and their supports are tuned down, and a Lampbearer can run a major aura in every open slot.',
+      'Monsters from Act III on have more life and move and strike faster, with more champions in the late acts.',
+      'Monsters with tricks: charges, leaps, volleys and ground slams you can step out of, death bursts, shield-bearers, dodgers, and shamans who haste, ward or raise their pack.',
+    ],
+  },
+  {
     version: '0.15.5',
     name: 'Set in Stone',
     date: '20 Dec 2026',
