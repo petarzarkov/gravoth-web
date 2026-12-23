@@ -29,7 +29,7 @@ const trim = (value: number): string => {
 };
 
 export const CLASS_NAMES: Record<HeroClass, string> = {
-  barbarian: 'Barbarian',
+  barbarian: 'Warrior',
   ranger: 'Ranger',
   sorcerer: 'Sorcerer',
   templar: 'Templar',
