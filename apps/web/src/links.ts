@@ -6,7 +6,7 @@ export const PLAY_URL =
 export const DISCORD_URL = 'https://discord.gg/sj7SxAxvf';
 
 /** The game's public contact address (the game's config/identity.env), as the privacy policy gives it. */
-export const CONTACT_EMAIL = 'gravoth.arpg@gmail.com';
+export const CONTACT_EMAIL = 'pzarko1@gmail.com';
 
 /**
  * Where the API is: empty for the same origin (the API serving this site, or
