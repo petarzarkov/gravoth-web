@@ -10,9 +10,14 @@ import {
 /**
  * The rules checker for the realm suites: a stand-in that reads a "save" written as JSON by the test, the heroes
  * `/saves/heroes` answers and the level each one's snapshot has (the real one reads the game's save with its Core; e2e/
- * drives that). `checker.down` makes it unreachable; `checker.snapshotsAsked` counts its snapshot reads.
+ * drives that). `checker.down` makes it unreachable; `checker.snapshotsAsked` counts its snapshot reads; `checker.dps` is
+ * what it works out for every hero (undefined: what the hero in the "save" says), a later checker's other numbers.
  */
-export const checker = { down: false, snapshotsAsked: 0 };
+export const checker: {
+  down: boolean;
+  snapshotsAsked: number;
+  dps: number | undefined;
+} = { down: false, snapshotsAsked: 0, dps: undefined };
 
 export class StandInValidator extends ValidatorClient {
   override async up(): Promise<boolean> {
@@ -38,7 +43,10 @@ export class StandInValidator extends ValidatorClient {
       needs: 0,
       warnings: [],
       saveId: 'a1666a2c2290d9aa',
-      heroes: (JSON.parse(save) as { heroes: HeroCheck[] }).heroes,
+      heroes: (JSON.parse(save) as { heroes: HeroCheck[] }).heroes.map((h) => ({
+        ...h,
+        dps: checker.dps ?? h.dps,
+      })),
     };
   }
   override async snapshot(
@@ -59,7 +67,7 @@ export class StandInValidator extends ValidatorClient {
       gear: [],
       talents: { allocated: [1, 2] },
       extras: { border: 'pit_30' },
-      summary: { dps: 10, clearDps: 5, ehp: 100, life: 50 },
+      summary: { dps: checker.dps ?? 10, clearDps: 5, ehp: 100, life: 50 },
     };
   }
   override async card(_save: string, heroId: number): Promise<CardPage[]> {

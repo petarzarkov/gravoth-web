@@ -634,6 +634,55 @@ describe('moving offline heroes online', () => {
   });
 });
 
+describe('every realm read again (scripts/recheck-realms.ts)', () => {
+  it('writes a later checker’s numbers as a new build the board shows, and moves no record', async () => {
+    const [before] = await board('marks');
+    if (before?.current === undefined)
+      throw new Error('no record on the board');
+    const realm = await read(ana);
+
+    expect((await sync.recheckAll()).left, 'nothing changed').toBe(0);
+    expect((await board('marks'))[0], 'the same checker').toEqual(before);
+
+    checker.dps = 179_200_000;
+    const result = await sync.recheckAll();
+    checker.dps = undefined;
+    expect(result.left).toBe(0);
+    expect(result.checked).toBeGreaterThanOrEqual(2);
+
+    const [after] = await board('marks');
+    expect(after?.current, 'the hero as he is now').toMatchObject({
+      dps: 179_200_000,
+      revision: before.current.revision + 1,
+      verdict: 'verified',
+    });
+    expect(after?.build, 'the build that set it').toEqual(before.build);
+    expect([after?.score, after?.achievedAt, after?.rank]).toEqual([
+      before.score,
+      before.achievedAt,
+      before.rank,
+    ]);
+    const again = await read(ana);
+    expect(again.body.data, 'the save itself').toBe(realm.body.data);
+    expect([again.body.revision, again.body.checkedRevision]).toEqual([
+      realm.body.revision,
+      realm.body.revision,
+    ]);
+    await sync.recheckAll();
+  });
+
+  it('leaves heroes and boards as they are while the checker is down, and says so', async () => {
+    const before = await board('marks');
+    checker.down = true;
+    const result = await sync.recheckAll();
+    checker.down = false;
+    expect(result.checked).toBe(0);
+    expect(result.left).toBeGreaterThanOrEqual(2);
+    expect(await board('marks')).toEqual(before);
+    expect((await sync.recheckAll()).left).toBe(0);
+  });
+});
+
 describe('the boards, online only', () => {
   it('show the title the rules checker read and filter by the main talent path (decision 230)', async () => {
     const [ash] = await board('marks');

@@ -49,7 +49,7 @@ COPY apps/server/package.json apps/server/bunfig.toml apps/server/tsconfig.json 
 COPY apps/server/src apps/server/src
 # The scripts the image runs by hand (docs/deploy.md): a backup now, for the restore drill, and the admin role
 # (`bun run admin:grant <displayName>`, decision 228's moderation).
-COPY apps/server/scripts/backup-now.ts apps/server/scripts/admin-role.ts apps/server/scripts/
+COPY apps/server/scripts/backup-now.ts apps/server/scripts/admin-role.ts apps/server/scripts/recheck-realms.ts apps/server/scripts/
 # The migrations the app applies at boot (src/database/migrations.ts).
 COPY apps/server/drizzle apps/server/drizzle
 COPY --from=web /app/apps/web/dist apps/web/dist

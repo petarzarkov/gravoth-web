@@ -8,7 +8,7 @@ import {
   isHeroPath,
   type HeroClass,
 } from '@gravoth/contracts';
-import { and, eq, isNull, notInArray, sql } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull, notInArray, sql } from 'drizzle-orm';
 import { Db } from '../database/db.js';
 import {
   hero,
@@ -75,6 +75,35 @@ export class RealmSync {
   /** Resolves once every check scheduled for the account has run. */
   async settled(userId: string): Promise<void> {
     await (this.running.get(userId) ?? Promise.resolve());
+  }
+
+  /**
+   * Every stored realm read once more by the rules checker that runs now, one after another (after a release that
+   * changes what the checker works out: `scripts/recheck-realms.ts`). A build whose snapshot changed gets its hero's next
+   * revision, which the boards then show; records only move when better. Counts the realms the checker read and those it
+   * did not (down, or the realm needs a newer checker): these stay unchecked until their next upload.
+   */
+  async recheckAll(): Promise<{ checked: number; left: number }> {
+    const owners = await this.db
+      .select({ userId: realm.userId })
+      .from(realm)
+      .where(isNotNull(realm.data));
+    let checked = 0;
+    for (const { userId } of owners) {
+      await this.db
+        .update(realm)
+        .set({ checkedRevision: 0 })
+        .where(eq(realm.userId, userId));
+      this.schedule(userId);
+      await this.settled(userId);
+      const [after] = await this.db
+        .select({ checkedRevision: realm.checkedRevision })
+        .from(realm)
+        .where(eq(realm.userId, userId))
+        .limit(1);
+      if (after !== undefined && after.checkedRevision > 0) checked += 1;
+    }
+    return { checked, left: owners.length - checked };
   }
 
   /** One read of the account's realm by the rules checker, landed on its heroes and the boards. */

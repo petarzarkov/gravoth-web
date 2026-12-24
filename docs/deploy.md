@@ -308,6 +308,11 @@ runs the same job at once and prints the key it wrote. `bun run e2e` does the
 whole drill on this machine (against an S3 mock, through `R2_ENDPOINT`) and
 checks every table comes back with its rows.
 
+**After a deploy whose rules checker works the heroes' numbers out differently** (game v0.15.7: one damage per second for
+the sheet, the bag and the boards), read every stored realm once more, after a backup:
+`docker exec gravoth-api bun scripts/recheck-realms.ts`. It prints how many realms were read and how many were left (these
+follow at their next upload). Heroes get a new build where its numbers changed; no score or date on a board moves.
+
 To restore (the drill, before launch, into a scratch database first):
 
 ```bash

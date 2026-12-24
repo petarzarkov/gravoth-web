@@ -11,6 +11,7 @@
     "mail:preview": "dunx-email preview ./src/mail/templates",
     "typecheck": "tsc --noEmit",
     "backup:now": "bun scripts/backup-now.ts",
+    "realms:recheck": "bun scripts/recheck-realms.ts",
     "admin:grant": "bun scripts/admin-role.ts grant",
     "admin:revoke": "bun scripts/admin-role.ts revoke"
   },
