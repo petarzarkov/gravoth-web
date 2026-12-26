@@ -437,7 +437,7 @@ describe('another device', () => {
       'tablet',
       9,
       realmOf(heroOf(1, 'Ashgrove', 59), heroOf(2, 'Wren', 44)),
-      { reason: 'pause' },
+      { reason: 'checkpoint' },
     );
     expect(late.status).toBe(200);
     const [row] =

@@ -194,7 +194,9 @@ export class Realms {
           sha256: sha256(bytes),
           revision: sql`${realm.revision} + 1`,
           ...(gameVersion === null ? {} : { gameVersion }),
-          leaseUntil: leaseEnd(now),
+          // A pause is the last word of a phone whose game is swiped away (Android sends no quit), so its upload ends the
+          // lease. The device stays the holder: its next upload or lease call goes on as before, unless another took it.
+          leaseUntil: input.reason === 'pause' ? now : leaseEnd(now),
           updatedAt: now,
         })
         .where(eq(realm.userId, userId))

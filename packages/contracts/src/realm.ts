@@ -8,7 +8,7 @@ import {
 /**
  * The online realm (decision 227): one save per account (the game's own save text, the phone's format) holding all
  * of the account's online heroes, their stash and codex, kept by the server. One device plays it at a time (the
- * lease, `REALM_LEASE_SECONDS`, renewed by every upload and lease call); every upload names the revision it builds on.
+ * lease, `REALM_LEASE_SECONDS`, renewed by every upload and lease call, ended by an upload with the reason `pause`); every upload names the revision it builds on.
  * The rules checker reads each accepted upload after the reply, and its verdicts land on the heroes and the boards.
  * Every route needs an account that can sign in again: a guest gets 403 `GUEST_ACCOUNT`.
  */
