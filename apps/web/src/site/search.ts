@@ -75,7 +75,6 @@ const wordScore = (
 export const search = (
   entries: readonly SearchEntry[],
   typed: string,
-  most = 12,
 ): readonly SearchEntry[] => {
   const query = plain(typed);
   if (query === '') return [];
@@ -97,6 +96,5 @@ export const search = (
     .toSorted(
       (a, b) => b.score - a.score || (a.entry.name < b.entry.name ? -1 : 1),
     )
-    .slice(0, most)
     .map(({ entry }) => entry);
 };

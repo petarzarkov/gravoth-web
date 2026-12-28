@@ -56,6 +56,16 @@ ok(
   )) && (await js(iconsLoad('.db-search-found img'))),
 );
 await fullShot('database-search');
+await type('damage');
+ok(
+  'a word on many cards lists the first 20 and says how many there are',
+  await until(
+    `document.querySelectorAll('.db-search-found a').length === 20 && /^[0-9]+ found, the first 20 here$/.test(document.querySelector('.db-search-count').textContent)`,
+  ),
+  await js(`document.querySelector('.db-search-count').textContent`),
+);
+await type('whirlwnid');
+await until(`document.querySelectorAll('.db-search-found a').length < 20`);
 await js(`document.querySelector('.db-search').requestSubmit()`);
 ok(
   'Enter opens the best it found',

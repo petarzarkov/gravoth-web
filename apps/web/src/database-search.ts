@@ -4,6 +4,9 @@
  */
 import { iconOf, search, type SearchEntry } from './site/search.js';
 
+/** The most the box lists at once. */
+const SHOWN = 20;
+
 const form = document.querySelector<HTMLFormElement>('[data-database-search]');
 const input = form?.querySelector('input');
 const count = form?.querySelector('.db-search-count');
@@ -47,14 +50,17 @@ if (form && input && count && found) {
       return;
     }
     try {
-      const hits = search(await load(), typed);
+      const all = search(await load(), typed);
+      const hits = all.slice(0, SHOWN);
       if (typed !== input.value) return; // a later letter has its own answer
       found.replaceChildren(...hits.map(row));
       found.hidden = hits.length === 0;
       count.textContent =
         hits.length === 0
           ? 'Nothing found. Try fewer letters.'
-          : `${hits.length} found`;
+          : all.length > SHOWN
+            ? `${all.length} found, the first ${SHOWN} here`
+            : `${all.length} found`;
     } catch {
       found.hidden = true;
       count.textContent = 'The search is not available right now.';
