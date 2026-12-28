@@ -465,6 +465,16 @@ one list of public pages, each with its title and description; from it come:
   clock, no window, no query. Records and the session arrive after it;
 - `sitemap.xml` and `robots.txt`.
 
+The game database (`/database`, a page for every skill and support) is made by
+the same build from `apps/web/src/site/database.ts`, but as plain HTML
+(`renderStill`): the site's frame and styles, no React in the browser, about
+5 KB a page compressed. Its one script (`src/database-search.ts`) is the search
+box; it reads `/database/search.json` when the box is first used and forgives
+typing errors (`site/search.ts`). An address is made of the game's id
+(`/database/supports/cast-on-critical`), which never changes, not of the name.
+The lists (`src/content/database/*.json`) come from a released version of the
+game, in the words of its own cards: `scripts/database.sh`.
+
 The pages only a script can draw are `SITE_SCRIPT_PAGES`
 (`packages/contracts/src/site.ts`): personal ones, one hero's build, one
 player. They are `app.html`, marked `noindex`, and their code is fetched when

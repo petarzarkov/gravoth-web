@@ -53,7 +53,10 @@ AI training not); the `Sitemap:` line stays.
 After a game release: `bun scripts/updates.ts <the game's checkout>` takes the
 new "What's new" text from the store listing, and the home page's points are
 `NEWEST` in `apps/web/src/content/updates.ts` (a test fails while they name an
-older version). New pictures: `scripts/site-pictures.py`.
+older version). New pictures: `scripts/site-pictures.py`. The game database:
+`scripts/database.sh <the game's repository> <the release's tag>` (a test fails
+while it is of another version than the newest update), then look at what
+changed with `git diff` and commit it.
 
 Sign-in works across the two origins because they are one site
 (`petarzarkov.com`): the session cookie is the API's, sent with the site's

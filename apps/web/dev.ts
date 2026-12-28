@@ -32,6 +32,10 @@ const proxy = async (req: Request): Promise<Response> => {
   });
 };
 
+const database = new Response(
+  'The game database is made by the build: see apps/web/dev.ts.',
+);
+
 const server = Bun.serve({
   port,
   development: { hmr: true, console: true },
@@ -43,9 +47,8 @@ const server = Bun.serve({
           `${import.meta.dir}/public${normalize(new URL(req.url).pathname)}`,
         ),
       ),
-    '/database/*': new Response(
-      'The game database is made by the build: see apps/web/dev.ts.',
-    ),
+    '/database': database,
+    '/database/*': database,
     '/*': index,
   },
 });
