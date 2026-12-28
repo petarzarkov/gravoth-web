@@ -729,6 +729,18 @@ ok(
   )) === true,
 );
 await fullShot('player-phone');
+await go(`/builds/${posted.body.entry?.buildId}`);
+await until(
+  `!!document.querySelector('.build-player .avatar-frame[data-border="ruin_50"]')`,
+);
+await js(frameLoads('document'));
+ok(
+  'the build page fits a phone',
+  (await js(
+    `document.documentElement.scrollWidth <= window.innerWidth + 1`,
+  )) === true,
+);
+await fullShot('build-phone');
 await desktop();
 
 // 5d. Decision 228: chat moderation. Eli and Fen chat (through the API, as the game would) and Fen reports Eli's line.
