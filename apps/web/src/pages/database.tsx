@@ -27,6 +27,7 @@ import {
   type Skill,
   type Support,
 } from '../site/database.js';
+import { iconOf } from '../site/search.js';
 
 /*
  * The game database as plain HTML: the build draws these once (`renderStill`) and no React runs in the browser. Only the
@@ -68,6 +69,53 @@ const Crumbs = ({ page }: { page: Page }) => (
   </nav>
 );
 
+/**
+ * The game's own icon. Beside its name it says nothing new, so a screen reader passes it over; on the entry's page it has
+ * a text. Its size is set, so nothing moves when it arrives.
+ */
+const Icon = ({
+  path,
+  size,
+  alt = '',
+}: {
+  path: string;
+  size: number;
+  alt?: string;
+}) => (
+  <img
+    className="db-icon"
+    src={iconOf(path, 64)}
+    srcSet={`${iconOf(path, 64)} 64w, ${iconOf(path, 128)} 128w`}
+    sizes={`${size}px`}
+    width={size}
+    height={size}
+    alt={alt}
+    decoding="async"
+    {...(alt === '' ? { loading: 'lazy' as const } : {})}
+  />
+);
+
+/** The top of an entry's page: its icon, its name and its kind. */
+const Heading = ({
+  name,
+  path,
+  kind,
+}: {
+  name: string;
+  path: string;
+  kind: string;
+}) => (
+  <div className="db-heading">
+    <Icon path={path} size={72} alt={`The icon of ${name} in the game`} />
+    <Group gap="sm">
+      <Title order={1}>{name}</Title>
+      <Badge variant="light" color="gold">
+        {kind}
+      </Badge>
+    </Group>
+  </div>
+);
+
 const Links = ({
   entries,
 }: {
@@ -76,7 +124,10 @@ const Links = ({
   <ul className="db-links">
     {entries.map(({ name, path }) => (
       <li key={path}>
-        <a href={path}>{name}</a>
+        <a href={path}>
+          <Icon path={path} size={28} />
+          {name}
+        </a>
       </li>
     ))}
   </ul>
@@ -108,12 +159,7 @@ const SkillPage = ({ skill }: { skill: Skill }) => {
   return (
     <Stack gap="lg">
       <Card component="article" className="prose">
-        <Group gap="sm" mb="sm">
-          <Title order={1}>{skill.name}</Title>
-          <Badge variant="light" color="gold">
-            {skill.style}
-          </Badge>
-        </Group>
+        <Heading name={skill.name} path={skillPath(skill)} kind={skill.style} />
         {skill.first === skill.top ? (
           <Text>{skill.first}</Text>
         ) : (
@@ -166,12 +212,11 @@ const SupportPage = ({ support }: { support: Support }) => {
   return (
     <Stack gap="lg">
       <Card component="article" className="prose">
-        <Group gap="sm" mb="sm">
-          <Title order={1}>{support.name}</Title>
-          <Badge variant="light" color="gold">
-            Support
-          </Badge>
-        </Group>
+        <Heading
+          name={support.name}
+          path={supportPath(support)}
+          kind="Support"
+        />
         <Text>{support.tiers[0]}</Text>
         <Text mt="sm" c="dimmed">
           {supportFits(support)}
@@ -218,7 +263,7 @@ const SupportPage = ({ support }: { support: Support }) => {
   );
 };
 
-/** One row of a list: the name, and what its card says first. */
+/** One row of a list: the icon, the name, and what its card says first. */
 const Row = ({
   name,
   path,
@@ -229,8 +274,11 @@ const Row = ({
   text: string;
 }) => (
   <li>
-    <a href={path}>{name}</a>
-    <span>{text}</span>
+    <Icon path={path} size={44} />
+    <div>
+      <a href={path}>{name}</a>
+      <span>{text}</span>
+    </div>
   </li>
 );
 
@@ -329,7 +377,7 @@ const Body = ({ page }: { page: Page }) => {
       return (
         <Shelves
           title="All skills"
-          intro="Each skill is learned from a skill stone and grows with its level. The lines here are its card at level 1."
+          intro="Each skill is learned from a skill stone and grows with its level. The lines here are its card at the level it starts at."
           shelves={SKILL_SHELVES.map(({ title, entries }) => ({
             title,
             rows: entries.map((skill) => ({
@@ -344,7 +392,7 @@ const Body = ({ page }: { page: Page }) => {
       return (
         <Shelves
           title="All supports"
-          intro="A support sits in a socket of one skill and changes that skill only. The lines here are its card at tier I."
+          intro="A support sits in a socket of one skill and changes that skill only. The lines here are its card at the tier it starts at."
           shelves={SUPPORT_SHELVES.map(({ title, entries }) => ({
             title,
             rows: entries.map((support) => ({

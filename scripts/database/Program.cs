@@ -77,6 +77,7 @@ var supports = Supports.All.Select(s => new
     id = s.Id,
     name = s.Name,
     stone = s.StoneLevel,
+    category = s.Category.ToString(),
     fits = FitsOf(s),
     needs = NeedsOf(s),
     // A support starts at the tier of the lowest stone that cuts it, so a card below that tier is one nobody can have.

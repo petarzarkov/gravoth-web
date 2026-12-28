@@ -15,11 +15,14 @@ import {
   SUPPORT_SHELVES,
   skillPath,
   skillsOf,
+  supportPath,
   supportsOf,
   tiersOf,
 } from './site/database.js';
 import { SITE_PAGES, pageOf } from './site/pages.js';
-import { plain, search, typos } from './site/search.js';
+import { iconOf, plain, search, typos } from './site/search.js';
+
+const PUBLIC = `${import.meta.dir}/../public`;
 
 const found = (typed: string) =>
   search(SEARCH_ENTRIES, typed).map(({ name }) => name);
@@ -56,6 +59,20 @@ describe('the lists', () => {
     const auras = SUPPORTS.find(({ id }) => id === 'far_banner');
     expect(auras?.stone).toBe(12);
     expect(auras && tiersOf(auras)[0]?.name).toBe('Tier II');
+  });
+
+  test('every skill and support has its icon in both sizes, and no icon is left over', async () => {
+    const files = ['skills', 'supports'].flatMap((kind) =>
+      readdirSync(`${PUBLIC}/img/database/${kind}`).map(
+        (file) => `/img/database/${kind}/${file}`,
+      ),
+    );
+    const paths = [...SKILLS.map(skillPath), ...SUPPORTS.map(supportPath)];
+    expect(files.toSorted()).toEqual(
+      paths.flatMap((path) => [iconOf(path, 64), iconOf(path, 128)]).toSorted(),
+    );
+    for (const file of files)
+      expect(Bun.file(`${PUBLIC}${file}`).size).toBeLessThan(10_000);
   });
 
   test('a support names only skills there are, and each side lists the other', () => {

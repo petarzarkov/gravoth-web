@@ -2,7 +2,7 @@
  * The game database's one script: the search box over its pages. It reads the list of entries (`/database/search.json`)
  * when the box is first used, and finds in the browser, so what a player types goes nowhere.
  */
-import { search, type SearchEntry } from './site/search.js';
+import { iconOf, search, type SearchEntry } from './site/search.js';
 
 const form = document.querySelector<HTMLFormElement>('[data-database-search]');
 const input = form?.querySelector('input');
@@ -26,10 +26,14 @@ if (form && input && count && found) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = path;
-    link.textContent = name;
+    const icon = document.createElement('img');
+    icon.src = iconOf(path, 64);
+    icon.width = 32;
+    icon.height = 32;
+    icon.alt = '';
     const what = document.createElement('span');
     what.textContent = kind;
-    link.append(what);
+    link.append(icon, name, what);
     item.append(link);
     return item;
   };

@@ -7,6 +7,10 @@ export interface SearchEntry {
   readonly text: string;
 }
 
+/** The game's icon of an entry (scripts/database/icons.py), 64 or 128 px wide: beside its page's own address. */
+export const iconOf = (path: string, width: 64 | 128): string =>
+  `/img${path}-${width}.webp`;
+
 /** Lower case, no accents, an apostrophe gone and any other mark a space: `Hunter's Call` is `hunters call`. */
 export const plain = (text: string): string =>
   text
