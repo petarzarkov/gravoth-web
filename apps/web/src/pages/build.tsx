@@ -105,7 +105,7 @@ const Sheet = ({ build }: { build: BuildCard }) => {
           <Badge color="#ffe066">
             Lightning {Math.round(resists.lightning)}%
           </Badge>
-          <Badge color="#c27cff">Chaos {Math.round(resists.chaos)}%</Badge>
+          <Badge color="#c27cff">Void {Math.round(resists.chaos)}%</Badge>
         </Group>
       )}
     </Panel>
