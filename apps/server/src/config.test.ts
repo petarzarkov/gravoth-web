@@ -145,4 +145,22 @@ describe('config', () => {
       }).backup.r2?.endpoint,
     ).toBe('http://minio:9000');
   });
+
+  it("takes the website's address as an origin, or none", () => {
+    expect(validate({}).web.site).toBeUndefined();
+    expect(validate({ SITE_URL: '' }).web.site).toBeUndefined();
+    expect(validate({ SITE_URL: 'https://site.example/' }).web.site).toBe(
+      'https://site.example',
+    );
+    expect(() => validate({ SITE_URL: 'https://site.example/boards' })).toThrow(
+      'SITE_URL',
+    );
+    // The API would redirect to itself for ever.
+    expect(() =>
+      validate({
+        SITE_URL: 'https://api.example',
+        PUBLIC_URL: 'https://api.example',
+      }),
+    ).toThrow('SITE_URL');
+  });
 });

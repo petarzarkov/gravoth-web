@@ -7,12 +7,14 @@ import {
   type Next,
   type RouteContext,
 } from '@dunx/http';
-import { AVATAR_IMAGE_SOURCES } from '@gravoth/contracts';
+import { AVATAR_IMAGE_SOURCES, isScriptPage } from '@gravoth/contracts';
+import { isApi } from './site-redirect.middleware.js';
 
 /**
- * The website's page for every path the website owns (`/`, `/boards/pit_floor`,
- * `/builds/<id>`, `/account`): `index.html`, and the app's router takes it from
- * there. `StaticFiles` (after this in the chain) serves the assets.
+ * The website's build served by the API itself (`WEB_ROOT`), where no `SITE_URL` sends browsers elsewhere: development,
+ * the end-to-end run. As Cloudflare Pages serves it: a public page is its own file (`/boards/marks` is
+ * `boards/marks.html`), a page only a script draws (`SITE_SCRIPT_PAGES`) is `app.html`, and any other address is
+ * `404.html` with a 404. `StaticFiles` (after this in the chain) serves the assets.
  *
  * Narrow on purpose, like the template's `HomeMiddleware`: only a request no
  * route matched, only `GET`/`HEAD`, only a browser asking for HTML, never under
@@ -40,7 +42,7 @@ export class SpaShell implements Middleware {
     if (!SpaShell.owns(pathname)) return next();
 
     // A folder with a page of its own (/privacy/, the policy Play links to) is that page, for any caller.
-    const own = this.folderPage(pathname);
+    const own = this.file(pathname, 'index.html');
     if (own !== undefined && (await own.exists())) {
       return new Response(req.method === 'HEAD' ? null : own, {
         headers: {
@@ -52,12 +54,13 @@ export class SpaShell implements Middleware {
       });
     }
 
-    // The app's page, for a browser only: a script asking for a path no route has still gets the API's 404.
+    // The app's pages, for a browser only: a script asking for a path no route has still gets the API's 404.
     if (!(req.headers.get('accept') ?? '').includes('text/html')) return next();
-    const index = Bun.file(`${this.options.root}/index.html`);
-    if (!(await index.exists())) return next();
+    const found = await this.page(pathname);
+    if (found === undefined) return next();
 
-    return new Response(req.method === 'HEAD' ? null : index, {
+    return new Response(req.method === 'HEAD' ? null : found.file, {
+      status: found.status,
       headers: {
         'content-type': 'text/html; charset=utf-8',
         // The page names the hashed bundles, so a cached copy would outlive a deploy.
@@ -67,10 +70,30 @@ export class SpaShell implements Middleware {
     });
   }
 
-  /** `<root>/<path>/index.html` when the path is a folder under the root (never outside it), else undefined. */
-  private folderPage(
+  /** The build's page for a path, or undefined when there is no build to serve. */
+  private async page(
     pathname: string,
-  ): ReturnType<typeof Bun.file> | undefined {
+  ): Promise<{ file: Bun.BunFile; status: number } | undefined> {
+    const name = pathname.replace(/\/+$/, '');
+    const own = this.file(name === '' ? '/index' : name, undefined, '.html');
+    if (own !== undefined && (await own.exists()))
+      return { file: own, status: 200 };
+    const script = isScriptPage(pathname);
+    const rest = this.file(script ? '/app' : '/404', undefined, '.html');
+    return rest !== undefined && (await rest.exists())
+      ? { file: rest, status: script ? 200 : 404 }
+      : undefined;
+  }
+
+  /**
+   * A file of the build by a request's path, never outside the root: `inside` it when the path is a folder with a page
+   * of its own, or the path with an `ending`.
+   */
+  private file(
+    pathname: string,
+    inside?: string,
+    ending = '',
+  ): Bun.BunFile | undefined {
     if (pathname === '/') return undefined;
     const root = resolve(this.options.root);
     let decoded: string;
@@ -79,13 +102,15 @@ export class SpaShell implements Middleware {
     } catch {
       return undefined;
     }
-    const page = resolve(root, `.${normalize(decoded)}`, 'index.html');
+    const path = `.${normalize(decoded)}${ending}`;
+    const page =
+      inside === undefined ? resolve(root, path) : resolve(root, path, inside);
     return page.startsWith(`${root}${sep}`) ? Bun.file(page) : undefined;
   }
 
   /** A website path: not the API's, and not a file's (no dot in the last segment). */
   static owns(pathname: string): boolean {
-    if (pathname === '/api' || pathname.startsWith('/api/')) return false;
+    if (isApi(pathname)) return false;
     const last = pathname.slice(pathname.lastIndexOf('/') + 1);
     return !last.includes('.');
   }

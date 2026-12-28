@@ -39,6 +39,9 @@ services:
       VALIDATOR_URL: http://validator:8080
       PUBLIC_URL: '${PUBLIC_URL:-https://gravoth-api.petarzarkov.com}'
       CORS_ORIGIN: '${CORS_ORIGIN:-https://gravoth.petarzarkov.com}'
+      # The website's own address (Cloudflare Pages): a browser or a search engine that asks for a page here is sent there for
+      # good. SITE_URL= (empty) in .env serves the image's copy of the site instead, for a Pages outage.
+      SITE_URL: '${SITE_URL-https://gravoth.petarzarkov.com}'
       # Decision 227: the boards take online heroes only; off until the game release that makes online heroes (BOARDS_ONLINE_ONLY=true in .env then).
       BOARDS_ONLINE_ONLY: '${BOARDS_ONLINE_ONLY:-false}'
     ports: ['3000:3000']

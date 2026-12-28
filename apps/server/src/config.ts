@@ -131,6 +131,12 @@ const envSchema = z.object({
   VALIDATOR_URL: z.url().default('http://localhost:8080'),
   /** The website's build (`bun run build` in apps/web). Absent: apps/web/dist beside this app. */
   WEB_ROOT: z.string().min(1).optional(),
+  /**
+   * Where the website lives when it is not served from here, an origin with no path (https://gravoth.petarzarkov.com,
+   * compose.prod.yml): every address of this one outside `/api` is then a permanent redirect to the same path there.
+   * Absent or empty: the build in `WEB_ROOT` is served.
+   */
+  SITE_URL: z.union([z.literal(''), z.url()]).optional(),
   /** The game's Play package, whose subscriptions `POST /api/supporter/verify` asks Google Play about. */
   GOOGLE_PLAY_PACKAGE_NAME: z
     .string()
@@ -199,8 +205,8 @@ export interface AppConfig {
   readonly throttle: { readonly limit: number; readonly windowSeconds: number };
   readonly schedule: { readonly tz: string };
   readonly validator: { readonly url: string };
-  /** The website's build directory, served at `/`. */
-  readonly web: { readonly root: string };
+  /** The website's build directory, served at `/`, or the origin its visitors are sent to instead. */
+  readonly web: { readonly root: string; readonly site: string | undefined };
   /** The supporter subscription's check: the package, and the service account (undefined: 503 `NOT_CONFIGURED`). */
   readonly googlePlay: {
     readonly packageName: string;
@@ -291,6 +297,16 @@ export const validate = (env: ConfigSource): AppConfig => {
       problems.push((error as Error).message);
     }
   }
+  const site =
+    value.SITE_URL === undefined || value.SITE_URL === ''
+      ? undefined
+      : value.SITE_URL.replace(/\/+$/, '');
+  if (site !== undefined && URL.parse(site)?.origin !== site)
+    problems.push('SITE_URL: an origin with no path (https://host).');
+  if (site !== undefined && URL.parse(value.PUBLIC_URL ?? '')?.origin === site)
+    problems.push(
+      'SITE_URL: the same origin as PUBLIC_URL, which would redirect to itself. Leave it empty to serve the site here.',
+    );
   if (problems.length > 0)
     throw new Error(`Configuration is invalid:\n - ${problems.join('\n - ')}`);
 
@@ -358,6 +374,7 @@ export const validate = (env: ConfigSource): AppConfig => {
         value.WEB_ROOT === undefined
           ? DEFAULT_WEB_ROOT
           : resolve(value.WEB_ROOT),
+      site,
     },
     googlePlay: {
       packageName: value.GOOGLE_PLAY_PACKAGE_NAME,

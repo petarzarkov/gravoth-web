@@ -18,6 +18,7 @@ import { SwaggerRenderer } from '@dunx/openapi/swagger';
 import { AppModule } from './app.module.js';
 import { AppConfigService, RELAY_CHANNEL } from './config.js';
 import { AppErrorFilter } from './http/detailed-error.js';
+import { ApiNoIndex, SiteRedirect } from './web/site-redirect.middleware.js';
 import { SpaShell } from './web/spa-shell.middleware.js';
 
 /**
@@ -78,9 +79,10 @@ export const createApp = async (
     credentials: true,
     maxAge: 600,
   });
-  app.use(ThrottleGuard);
-  // The website (apps/web/dist): its page for the paths it owns, then its assets. Neither touches `/api`.
-  app.use(SpaShell, StaticFiles);
+  app.use(ApiNoIndex, ThrottleGuard);
+  // The website: a redirect to its own address when it has one (`SITE_URL`), else its build (apps/web/dist): the page
+  // for the paths it owns, then its assets. None of them touches `/api`.
+  app.use(SiteRedirect, SpaShell, StaticFiles);
 
   return app;
 };

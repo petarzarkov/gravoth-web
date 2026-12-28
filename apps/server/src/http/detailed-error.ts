@@ -21,7 +21,10 @@ export class DetailedHttpError extends HttpError {
   }
 }
 
-/** dunx's own error mapper (the app's logger), with a `DetailedHttpError`'s details in its body. */
+/**
+ * dunx's own error mapper (the app's logger), with a `DetailedHttpError`'s details in its body. An error is mapped
+ * outside the middleware, so its `X-Robots-Tag` (`ApiNoIndex`, web/site-redirect.middleware.ts) is set here.
+ */
 export class AppErrorFilter extends ErrorFilter {
   private readonly fallback: ErrorMapper;
 
@@ -31,6 +34,12 @@ export class AppErrorFilter extends ErrorFilter {
   }
 
   catch(error: unknown, req: Request): Response {
+    const response = this.map(error, req);
+    response.headers.set('x-robots-tag', 'noindex');
+    return response;
+  }
+
+  private map(error: unknown, req: Request): Response {
     if (error instanceof DetailedHttpError)
       return Response.json(
         { ...error.details, error: error.message, status: error.status },
