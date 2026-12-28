@@ -54,13 +54,19 @@ const signUp = async (name: string) => {
   });
   const token = reply.token ?? '';
   const displayName = `${name}${run}`;
-  await call('PATCH', '/api/profile', { token, body: { displayName } });
+  // Never a name like `Mod`: with a digit after it the server refuses it, as posing as staff.
+  const named = await call('PATCH', '/api/profile', {
+    token,
+    body: { displayName },
+  });
+  if (named.status !== 200)
+    throw new Error(`${displayName}: ${JSON.stringify(named.body)}`);
   return { token, id: reply.body?.user?.id as string, displayName };
 };
 
 const ana = await signUp('Ana');
 const bo = await signUp('Bo');
-const mod = await signUp('Mod');
+const mod = await signUp('Moss');
 ok(
   'three players sign up',
   [ana, bo, mod].every((p) => p.token !== '' && p.id !== undefined),

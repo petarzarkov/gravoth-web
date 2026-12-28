@@ -157,14 +157,14 @@ let offlineId = '';
     stranger.status === 404 && stranger.body.error === 'HERO_NOT_FOUND',
     stranger.body,
   );
-  const scored = await call('POST', '/api/leaderboards/pit_floor/scores', {
+  const scored = await call('POST', '/api/leaderboards/ruin_s1/scores', {
     token: rae!.token,
-    body: { heroId: offlineId, score: 999, build: build(58, 1) },
+    body: { heroId: offlineId, score: 199, build: build(58, 1) },
   });
   ok(
     "an offline hero's score still answers as v0.13.0 expects, with no rank",
     scored.status === 200 &&
-      scored.body.entry?.score === 999 &&
+      scored.body.entry?.score === 199 &&
       scored.body.entry.rank === null,
     scored.body,
   );
@@ -230,17 +230,43 @@ const raeRealm = await realmFile('realm-ana', {
         ]),
     [created.body, realm.body.heroes],
   );
-  const pit = await call('GET', '/api/leaderboards/pit_floor?take=100');
-  const rows = pit.body.entries.data.filter(
+  const board = await call('GET', '/api/leaderboards/ruin_s1?take=100');
+  const rows = board.body.entries.data.filter(
     (e: any) => e.player.userId === rae!.id,
   );
   ok(
-    "the board shows the online hero's record read from its realm (floor 70), not the offline submission (999)",
+    "the board shows the online hero's record read from its realm (Ruin 45), not the offline submission (199)",
     rows.length === 1 &&
       rows[0].hero.name === `Rook${sfx}` &&
-      rows[0].score === 70 &&
+      rows[0].score === 45 &&
       rows[0].verdict === 'verified',
     rows,
+  );
+  const times = await call('GET', '/api/leaderboards/ruin25_s1?take=100');
+  const fastest = times.body.entries.data.filter(
+    (e: any) => e.player.userId === rae!.id,
+  );
+  ok(
+    'and its fastest Ruin 25 clear, 9:15, on the board of times',
+    fastest.length === 1 && fastest[0].score === 555_000,
+    fastest,
+  );
+  // Decision 313: the pre-revamp season's boards are frozen. The same save signs a Bone Pit floor of 70 and chart tier 16.
+  const signed = Buffer.from(raeRealm, 'base64').toString();
+  const frozen = await Promise.all(
+    ['pit_floor', 'chart_tier', 'map_s16'].map(
+      async (key) =>
+        (await call('GET', `/api/leaderboards/${key}?take=100`)).body,
+    ),
+  );
+  ok(
+    "the old boards say they are frozen and hold no record, the save's floor 70 and tier 16 left out",
+    /^best pit_floor 70 1 /m.test(signed) &&
+      /^best chart_tier 16 1 /m.test(signed) &&
+      frozen.every(
+        (b) => b.board.frozen === true && b.entries.data.length === 0,
+      ),
+    frozen.map((b) => [b.board?.key, b.board?.frozen, b.entries?.data.length]),
   );
   const built = await call('GET', `/api/builds/${rows[0]?.build.id}`);
   ok(
@@ -288,12 +314,30 @@ const raeRealm = await realmFile('realm-ana', {
   });
   const back = await lease(rae!.token, 'phone');
   ok(
-    'the tablet uploads, gives the lease back at quit, and the phone takes it again',
+    'the tablet uploads as its game is paused, which ends its lease with nothing left to release, and the phone takes it',
     tablet.body.revision === 2 &&
-      released.body.released === true &&
+      released.body.released === false &&
       back.status === 200 &&
       back.body.revision === 2,
     [tablet.body, released.body, back.body],
+  );
+  const quit = await call('POST', '/api/realm/release', {
+    token: rae!.token,
+    body: { deviceId: 'phone' },
+  });
+  const next = await lease(rae!.token, 'tablet');
+  await call('POST', '/api/realm/release', {
+    token: rae!.token,
+    body: { deviceId: 'tablet' },
+  });
+  const again = await lease(rae!.token, 'phone');
+  ok(
+    'the phone gives a running lease back at quit, and the tablet and then the phone take it without force',
+    quit.body.released === true &&
+      next.status === 200 &&
+      again.status === 200 &&
+      again.body.revision === 2,
+    [quit.body, next.body, again.body],
   );
   const withDrifter = await realmFile('realm-ana2', {
     Ashgrove: `Rook${sfx}`,
@@ -394,7 +438,7 @@ const raeRealm = await realmFile('realm-ana', {
       rook?.hero.online === true &&
       rook.build?.level === 58 &&
       rook.records.some(
-        (r: any) => r.board === 'pit_floor' && r.score === 70 && r.rank >= 1,
+        (r: any) => r.board === 'ruin_s1' && r.score === 45 && r.rank >= 1,
       ) &&
       page.body.heroes.some(
         (h: any) => !h.hero.online && h.hero.name === 'Ashgrove',

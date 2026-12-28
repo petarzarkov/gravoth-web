@@ -501,7 +501,24 @@ for (const who of ['Ana', 'Bo', 'Cy']) {
       /level 58/.test(s6.body.check?.note ?? ''),
     s6.body.check,
   );
-  const s4 = await call('POST', '/api/leaderboards/pit_floor/scores', {
+  const ruin = await call('POST', '/api/leaderboards/ruin_s1/scores', {
+    token: ana.token,
+    body: {
+      heroId: wren.body.hero.id,
+      score: 30,
+      build: build(44, 3),
+      save,
+      saveHeroId: 2,
+    },
+  });
+  ok(
+    'a Ruin 30 claim on a save with no Ruin cleared is flagged and hidden (decision 313)',
+    ruin.body.check?.verdict === 'flagged' &&
+      /best Ruin in season 1 is 0/.test(ruin.body.check?.note ?? '') &&
+      ruin.body.entry?.rank === null,
+    ruin.body,
+  );
+  const s4 = await call('POST', '/api/leaderboards/ruin_s1/scores', {
     token: ana.token,
     body: { heroId: ash.body.hero.id, score: 140, build: build(58, 2) },
   });
@@ -517,7 +534,7 @@ for (const who of ['Ana', 'Bo', 'Cy']) {
       board.body.entries.data.every((e: any) => e.player.userId !== ana.id),
     board.body.entries,
   );
-  const dup = await call('POST', '/api/leaderboards/pit_floor/scores', {
+  const dup = await call('POST', '/api/leaderboards/ruin_s1/scores', {
     token: ana.token,
     body: {
       heroId: ash.body.hero.id,
@@ -530,7 +547,7 @@ for (const who of ['Ana', 'Bo', 'Cy']) {
     dup.status === 409,
     dup.body,
   );
-  const hc = await call('POST', '/api/leaderboards/hc_pit_floor/scores', {
+  const hc = await call('POST', '/api/leaderboards/hc_ruin_s1/scores', {
     token: ana.token,
     body: { heroId: ash.body.hero.id, score: 10, build: build(58, 3) },
   });
@@ -585,15 +602,15 @@ const firstRealm = async (token: string, data: string) => {
         ]),
     [up.body, read.body.heroes],
   );
-  const pit = await call('GET', '/api/leaderboards/pit_floor?take=100');
-  const mine = pit.body.entries.data.filter(
+  const board = await call('GET', '/api/leaderboards/ruin_s1?take=100');
+  const mine = board.body.entries.data.filter(
     (e: any) => e.player.userId === ana.id,
   );
   ok(
-    "the board shows Ashgrove's floor 70 from the realm, verified, and not the offline 140",
+    "the board shows Ashgrove's Ruin 45 from the realm, verified, and not the offline 140",
     mine.length === 1 &&
       mine[0].hero.name === 'Ashgrove' &&
-      mine[0].score === 70 &&
+      mine[0].score === 45 &&
       mine[0].verdict === 'verified' &&
       mine[0].build.level === 58,
     mine,
@@ -671,7 +688,7 @@ const firstRealm = async (token: string, data: string) => {
   }
   const fview = await call(
     'GET',
-    '/api/leaderboards/pit_floor?view=friends&take=50',
+    '/api/leaderboards/ruin_s1?view=friends&take=50',
     { token: ana!.token },
   );
   const fnames = fview.body.entries?.data.map((e: any) => e.hero.name) ?? [];
@@ -682,7 +699,7 @@ const firstRealm = async (token: string, data: string) => {
       !fnames.includes(`Cyril${sfx}`),
     fnames,
   );
-  const me = await call('GET', '/api/leaderboards/pit_floor/me?around=1', {
+  const me = await call('GET', '/api/leaderboards/ruin_s1/me?around=1', {
     token: ana!.token,
   });
   ok(
@@ -704,7 +721,7 @@ const firstRealm = async (token: string, data: string) => {
     token: bo!.token,
     body: { publicProfile: false },
   });
-  const pub = await call('GET', '/api/leaderboards/pit_floor?take=50');
+  const pub = await call('GET', '/api/leaderboards/ruin_s1?take=50');
   const boRow = pub.body.entries.data.find(
     (e: any) => e.hero.name === `Bodhi${sfx}`,
   );
@@ -715,7 +732,7 @@ const firstRealm = async (token: string, data: string) => {
       boRow.player.avatar === null,
     boRow?.player,
   );
-  const own = await call('GET', '/api/leaderboards/pit_floor?take=50', {
+  const own = await call('GET', '/api/leaderboards/ruin_s1?take=50', {
     token: bo!.token,
   });
   const ownRow = own.body.entries.data.find(
@@ -729,7 +746,7 @@ const firstRealm = async (token: string, data: string) => {
   );
   const bad = await call(
     'GET',
-    '/api/leaderboards/pit_floor?cursor=not-a-cursor',
+    '/api/leaderboards/ruin_s1?cursor=not-a-cursor',
   );
   ok('a bad cursor is a 400, not a 500', bad.status === 400, bad.status);
 }
@@ -820,7 +837,7 @@ const firstRealm = async (token: string, data: string) => {
   );
   const m = await mail(/deleted/i, since);
   ok('a goodbye mail is sent', m !== undefined, m?.subject);
-  const board = await call('GET', '/api/leaderboards/pit_floor?take=50');
+  const board = await call('GET', '/api/leaderboards/ruin_s1?take=50');
   ok(
     "Cy's hero and record are gone from the board",
     !board.body.entries.data.some((e: any) => e.hero.name === `Cyril${sfx}`),

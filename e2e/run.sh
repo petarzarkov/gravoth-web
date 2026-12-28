@@ -8,7 +8,7 @@
 # 3. Runs e2e/saves.e2e.ts (the cloud save: written, read back to the byte, replaced, refused, deleted, never a
 #    guest's), e2e/chat.e2e.ts (decision 228: two players chatting, a guest refused, a report reaching the moderation
 #    routes once `bun run admin:grant` in the app's container gives the role, a mute and its refusal),
-#    e2e/suggestions.e2e.ts (decision 229: friends of friends, a neighbour on the pit floor from two realms the checker
+#    e2e/suggestions.e2e.ts (decision 229: friends of friends, a neighbour on the Ruin board from two realms the checker
 #    reads, a chat partner, the ranking, a dismissal, a hidden profile and a block, a guest refused), e2e/api.e2e.ts
 #    (the game's calls: guests and their upgrade, mail links, password reset, verified, pending and flagged records kept
 #    off the boards, online realms feeding them, friends, blocks, privacy, the checker and Redis down, deletion, a backup
@@ -58,7 +58,8 @@ grep -q '^BOARDS_ONLINE_ONLY=' "$TMP/local.env" || echo "BOARDS_ONLINE_ONLY=true
 grep -q '^VALIDATOR_IMAGE=' "$TMP/local.env" || echo "VALIDATOR_IMAGE=gravoth-validator:e2e" >> "$TMP/local.env"
 
 # Real saves: two barbarians for the score route (the other classes start locked), at chart tiers 9 and 3; and the online
-# realms (decision 227) with their witnessed board records, uploaded by the API run and the website run.
+# realms (decision 227) with their witnessed board records, uploaded by the API run and the website run. A realm's heroes
+# hold a Ruin, for this season's boards, and a floor of the old Bone Pit, for its frozen board, which must stay empty.
 echo "== saves from the game's Core"
 docker run --rm -v "$TMP/ctx:/game:ro" -v "$PWD/e2e/savegen:/gen:ro" -v "$TMP:/out" --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e DOTNET_CLI_HOME=/tmp -e DOTNET_NOLOGO=1 mcr.microsoft.com/dotnet/sdk:10.0 sh -c '
@@ -66,13 +67,13 @@ docker run --rm -v "$TMP/ctx:/game:ro" -v "$PWD/e2e/savegen:/gen:ro" -v "$TMP:/o
     cp -r /game/dotnet /game/game /tmp/work/
     cp /gen/Program.cs /gen/SaveGen.csproj /tmp/work/gen/
     cd /tmp/work/gen && dotnet run -c Release -v q -- /out \
-      save.txt 0 Ashgrove barbarian 58 9 0 0 Wren barbarian 44 3 0 0 \
-      + realm-ana.txt 1 Ashgrove barbarian 58 9 70 0 Wren barbarian 44 3 20 0 \
-      + realm-ana2.txt 1 Ashgrove barbarian 58 9 70 0 Wren barbarian 44 3 20 0 Drifter barbarian 12 0 0 0 \
-      + realm-bo.txt 1 Bodhi barbarian 40 0 90 0 \
-      + realm-bo2.txt 1 Bodhi barbarian 40 0 90 0 Drifter barbarian 12 0 0 0 \
-      + realm-cy.txt 1 Cyril barbarian 60 0 100 0 \
-      + realm-eli.txt 1 Ember barbarian 60 0 60 1' 2>&1 \
+      save.txt 0 Ashgrove barbarian 58 9 0 0 0 Wren barbarian 44 3 0 0 0 \
+      + realm-ana.txt 1 Ashgrove barbarian 58 9 70 45 0 Wren barbarian 44 3 20 12 0 \
+      + realm-ana2.txt 1 Ashgrove barbarian 58 9 70 45 0 Wren barbarian 44 3 20 12 0 Drifter barbarian 12 0 0 0 0 \
+      + realm-bo.txt 1 Bodhi barbarian 40 0 90 55 0 \
+      + realm-bo2.txt 1 Bodhi barbarian 40 0 90 55 0 Drifter barbarian 12 0 0 0 0 \
+      + realm-cy.txt 1 Cyril barbarian 60 0 100 65 0 \
+      + realm-eli.txt 1 Ember barbarian 60 0 60 52 1' 2>&1 \
   | grep -E '^hero |^best |error' || true
 for f in save realm-ana realm-ana2 realm-bo realm-bo2 realm-cy realm-eli; do
   [ -s "$TMP/$f.txt" ] || { echo "the save generator wrote no $f.txt" >&2; exit 1; }

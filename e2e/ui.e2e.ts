@@ -569,7 +569,7 @@ ok(
 await shot('friends');
 
 // 5. A board with the filters.
-await go('/boards/pit_floor');
+await go('/boards/ruin_s1');
 await js(
   `(() => { const s = document.querySelector('select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, 'void'); s.dispatchEvent(new Event('change', { bubbles: true })); })()`,
 );
@@ -586,14 +586,20 @@ ok(
   ),
 );
 await js(`__t.click('Hardcore', '.filters label')`);
+ok('the hardcore twin opens', await until(`${has('Hardcore highest Ruin')}`));
+
+// Decision 313: the old Bone Pit board stands as it is and says so.
+await go('/boards/pit_floor');
 ok(
-  'the hardcore twin opens',
-  await until(`${has('Hardcore deepest Bone Pit floor')}`),
+  'the old Bone Pit board opens and says it is closed',
+  await until(
+    `${has('Deepest Bone Pit floor')} && ${has('This board is closed')}`,
+  ),
 );
 
 // 5b. Decision 224: Eli's hardcore hero, wearing an avatar border. Its row on the hardcore board shows the HARDCORE
 // badge beside the class and the border's frame round Eli's picture; its build page shows them and the rest. Decision
-// 227: Ember is an online hero, on the board from Eli's realm (a save the game's Core wrote: floor 60, so the pit_50
+// 227: Ember is an online hero, on the board from Eli's realm (a save the game's Core wrote: Ruin 52, so the ruin_50
 // border), read by the rules checker.
 const realmText = (
   await Bun.file(`${import.meta.dir}/.tmp/realm-eli.txt`).text()
@@ -612,7 +618,7 @@ const realmUp = await api(
 );
 let emberEntry: any;
 for (let i = 0; i < 80 && !emberEntry; i++) {
-  const hc = await api('GET', '/api/leaderboards/hc_pit_floor?take=100');
+  const hc = await api('GET', '/api/leaderboards/hc_ruin_s1?take=100');
   emberEntry = hc.body.entries?.data.find(
     (e: any) => e.hero.name === `Ember${run}`,
   );
@@ -622,8 +628,8 @@ const posted = { body: { entry: { buildId: emberEntry?.build.id } } };
 ok(
   "Ember's realm goes up and its hardcore record, read from it, is on the board",
   realmUp.status === 200 &&
-    emberEntry?.score === 60 &&
-    emberEntry.build.extras.border === 'pit_50',
+    emberEntry?.score === 52 &&
+    emberEntry.build.extras.border === 'ruin_50',
   [realmUp.status, realmUp.body, emberEntry?.score],
 );
 // An offline hero of Eli's, with its build (decision 226), for the player page.
@@ -652,8 +658,8 @@ await api(
 );
 const emberRow = `[...document.querySelectorAll('.board-table tbody tr')].find(tr => tr.textContent.includes(${JSON.stringify(`Ember${run}`)}))`;
 const frameLoads = (scope: string) =>
-  `(() => { const img = ${scope}?.querySelector('.avatar-frame[data-border="pit_50"] img.avatar-frame-img'); if (!img) return false; img.loading = 'eager'; return img.decode().then(() => img.naturalWidth === 256, () => false); })()`;
-await go('/boards/pit_floor?hardcore=true');
+  `(() => { const img = ${scope}?.querySelector('.avatar-frame[data-border="ruin_50"] img.avatar-frame-img'); if (!img) return false; img.loading = 'eager'; return img.decode().then(() => img.naturalWidth === 256, () => false); })()`;
+await go('/boards/ruin_s1?hardcore=true');
 ok(
   "the hardcore hero's row shows the HARDCORE badge beside its class",
   await until(
@@ -667,7 +673,7 @@ ok(
 );
 await fullShot('board-hardcore');
 await phone();
-await go('/boards/pit_floor?hardcore=true');
+await go('/boards/ruin_s1?hardcore=true');
 await until(`!!(${emberRow})`);
 await js(frameLoads(`(${emberRow})`));
 await fullShot('board-hardcore-phone');
@@ -676,7 +682,7 @@ await go(`/builds/${posted.body.entry?.buildId}`);
 ok(
   'its build page shows the badge, the framed picture and the character',
   await until(
-    `!!document.querySelector('.page-sub .hardcore-badge') && !!document.querySelector('.build-player .avatar-frame[data-border="pit_50"]') && ${has('Avatar border')}`,
+    `!!document.querySelector('.page-sub .hardcore-badge') && !!document.querySelector('.build-player .avatar-frame[data-border="ruin_50"]') && ${has('Avatar border')}`,
   ),
 );
 await js(frameLoads('document'));
@@ -684,7 +690,7 @@ await fullShot('build');
 
 // 5c. Decision 226: Eli's player page, from the board row's name: the picture in the best hero's border, every hero as a
 // card (class, HARDCORE, ONLINE, level, DPS and EHP, records), each opening its build.
-await go('/boards/pit_floor?hardcore=true');
+await go('/boards/ruin_s1?hardcore=true');
 await until(`!!(${emberRow})`);
 ok(
   "the row's player name opens the player page",
@@ -697,7 +703,7 @@ const playerReady = `location.pathname === '/players/${eliId}' && document.query
 ok(
   "Eli's page shows both heroes, Ember first (the higher level), online and hardcore, with its record",
   await until(
-    `${playerReady} && (() => { const c = document.querySelector('.player-hero'); const t = c.innerText; return t.includes(${JSON.stringify(`Ember${run}`)}) && !!c.querySelector('.hardcore-badge') && !!c.querySelector('.online-badge') && t.includes('Hardcore deepest Bone Pit floor') && /#[0-9]+/.test(t) && t.includes('60'); })()`,
+    `${playerReady} && (() => { const c = document.querySelector('.player-hero'); const t = c.innerText; return t.includes(${JSON.stringify(`Ember${run}`)}) && !!c.querySelector('.hardcore-badge') && !!c.querySelector('.online-badge') && t.includes('Hardcore highest Ruin') && /#[0-9]+/.test(t) && t.includes('52'); })()`,
   ),
   await js('__t.text().slice(0, 600)'),
 );
