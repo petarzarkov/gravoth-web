@@ -12,6 +12,7 @@ import { api } from '../api.js';
 import { DISCORD_URL, PLAY_URL } from '../links.js';
 import { Link, useNavigation } from '../router.js';
 import { isGuest, useSession } from '../session.js';
+import { pageOf } from '../site/pages.js';
 import { PlayerAvatar } from './avatar.js';
 
 /** Boards stays lit on a board and a build card, which are its pages. */
@@ -26,10 +27,12 @@ const NavLink = ({
   to,
   children,
   label,
+  className,
 }: {
   to: string;
   children: ReactNode;
   label?: string;
+  className?: string;
 }) => {
   const { location } = useNavigation();
   const active =
@@ -44,7 +47,9 @@ const NavLink = ({
       radius="xl"
       variant={active ? 'filled' : 'subtle'}
       color={active ? 'gold' : 'gray'}
-      className={active ? 'nav-link active' : 'nav-link'}
+      className={['nav-link', active ? 'active' : '', className ?? '']
+        .filter((name) => name !== '')
+        .join(' ')}
       aria-current={active ? 'page' : undefined}
       aria-label={label}
     >
@@ -82,6 +87,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <AppShell header={{ height: 60 }} padding={0}>
+      <a href="#content" className="skip-link">
+        Skip to the page
+      </a>
       <AppShell.Header
         style={{
           background: 'rgba(12, 10, 13, 0.86)',
@@ -97,6 +105,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             </Link>
             <Group gap={4} wrap="nowrap" component="nav" aria-label="Main">
               <NavLink to="/boards">Boards</NavLink>
+              <NavLink to="/updates" className="wide-only">
+                Updates
+              </NavLink>
               {session !== null &&
               session !== undefined &&
               !isGuest(session) ? (
@@ -111,8 +122,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </Group>
         </Container>
       </AppShell.Header>
-      <AppShell.Main>
-        <Container size="lg" py="xl" component="main">
+      <AppShell.Main component="div">
+        <Container
+          size="lg"
+          py="xl"
+          component="main"
+          id="content"
+          tabIndex={-1}
+        >
           {children}
         </Container>
         <Container size="lg" pb="xl" component="footer">
@@ -125,6 +142,12 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             <Text size="sm" c="dimmed">
               Gravoth is made by one independent developer
             </Text>
+            <Anchor size="sm" c="dimmed" component={Link} to="/boards">
+              Leaderboards
+            </Anchor>
+            <Anchor size="sm" c="dimmed" component={Link} to="/updates">
+              Updates
+            </Anchor>
             <Anchor size="sm" c="dimmed" href={PLAY_URL}>
               Google Play
             </Anchor>
@@ -165,9 +188,13 @@ export const PageTitle = ({
   sub?: ReactNode;
   children?: ReactNode;
 }) => {
+  const { location } = useNavigation();
+  // A public page's own title as the build wrote it; with a query (a hardcore board) or on a script page, the heading.
+  const own =
+    location.search === '' ? pageOf(location.pathname)?.title : undefined;
   useEffect(() => {
-    document.title = title === 'Gravoth' ? title : `${title} · Gravoth`;
-  }, [title]);
+    document.title = own ?? `${title} · Gravoth`;
+  }, [own, title]);
   return (
     <Group justify="space-between" align="flex-end" mb="lg" gap="md">
       <div>

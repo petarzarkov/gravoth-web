@@ -11,8 +11,8 @@ import {
 } from 'react';
 
 /**
- * A small history router: the site has six pages, so a pattern table and
- * `pushState` are the whole of it. Patterns are `/boards/:key`; a param is one
+ * A small history router: a pattern table and `pushState` are the whole of
+ * it. Patterns are `/boards/:key`; a param is one
  * path segment.
  */
 export interface Route {
@@ -43,20 +43,32 @@ export const matchPath = (
   return params;
 };
 
+export interface SiteLocation {
+  readonly pathname: string;
+  readonly search: string;
+}
+
 interface Navigation {
-  readonly location: { readonly pathname: string; readonly search: string };
+  readonly location: SiteLocation;
   readonly navigate: (to: string, options?: { replace?: boolean }) => void;
 }
 
 const NavigationContext = createContext<Navigation | null>(null);
 
-const current = () => ({
+const current = (): SiteLocation => ({
   pathname: window.location.pathname,
   search: window.location.search,
 });
 
-export const Router = ({ children }: { children: ReactNode }) => {
-  const [location, setLocation] = useState(current);
+/** `at` is the page the build is writing, where there is no address bar to read. */
+export const Router = ({
+  at,
+  children,
+}: {
+  at?: SiteLocation;
+  children: ReactNode;
+}) => {
+  const [location, setLocation] = useState(() => at ?? current());
 
   useEffect(() => {
     const onPop = () => setLocation(current());

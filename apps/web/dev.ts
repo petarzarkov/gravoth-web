@@ -6,6 +6,7 @@
  * trust this origin. Production has no such server: `bun run build` writes
  * `dist/`, which the API serves itself.
  */
+import { normalize } from 'node:path';
 import index from './src/index.html';
 
 const api = (Bun.env['API_URL'] ?? 'http://localhost:3000').replace(/\/+$/, '');
@@ -34,6 +35,12 @@ const server = Bun.serve({
   development: { hmr: true, console: true },
   routes: {
     '/api/*': proxy,
+    '/img/*': (req) =>
+      new Response(
+        Bun.file(
+          `${import.meta.dir}/public${normalize(new URL(req.url).pathname)}`,
+        ),
+      ),
     '/*': index,
   },
 });

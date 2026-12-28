@@ -1,4 +1,9 @@
-import { createTheme, type MantineColorsTuple } from '@mantine/core';
+import {
+  createTheme,
+  defaultVariantColorsResolver,
+  type MantineColorsTuple,
+  type VariantColorsResolver,
+} from '@mantine/core';
 
 /**
  * The website's Mantine theme, in the game's own palette (Gravoth.Game: Ui.Gold, Ui.Muted, Ui.Panel and
@@ -31,7 +36,26 @@ const dark: MantineColorsTuple = [
   '#060507',
 ];
 
+/**
+ * A filled gold button is dark gold with light words and a bright gold edge: words on gold are never dark (the game's
+ * own rule for its buttons).
+ */
+const variantColorResolver: VariantColorsResolver = (input) => {
+  const colors = defaultVariantColorsResolver(input);
+  return input.variant === 'filled' &&
+    (input.color === undefined || input.color === 'gold')
+    ? {
+        ...colors,
+        background: '#6b4c12',
+        hover: '#80600f',
+        color: '#fff8e6',
+        border: '1px solid #ffc759',
+      }
+    : colors;
+};
+
 export const theme = createTheme({
+  variantColorResolver,
   primaryColor: 'gold',
   primaryShade: 5,
   autoContrast: true,
@@ -46,6 +70,8 @@ export const theme = createTheme({
   defaultRadius: 'md',
   cursorType: 'pointer',
   components: {
+    // Named, or a filled button takes Mantine's plain primary colour and not the one above.
+    Button: { defaultProps: { color: 'gold' } },
     Card: { defaultProps: { withBorder: true, padding: 'lg', radius: 'md' } },
     Paper: { defaultProps: { radius: 'md' } },
     Badge: { defaultProps: { variant: 'outline', radius: 'xl' } },

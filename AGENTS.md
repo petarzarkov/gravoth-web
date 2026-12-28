@@ -35,9 +35,10 @@ what CI runs.
   (zod) or a response shape the website or the game reads goes in
   `packages/contracts`, and the server imports it from there. Never redeclare
   one in a service or a page.
-- **The website imports values only from `@gravoth/contracts/constants`**, and
-  everything else with `import type`. `constants.ts` imports nothing, so the
-  bundle carries no zod (`contracts.test.ts` holds it to that).
+- **The website imports values only from `@gravoth/contracts/constants` and
+  `@gravoth/contracts/site`**, and everything else with `import type`. Those two
+  import nothing, so the bundle carries no zod (`contracts.test.ts` holds them
+  to that).
 - **The website's UI is Mantine** (React 19, `apps/web/src/theme.ts` in the
   game's palette); `styles.css` holds only what Mantine does not (rarity and
   item cards, the art). Mantine writes inline styles, so the site's policy

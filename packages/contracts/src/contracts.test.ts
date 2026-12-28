@@ -639,7 +639,9 @@ describe('the supporter subscription', () => {
 
 describe('constants', () => {
   test('carry no schema library, so the website bundle stays small', async () => {
-    const source = await Bun.file(`${import.meta.dir}/constants.ts`).text();
-    expect(source).not.toMatch(/from ['"]/);
+    for (const name of ['constants.ts', 'site.ts']) {
+      const source = await Bun.file(`${import.meta.dir}/${name}`).text();
+      expect(source).not.toMatch(/from ['"]/);
+    }
   });
 });

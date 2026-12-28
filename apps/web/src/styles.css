@@ -299,31 +299,63 @@ body {
   border-left: 3px solid var(--gold);
 }
 
-/* The landing page. */
+/* The start page. */
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero {
   overflow: hidden;
 }
 
-.hero-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1024 / 500;
-  object-fit: cover;
+.hero-words {
+  padding: 24px;
+  border-top: 1px solid var(--edge);
 }
 
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.act-words {
+  padding: 16px 20px 20px;
+}
+
+.shot .picture {
   border-radius: var(--mantine-radius-md);
   border: 1px solid var(--edge);
 }
 
-.shot:hover img {
+.shot:hover .picture,
+.shot:focus-visible .picture {
   border-color: var(--gold);
+}
+
+/* The first stop of the Tab key: past the bar, straight to the page. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  border-radius: var(--mantine-radius-md);
+  background: #0c0a0d;
+  color: var(--gold);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#content:focus {
+  outline: none;
+}
+
+/* A phone's bar keeps to what fits: this link is in the footer too. */
+@media (max-width: 520px) {
+  .wide-only {
+    display: none;
+  }
 }
 
 .prose p {

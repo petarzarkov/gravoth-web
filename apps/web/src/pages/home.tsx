@@ -1,5 +1,5 @@
-import type { BoardPage, BoardView } from '@gravoth/contracts';
-import { avatarBorderOf, gameBoardKey } from '@gravoth/contracts/constants';
+import type { BoardPage } from '@gravoth/contracts';
+import { avatarBorderOf } from '@gravoth/contracts/constants';
 import {
   Anchor,
   Card,
@@ -19,12 +19,13 @@ import { useLoad } from '../components/use-load.js';
 import { entryHref, heroNow } from '../current.js';
 import { boardSub, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
-
-/** A board's page: a season's board by the game's seasonal key (decision 313: `/boards/ruin_s1`), which names its season. */
-export const boardHref = (
-  board: Pick<BoardView, 'key' | 'hardcore'> & { season?: number },
-) =>
-  `/boards/${gameBoardKey(board.key, board.season ?? 0)}${board.hardcore ? '?hardcore=true' : ''}`;
+import {
+  SITE_BOARDS,
+  aboutBoard,
+  boardHref,
+  boardViewOf,
+  type SiteBoard,
+} from '../site/boards.js';
 
 const RANK_COLOURS = ['var(--gold)', '#d9d9d9', '#d98f52'];
 
@@ -34,11 +35,18 @@ const anyBorder = (page: BoardPage): boolean =>
     (entry) => avatarBorderOf(heroNow(entry).border) !== null,
   );
 
-/** One board's card: its top three, and the way in. */
-const BoardCard = ({ board }: { board: BoardView }) => {
-  const key = gameBoardKey(board.key, board.season);
-  const [top] = useLoad<BoardPage>(`${key}:${board.hardcore}`, () =>
-    api.board(key, { hardcore: board.hardcore, take: 3 }),
+/** One board's card: what it counts, its top three, and the way in. */
+const BoardCard = ({
+  siteBoard,
+  hardcore,
+}: {
+  siteBoard: SiteBoard;
+  hardcore: boolean;
+}) => {
+  const board = boardViewOf(siteBoard, hardcore);
+  const { gameKey } = siteBoard;
+  const [top] = useLoad<BoardPage>(`${gameKey}:${hardcore}`, () =>
+    api.board(gameKey, { hardcore, take: 3 }),
   );
   return (
     <Card className="board-card">
@@ -50,6 +58,9 @@ const BoardCard = ({ board }: { board: BoardView }) => {
           {boardSub(board)}
         </Text>
       </UnstyledButton>
+      <Text size="sm" c="dimmed" mb="md">
+        {aboutBoard(board.key)}
+      </Text>
       <Loaded load={top}>
         {(page) =>
           page.entries.data.length === 0 ? (
@@ -117,10 +128,6 @@ export const BoardsPage = () => {
   const query = useQuery();
   const { navigate } = useNavigation();
   const hardcore = query.get('hardcore') === 'true';
-  const [boards, reload] = useLoad(`boards:${hardcore}`, () =>
-    api.boards(hardcore),
-  );
-
   return (
     <>
       <PageTitle
@@ -145,22 +152,15 @@ export const BoardsPage = () => {
           ]}
         />
       </PageTitle>
-      <Loaded load={boards} retry={reload}>
-        {(list) =>
-          list.boards.length === 0 ? (
-            <Empty>No boards yet.</Empty>
-          ) : (
-            <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-              {list.boards.map((board) => (
-                <BoardCard
-                  key={`${board.key}:${board.hardcore}:${board.season}`}
-                  board={board}
-                />
-              ))}
-            </SimpleGrid>
-          )
-        }
-      </Loaded>
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
+        {SITE_BOARDS.map((siteBoard) => (
+          <BoardCard
+            key={`${siteBoard.gameKey}:${hardcore}`}
+            siteBoard={siteBoard}
+            hardcore={hardcore}
+          />
+        ))}
+      </SimpleGrid>
     </>
   );
 };

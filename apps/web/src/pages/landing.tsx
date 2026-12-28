@@ -10,285 +10,329 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { DiscordTile } from '../components/brand-marks.js';
+import { Picture } from '../components/picture.js';
+import { NEWEST, UPDATES, releaseDate } from '../content/updates.js';
 import { DISCORD_URL, PLAY_URL } from '../links.js';
 import { Link } from '../router.js';
 
-const SHOTS = [
-  ['v0155-01-cult-fortress-fight', 'Storm the Cult Fortress in Act V'],
-  ['v0155-02-vaelgrim-dragon-breath', "Survive Vaelgrim's dragon fire"],
-  ['v0155-03-huntress-forked-lance', 'Shatter packs with Forked Lance'],
-  ['v0155-04-cutthroat-fan-of-knives', 'Fan your knives as the Cutthroat'],
-  ['v0155-05-storm-call', 'Call down the storm on a pack'],
-  ['v0155-06-ruin-affixed-elites', 'Climb the Ruin past tier 16'],
-  ['v0155-07-town-lanternhold', 'Rest in the lantern city'],
-  ['v0150-08-loot-temple-city', 'Chase uniques that light the ground'],
-] as const;
+/** The five acts, as the store listing tells them (no more of the story than that), and what comes after them. */
+const ACTS: readonly {
+  readonly name: string;
+  readonly text: string;
+  readonly alt: string;
+}[] = [
+  {
+    name: 'Act I, Ashfall',
+    text: 'The dead climb out of the Grave Seals. Break Kriso the Gravelord on his throne.',
+    alt: 'A hero fights Kriso the Gravelord on the stone floor of his throne room',
+  },
+  {
+    name: 'Act II, the buried city of lamps',
+    text: 'Relight the great lamps before the hymn takes its people.',
+    alt: 'A ring of cold light spreads over the floor of a lamplit hall',
+  },
+  {
+    name: 'Act III, the Silent Sea',
+    text: 'A frozen ocean, a galley locked in the ice and the Heart of the Ice.',
+    alt: 'A duel on dark ice beside frozen figures',
+  },
+  {
+    name: 'Act IV, The Name Below',
+    text: 'Walk inside Gravoth itself, from its ribs to its heart.',
+    alt: 'A boss strikes a burning circle into the floor of a carved stone hall',
+  },
+  {
+    name: 'Act V, The Bound Dragon',
+    text: 'Storm the Cult Fortress and survive Vaelgrim, the Dragon-Priest, and his dragon.',
+    alt: 'The Bound Dragon breathes fire across a cracked black floor',
+  },
+  {
+    name: 'After the story',
+    text: 'Charts of the Old Kingdom open an atlas of maps, and the Ruin makes them harder for as long as you can follow.',
+    alt: 'Ice and lightning strike a pack of armoured enemies in a temple city',
+  },
+];
+
+const ON_A_PHONE: readonly (readonly [string, string])[] = [
+  [
+    'One thumb moves, the other fights',
+    'You hold the phone sideways. Large buttons, sized for a thumb, and a left-handed layout in the settings.',
+  ],
+  [
+    'Fights you can read',
+    'Danger is marked on the ground before it strikes, so you can step out of it.',
+  ],
+  [
+    'Play without a connection',
+    'The whole game runs offline and your progress is saved on the phone. No account is needed.',
+  ],
+  [
+    'Made comfortable',
+    'Larger text, automatic pickup, and any scene you have seen can be skipped at once.',
+  ],
+];
 
 const FEATURES: readonly (readonly [string, string])[] = [
   [
-    'Five acts, the whole story',
-    "Ashfall and its crypts, the buried city of lamps, the Silent Sea with the Halcyon frozen into the ice, Gravoth itself in Act IV, and Act V, The Bound Dragon: climb from Highcairn's mountain village past the Cult Fortress and the Temple-City to Vaelgrim, the Dragon-Priest, whose dragon rises for the last phase of his fight. Every boss has its entrance, its phases and its death.",
-  ],
-  [
-    'Seven fighting styles, level 70',
-    "Melee, bows, spells, void and minions, plus the Cutthroat's daggers and the Huntress's spears and javelins. A talent tree of over 300 nodes with a point at every level up to 70, over twenty ascendancy rites to hold three of, and Marks that keep a hero growing past the cap. The BUILDS guides show a build for every style.",
-  ],
-  [
-    'The endgame, Charts of the Old Kingdom',
-    "Charts drop as loot, tiers 1 to 16, each with its modifiers and three lives. Open them at the Chart Table, uncover a 60-place atlas, shape your maps on its tree, meet each act's boss again in his hall and find the First Voice at the atlas's sealed centre. Elite packs carry affixes, and loot climbs to item level 130. On tier 16 the Ruin raises the challenge without end, with seasonal leaderboards for the highest Ruin and the fastest Ruin 25.",
-  ],
-  [
-    "The Bone Pit's trials",
-    'An arena of six trials, each its own challenge: an ember walk, oath vaults, a temple stair to hold, a timed wave arena, a crypt to defend and the boss gauntlet. Win them to hold three rites at once.',
-  ],
-  [
-    'The Hideout',
-    'Once Gravoth has fallen, travel from anywhere to a small courtyard with every trader, the smith, the stash, the sell-swords and a Chart Table a few steps from the fire.',
-  ],
-  [
-    'Monsters that fight back with a plan',
-    'Marked members of every pack charge, slam, poison the ground or burst when they die. Champions, named monsters and elites with affixes each have their own tricks, and bosses their own rules.',
+    'Seven styles, no fixed class',
+    'Might, bows, blades, spears, sorcery, void and bones: each a full style with its own skills, supports and effects. Mix them freely. A talent tree of over 300 nodes, four aura slots, and rites you win in the trials.',
   ],
   [
     'Loot that matters',
-    'Magic, rare and unique items with build-changing powers, and gear with up to three sockets for gems and jewels. Forge your gear: add, raise, lock or remove an affix, corrupt it once its heat is spent, or spend Remnants on a pick-one-of-three craft. A gambler, a stash with tabs, and a sell-sword at your side who wears the gear you give.',
+    'Magic, rare and unique items with powers that change a build. Set gems and jewels into your gear, forge and reroll your rares, corrupt them if you dare, and raise their quality.',
   ],
   [
-    'Your hero, your look',
-    'Five hero bodies to choose from, each with its own leather, iron, plate and Rimeweave looks, and cosmetic frames for your portrait on the boards.',
+    'An endgame without a floor',
+    'After the story, charts of the Old Kingdom open an atlas of maps with tiers, modifiers and boss halls. Then climb the Ruin, where every step is harder and richer. Heroes grow to level 70.',
   ],
   [
-    'Walk the world without loading screens',
-    'Neighbouring zones join, so you cross from one into the next on foot.',
+    'Monsters with a plan',
+    'Packs with tricks, champions with powers, named monsters, and bosses with their own phases. From Act IV on, monsters carry affixes you can read at a glance.',
+  ],
+  [
+    "The Bone Pit's trials",
+    'Six trials under Ashfall, each a challenge of its own, down to a line of bosses one after the other. Win them for the rites that shape your hero.',
+  ],
+  [
+    'A sell-sword at your side',
+    'Hire a companion who follows you, wears the gear you give, learns skills and carries an aura.',
   ],
 ];
 
-/** The latest releases, newest first, from the game's release notes (player-facing). */
-const UPDATES: readonly {
-  readonly version: string;
-  readonly name: string;
-  readonly date: string;
-  readonly points: readonly string[];
-}[] = [
-  {
-    version: '0.15.6',
-    name: 'Weight of Iron',
-    date: '22 Dec 2026',
-    points: [
-      'A slower, heavier fight: attack, cast and movement speed give less at the top end, and an attack or a spell holds you in place until its hit lands.',
-      'Four new auras: Precision for critical strikes, Pyre for added fire damage, Bastion for armour and block, and Thirst for life leech and life on kill.',
-      'Auras, war cries and their supports are tuned down, and a Lampbearer can run a major aura in every open slot.',
-      'Monsters from Act III on have more life and move and strike faster, with more champions in the late acts.',
-      'Monsters with tricks: charges, leaps, volleys and ground slams you can step out of, death bursts, shield-bearers, dodgers, and shamans who haste, ward or raise their pack.',
-    ],
-  },
-  {
-    version: '0.15.5',
-    name: 'Set in Stone',
-    date: '20 Dec 2026',
-    points: [
-      'Sockets, gems and jewels: gear rolls up to three sockets; six gems in five tiers give a bonus by where they sit, and jewels carry lines of their own.',
-      'Two new skills: Thunderstroke throws lightning blades from a melee strike, and Forked Lance is an ice javelin that shatters into forks that chain through a pack.',
-      'A fourth aura slot at level 65, 13 new aura and war cry supports, and new Might talents for melee defence.',
-      "Item mods: a weapon's and an armour piece's own lines act on that item, with 33 new affixes, rares that hold up to six lines, and item cards that mark local lines.",
-      "Every player skill's effects are redone in colours of their own, attacks take their damage's colour, and Vaelgrim's dragon breathes one stream of fire.",
-      'Monsters hit harder from Act 4 on with six new readable affixes, and the first hour is smoother.',
-      'Supporting Gravoth: the Every lantern lit bundle and the Lantern-bearer subscription, with a lantern badge on the boards. Cosmetic only.',
-    ],
-  },
-  {
-    version: '0.15.4',
-    name: 'The Dragon Wakes',
-    date: '19 Dec 2026',
-    points: [
-      "Vaelgrim's dragon rises out of the temple's drop in the last phase of his fight and breathes fire with each volley.",
-      'Ashwings are reborn as sixteen ribbons of living flame, for every Patron who owns them.',
-      'Fights read more easily: your own ground marks have their own colour, champions show their affixes as icons, and pillars fade when they cover a fight.',
-      'A smoother first hour: items are picked up automatically, hints come one at a time, and talents take one tap.',
-      'Bulwark Shout can no longer reach near-immunity, and saves holding a Ruinous item save normally again.',
-    ],
-  },
-  {
-    version: '0.15.3',
-    name: 'Into the Ruin',
-    date: '18 Dec 2026',
-    points: [
-      'The Ruin: a dial on tier 16 charts that raises the challenge without end, with forced afflictions every 10 Ruin and Ruinous item lines from Ruin 15.',
-      'Seasonal leaderboards for the highest Ruin and the fastest Ruin 25, and four avatar borders to earn.',
-      "Act V joins the atlas as a fifth region of twelve charts, and the Dragon Temple is Vaelgrim's hall.",
-      'Damage over time is reworked so every stack ticks in full, and all five acts got a look pass.',
-    ],
-  },
-  {
-    version: '0.15.2',
-    name: 'Level 70',
-    date: '13 Dec 2026',
-    points: [
-      'Heroes grow to level 70, skills keep growing with them, and supports reach a seventh tier.',
-      'Every Act V quest can be finished, with its scenes and its ending.',
-    ],
-  },
-  {
-    version: '0.15.1',
-    name: 'Stone and Ash',
-    date: '12 Dec 2026',
-    points: [
-      "The Huntress's and the Cutthroat's skills hit harder as they level, and the BUILDS guides are redone for every style.",
-      "The wilds of Acts I, II and V are built from their own stone, and Act IV's ruins look rougher and more natural.",
-    ],
-  },
-  {
-    version: '0.15.0',
-    name: 'The Bound Dragon',
-    date: '11 Dec 2026',
-    points: [
-      "Act V, two new fighting styles (the Cutthroat and the Huntress), the Bone Pit's six trials, five new hero bodies and a deeper endgame.",
-    ],
-  },
+const SHOTS = [
+  ['bound-dragon', 'The Bound Dragon strikes the ground beside the hero'],
+  ['storm-and-frost', 'Ice and lightning over a pack of armoured enemies'],
+  ['kriso-gravelord', 'Kriso the Gravelord swings his sword at the hero'],
+  ['nave-saints', 'A fight before painted saints in the Temple Nave'],
+  ['lucan-on-the-ice', 'Ser Lucan and the hero duel on the ice'],
+  ['forked-lance', 'A thrown lance of ice shatters through a pack'],
+  ['loot-great-hall', 'Gems, jewels and rare items lie in the Great Hall'],
+  ['town-ashfall', 'The market square of Ashfall by firelight'],
+] as const;
+
+const QUESTIONS: readonly (readonly [string, ReactNode])[] = [
+  [
+    'Is Gravoth free?',
+    'Yes. The game is free on Google Play, with no ads. Optional supporter packs and a subscription are thank-yous: cosmetic items, a title and a badge, with no gameplay advantage.',
+  ],
+  [
+    'Does it need the internet?',
+    'No. It plays fully offline. Going online is a choice, for the leaderboards, heroes kept safe on the server, cloud save, friends and chat.',
+  ],
+  [
+    'Which phones does it run on?',
+    'Android phones and tablets with Android 8.0 or later. There is no iPhone version.',
+  ],
+  [
+    'Is there a class to choose?',
+    'You pick a way to start, and nothing is locked after that: every hero can learn every style, on one talent tree.',
+  ],
+  [
+    'Can I move my heroes to another phone?',
+    'Yes. SAVE TRANSFER in the game moves them, and with an account the cloud save or an online hero does it for you.',
+  ],
 ];
 
-/** gravoth.petarzarkov.com's home: what the game is, its screenshots, the Play link, and the way to the boards. */
-export const LandingPage = () => {
-  useEffect(() => {
-    document.title = 'Gravoth: a dark-fantasy action RPG for Android';
-  }, []);
+const Section = ({
+  title,
+  id,
+  intro,
+  children,
+}: {
+  title: string;
+  id: string;
+  intro?: string;
+  children: ReactNode;
+}) => (
+  <section aria-labelledby={id}>
+    <Title order={2} id={id} mb={intro === undefined ? 'md' : 6}>
+      {title}
+    </Title>
+    {intro === undefined ? null : (
+      <Text c="dimmed" mb="md" maw="62ch">
+        {intro}
+      </Text>
+    )}
+    {children}
+  </section>
+);
 
-  return (
-    <Stack gap="xl">
-      <Card className="hero" padding={0}>
-        <img
-          className="hero-art"
-          src="/img/feature-v0148.jpg"
-          alt="Gravoth: a hero calls down lightning on a giant bone beast and its spiders"
-          width={1024}
-          height={500}
-        />
-        {/* The art carries the logo; the heading is for screen readers and search. */}
-        <Title order={1} className="visually-hidden">
-          Gravoth
+const Facts = ({
+  facts,
+  cols,
+}: {
+  facts: readonly (readonly [string, string])[];
+  cols: { base: number; sm?: number; md?: number };
+}) => (
+  <SimpleGrid cols={cols} spacing="lg">
+    {facts.map(([title, text]) => (
+      <Card key={title}>
+        <Title order={3} size="h4" c="gold" mb={6}>
+          {title}
         </Title>
-        <Group
-          justify="space-between"
-          gap="md"
-          p="md"
-          style={{ borderTop: '1px solid var(--edge)' }}
-        >
-          <Text size="lg">A dark-fantasy action RPG for Android phones</Text>
-          <Group gap="sm">
-            <Button component="a" href={PLAY_URL}>
-              Get it on Google Play
-            </Button>
-            <Button component={Link} to="/boards" variant="default">
-              See the leaderboards
-            </Button>
-            <Button
-              component="a"
-              href={DISCORD_URL}
-              variant="default"
-              leftSection={<DiscordTile size={22} />}
-            >
-              Join the Discord
-            </Button>
-          </Group>
-        </Group>
+        <Text c="dimmed">{text}</Text>
       </Card>
+    ))}
+  </SimpleGrid>
+);
 
-      <Card className="prose">
-        <Title order={2} mb="sm">
-          What Gravoth is
-        </Title>
-        <Text mb="sm">
+const newest = UPDATES.find((update) => update.version === NEWEST.version);
+
+/** The start page, for somebody who has never heard of the game: what it is, how it plays, and where to get it. */
+export const LandingPage = () => (
+  <Stack gap={48}>
+    <Card className="hero" padding={0}>
+      <Picture
+        className="hero-art"
+        src="/img/home/hero"
+        widths={[800, 1200, 1600]}
+        ratio={2}
+        sizes="(max-width: 1140px) 100vw, 1100px"
+        alt="Gravoth: a hero stands before the Bound Dragon as it strikes the ground"
+        first
+      />
+      <div className="hero-words">
+        <Title order={1}>Gravoth, a dark-fantasy action RPG for Android</Title>
+        <Text size="lg" mt="xs" maw="62ch">
           The dead are walking the roads around Ashfall, and the one you love
-          was carried past them, further down. Gravoth is a single-player action
-          RPG made for phones, with thumb-sized controls, landscape play and a
-          story you follow below ground, one act at a time.
+          was carried past them, further down. Follow them through five acts,
+          build your hero from seven fighting styles, and forge what you find.
         </Text>
-        <Text>
-          Fight through the crypts under Ashfall, the buried city of lamps
-          beneath them and the Silent Sea, a frozen ocean deep under the world,
-          go down into Gravoth itself and speak its name, then climb the
-          mountain to the Bound Dragon. After the story the endgame begins:
-          charts of the Old Kingdom, a 60-place atlas, every act's boss waiting
-          in his hall for a rematch, and the Bone Pit's trials. Build a hero
-          from seven fighting styles up to level 70, swear three ascendancy
-          rites, forge your gear and hire a sell-sword to fight beside you.
+        <Group gap="sm" mt="lg">
+          <Button component="a" href={PLAY_URL} size="md">
+            Get it on Google Play
+          </Button>
+          <Button component={Link} to="/boards" variant="default" size="md">
+            See the leaderboards
+          </Button>
+          <Button
+            component="a"
+            href={DISCORD_URL}
+            variant="default"
+            size="md"
+            leftSection={<DiscordTile size={22} />}
+          >
+            Join the Discord
+          </Button>
+        </Group>
+        <Text size="sm" c="dimmed" mt="sm">
+          Free. No ads. No pay-to-win. Plays fully offline.
         </Text>
-      </Card>
+      </div>
+    </Card>
 
-      <Card className="prose">
-        <Title order={2} mb="sm">
-          What&apos;s new
-        </Title>
-        <Text mb="md" c="dimmed">
-          Gravoth is updated every few days. The latest releases:
-        </Text>
-        <Stack gap="lg">
-          {UPDATES.map((update) => (
-            <div key={update.version}>
-              <Group gap="sm" mb={6}>
-                <Badge variant="light" color="gold">
-                  {update.version}
-                </Badge>
-                <Text fw={600}>{update.name}</Text>
-                <Text size="sm" c="dimmed">
-                  {update.date}
-                </Text>
-              </Group>
-              <List spacing={4} size="sm">
-                {update.points.map((point) => (
-                  <List.Item key={point}>{point}</List.Item>
-                ))}
-              </List>
+    <Section
+      id="acts"
+      title="Five acts, all the way down"
+      intro="A story you follow below ground, one act at a time. Its big moments play as scenes and films."
+    >
+      <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }} spacing="lg">
+        {ACTS.map((act, at) => (
+          <Card key={act.name} padding={0} component="article">
+            <Picture
+              src={`/img/home/act-${at + 1}`}
+              widths={[480, 960]}
+              ratio={16 / 9}
+              sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 360px"
+              alt={act.alt}
+            />
+            <div className="act-words">
+              <Title order={3} size="h4" c="gold" mb={4}>
+                {act.name}
+              </Title>
+              <Text c="dimmed">{act.text}</Text>
             </div>
-          ))}
-        </Stack>
-        <Text mt="md" size="sm">
-          Next, in the works: local item mods with new elemental, ailment and
-          defence lines, and more skill effects.
-        </Text>
-      </Card>
-
-      <SimpleGrid
-        cols={{ base: 1, xs: 2, md: 4 }}
-        spacing="sm"
-        aria-label="Screenshots"
-        component="section"
-      >
-        {SHOTS.map(([file, alt]) => (
-          <a key={file} href={`/img/${file}.jpg`} className="shot">
-            <img src={`/img/${file}.jpg`} alt={alt} loading="lazy" />
-          </a>
-        ))}
-      </SimpleGrid>
-
-      <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="lg">
-        {FEATURES.map(([title, text]) => (
-          <Card key={title}>
-            <Title order={3} size="h4" c="gold" mb={6}>
-              {title}
-            </Title>
-            <Text c="dimmed">{text}</Text>
           </Card>
         ))}
       </SimpleGrid>
+    </Section>
 
+    <Section id="phone" title="How it plays on a phone">
+      <Facts facts={ON_A_PHONE} cols={{ base: 1, sm: 2 }} />
+    </Section>
+
+    <Section id="shots" title="Pictures from the game">
+      <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="sm">
+        {SHOTS.map(([file, alt]) => (
+          <a
+            key={file}
+            href={`/img/shots/${file}-1600.webp`}
+            className="shot"
+            aria-label={`${alt} (larger picture)`}
+          >
+            <Picture
+              src={`/img/shots/${file}`}
+              widths={[480, 960]}
+              ratio={16 / 9}
+              sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 270px"
+              alt={alt}
+            />
+          </a>
+        ))}
+      </SimpleGrid>
+    </Section>
+
+    <Section id="new" title={`What's new in version ${NEWEST.version}`}>
       <Card className="prose">
-        <Title order={2} mb="sm">
-          Offline first, no ads
-        </Title>
-        <Text mb="sm">
-          Gravoth plays fully offline. There are no ads and nothing pay-to-win.
-          Optional supporter packs through Google Play are thank-yous with a
-          cosmetic item to wear and no gameplay advantage; they help one
-          developer keep making it. Your progress is saved on your phone.
+        <Group gap="sm" mb="sm">
+          <Badge variant="light" color="gold">
+            {NEWEST.version}
+          </Badge>
+          {newest === undefined ? null : (
+            <>
+              <Text fw={600}>{newest.name}</Text>
+              <Text
+                size="sm"
+                c="dimmed"
+                component="time"
+                dateTime={newest.date}
+              >
+                {releaseDate(newest.date)}
+              </Text>
+            </>
+          )}
+        </Group>
+        <List spacing={6}>
+          {NEWEST.points.map((point) => (
+            <List.Item key={point}>{point}</List.Item>
+          ))}
+        </List>
+        <Text mt="md">
+          <Anchor component={Link} to="/updates">
+            Every update so far
+          </Anchor>
         </Text>
+      </Card>
+    </Section>
+
+    <Section id="depth" title="What there is to do">
+      <Facts facts={FEATURES} cols={{ base: 1, sm: 2, md: 3 }} />
+    </Section>
+
+    <Section id="questions" title="Questions">
+      <Card className="prose">
+        <Stack gap="md">
+          {QUESTIONS.map(([question, answer]) => (
+            <div key={question}>
+              <Title order={3} size="h5" mb={2}>
+                {question}
+              </Title>
+              <Text c="dimmed">{answer}</Text>
+            </div>
+          ))}
+        </Stack>
+      </Card>
+    </Section>
+
+    <Section id="online" title="Gravoth Online">
+      <Card className="prose">
         <Text mb="sm">
-          Gravoth Online is optional: sign in with the same account as in the
+          Gravoth Online is optional. Sign in with the same account as in the
           game to play online heroes kept safe on the server, back up your
-          phone's heroes to the cloud, show your heroes on your player page, set
-          records on the{' '}
+          phone&apos;s heroes to the cloud, show your heroes on your player
+          page, set records on the{' '}
           <Anchor component={Link} to="/boards">
             leaderboards
           </Anchor>
@@ -304,6 +348,6 @@ export const LandingPage = () => {
           .
         </Text>
       </Card>
-    </Stack>
-  );
-};
+    </Section>
+  </Stack>
+);

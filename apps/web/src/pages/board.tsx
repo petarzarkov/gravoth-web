@@ -35,6 +35,7 @@ import { entryHref, heroNow } from '../current.js';
 import { boardSub, formatCompact, formatScore } from '../format.js';
 import { Link, useNavigation, useQuery } from '../router.js';
 import { isGuest, useSession } from '../session.js';
+import { aboutBoard, boardViewOf, siteBoardOf } from '../site/boards.js';
 
 /**
  * The rank, the hero (with its class and hardcore badges under the names) and the score on a phone; the class, level,
@@ -245,85 +246,91 @@ export const BoardPage = ({ boardKey }: { boardKey: string }) => {
     navigate(withQuery(`/boards/${boardKey}`, next), { replace: true });
   };
 
+  // What the board is comes with the site; only its records wait for the server.
+  const siteBoard = siteBoardOf(boardKey);
+  if (siteBoard === undefined) return null;
+  const board = boardViewOf(siteBoard, hardcore);
+
   return (
-    <Loaded load={page} retry={reload}>
-      {({ board, entries }) => (
-        <>
-          <PageTitle
-            title={board.title}
-            sub={
-              <Group gap="xs">
-                {board.hardcore ? <HardcoreBadge /> : null}
-                <span>
-                  {boardSub(board)}. Online heroes only; each row shows the
-                  hero's newest build, and the build that set the record is a
-                  tap away.
-                </span>
-              </Group>
+    <>
+      <PageTitle
+        title={board.title}
+        sub={
+          <>
+            <Group gap="xs">
+              {hardcore ? <HardcoreBadge /> : null}
+              <span>{boardSub(board)}</span>
+            </Group>
+            <Text mt={6}>{aboutBoard(board.key)}</Text>
+            <Text mt={6}>
+              Online heroes only. Each row shows the hero&apos;s newest build,
+              and the build that set the record is a tap away.
+            </Text>
+          </>
+        }
+      >
+        <Button
+          component={Link}
+          to={hardcore ? '/boards?hardcore=true' : '/boards'}
+          variant="default"
+        >
+          All boards
+        </Button>
+      </PageTitle>
+
+      <Group className="filters" gap="md" mb="lg" align="flex-end">
+        <SegmentedControl
+          radius="xl"
+          aria-label="Mode"
+          value={hardcore ? 'hardcore' : 'normal'}
+          onChange={(value) =>
+            go({ hardcore: value === 'hardcore' ? 'true' : undefined })
+          }
+          data={[
+            { value: 'normal', label: 'Normal' },
+            { value: 'hardcore', label: 'Hardcore' },
+          ]}
+        />
+        <NativeSelect
+          aria-label="Path"
+          value={path ?? ''}
+          onChange={(event) =>
+            go({
+              path:
+                event.currentTarget.value === ''
+                  ? undefined
+                  : event.currentTarget.value,
+            })
+          }
+          data={[
+            { value: '', label: 'All paths' },
+            ...HERO_PATHS.map((value) => ({
+              value,
+              label: HERO_PATH_NAMES[value],
+            })),
+          ]}
+        />
+        {signedIn && !isGuest(session) ? (
+          <SegmentedControl
+            radius="xl"
+            aria-label="Who"
+            value={view}
+            onChange={(value) =>
+              go({ view: value === 'friends' ? 'friends' : undefined })
             }
-          >
-            <Button
-              component={Link}
-              to={board.hardcore ? '/boards?hardcore=true' : '/boards'}
-              variant="default"
-            >
-              All boards
-            </Button>
-          </PageTitle>
+            data={[
+              { value: 'all', label: 'Everyone' },
+              { value: 'friends', label: 'Friends' },
+            ]}
+          />
+        ) : null}
+      </Group>
 
-          <Group className="filters" gap="md" mb="lg" align="flex-end">
-            <SegmentedControl
-              radius="xl"
-              aria-label="Mode"
-              value={hardcore ? 'hardcore' : 'normal'}
-              onChange={(value) =>
-                go({ hardcore: value === 'hardcore' ? 'true' : undefined })
-              }
-              data={[
-                { value: 'normal', label: 'Normal' },
-                { value: 'hardcore', label: 'Hardcore' },
-              ]}
-            />
-            <NativeSelect
-              aria-label="Path"
-              value={path ?? ''}
-              onChange={(event) =>
-                go({
-                  path:
-                    event.currentTarget.value === ''
-                      ? undefined
-                      : event.currentTarget.value,
-                })
-              }
-              data={[
-                { value: '', label: 'All paths' },
-                ...HERO_PATHS.map((value) => ({
-                  value,
-                  label: HERO_PATH_NAMES[value],
-                })),
-              ]}
-            />
-            {signedIn && !isGuest(session) ? (
-              <SegmentedControl
-                radius="xl"
-                aria-label="Who"
-                value={view}
-                onChange={(value) =>
-                  go({ view: value === 'friends' ? 'friends' : undefined })
-                }
-                data={[
-                  { value: 'all', label: 'Everyone' },
-                  { value: 'friends', label: 'Friends' },
-                ]}
-              />
-            ) : null}
-          </Group>
+      {signedIn ? <MyPlace boardKey={boardKey} scope={scope} /> : null}
 
-          {signedIn ? <MyPlace boardKey={boardKey} scope={scope} /> : null}
-
-          <Panel
-            title={view === 'friends' ? 'You and your friends' : 'The board'}
-          >
+      <Panel title={view === 'friends' ? 'You and your friends' : 'The board'}>
+        <Loaded load={page} retry={reload}>
+          {({ board: shown, entries }) => (
             <Stack gap="md">
               {entries.data.length === 0 ? (
                 <Empty>
@@ -333,7 +340,7 @@ export const BoardPage = ({ boardKey }: { boardKey: string }) => {
                 </Empty>
               ) : (
                 <EntryTable
-                  board={board}
+                  board={shown}
                   entries={entries.data}
                   me={session?.user.id}
                 />
@@ -370,9 +377,9 @@ export const BoardPage = ({ boardKey }: { boardKey: string }) => {
                 </Group>
               ) : null}
             </Stack>
-          </Panel>
-        </>
-      )}
-    </Loaded>
+          )}
+        </Loaded>
+      </Panel>
+    </>
   );
 };
