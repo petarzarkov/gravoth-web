@@ -211,12 +211,12 @@ ok(
   );
   const luFor = of(items, lu);
   const near = luFor?.reasons?.[0];
-  // The contract promises the key `/api/leaderboards/:key` takes, `ruin_s1`; the server leaves the season off (`ruin`),
-  // which that route does not know. Either is taken here until the server is put right; the title says which board it is.
+  const board = await call('GET', `/api/leaderboards/${near?.boardId}`);
   ok(
     "Lu, above Ivo on the Ruin board as it shows them, is suggested by the board's key and title",
     near?.kind === 'board' &&
-      /^ruin(_s1)?$/.test(near.boardId) &&
+      near.boardId === 'ruin_s1' &&
+      board.status === 200 &&
       near.boardTitle === 'Highest Ruin' &&
       near.theirRank < near.yourRank &&
       near.yourRank - near.theirRank <= 5 &&

@@ -116,7 +116,11 @@ const usedAgo = async (who: Someone, days: number) => {
   });
 };
 
-const boardIdOf = async (key: string, hardcore = false): Promise<number> => {
+const boardIdOf = async (
+  key: string,
+  hardcore = false,
+  season = 0,
+): Promise<number> => {
   const [row] = await db
     .select({ id: leaderboard.id })
     .from(leaderboard)
@@ -124,7 +128,7 @@ const boardIdOf = async (key: string, hardcore = false): Promise<number> => {
       and(
         eq(leaderboard.key, key),
         eq(leaderboard.hardcore, hardcore),
-        eq(leaderboard.season, 0),
+        eq(leaderboard.season, season),
       ),
     );
   if (row === undefined) throw new Error(`no board ${key}`);
@@ -137,7 +141,12 @@ const record = async (
   who: Someone,
   key: string,
   score: number,
-  options: { hardcore?: boolean; online?: boolean; flagged?: boolean } = {},
+  options: {
+    hardcore?: boolean;
+    online?: boolean;
+    flagged?: boolean;
+    season?: number;
+  } = {},
 ) => {
   heroes += 1;
   const online = options.online ?? true;
@@ -180,7 +189,11 @@ const record = async (
     .returning();
   if (build === undefined) throw new Error('no build');
   await db.insert(leaderboardEntry).values({
-    boardId: await boardIdOf(key, options.hardcore ?? false),
+    boardId: await boardIdOf(
+      key,
+      options.hardcore ?? false,
+      options.season ?? 0,
+    ),
     userId: who.id,
     heroId: row.id,
     buildId: build.id,
@@ -343,6 +356,30 @@ describe('near you on the boards', () => {
     const order = idsOf(items);
     expect(order.indexOf(fourth.id)).toBeLessThan(order.indexOf(second.id));
     expect(order.indexOf(brave.id)).toBeLessThan(order.indexOf(second.id));
+  });
+
+  it("names a season's board by the key the boards route takes, with the season", async () => {
+    const me = await caller('Runa');
+    const rival = await someone('Rival');
+    const brave = await someone('Bold');
+    await record(me, 'ruin', 40, { season: 1 });
+    await record(rival, 'ruin', 41, { season: 1 });
+    await record(me, 'ruin', 12, { season: 1, hardcore: true });
+    await record(brave, 'ruin', 11, { season: 1, hardcore: true });
+
+    const items = await listOf(me);
+    expect(find(items, rival)?.reasons[0]).toEqual({
+      kind: 'board',
+      boardId: 'ruin_s1',
+      boardTitle: 'Highest Ruin',
+      yourRank: 2,
+      theirRank: 1,
+    });
+    expect(find(items, brave)?.reasons[0]).toMatchObject({
+      boardId: 'hc_ruin_s1',
+      yourRank: 1,
+      theirRank: 2,
+    });
   });
 });
 

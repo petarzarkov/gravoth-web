@@ -3,6 +3,7 @@ import { HttpError, HttpStatusCode } from '@dunx/http';
 import { Cache } from '@dunx/infra/cache';
 import {
   HARDCORE_PREFIX,
+  gameBoardKey,
   SUGGESTION_LIMITS,
   type SuggestionList,
   type SuggestionReason,
@@ -101,6 +102,7 @@ interface Row {
   readonly mutual: number | null;
   readonly boardKey: string | null;
   readonly boardHardcore: boolean | null;
+  readonly boardSeason: number | null;
   readonly boardTitle: string | null;
   readonly yourRank: number | null;
   readonly theirRank: number | null;
@@ -114,7 +116,7 @@ const reasonsOf = (row: Row): SuggestionReason[] => {
   if (row.boardKey !== null)
     reasons.push({
       kind: 'board',
-      boardId: `${row.boardHardcore === true ? HARDCORE_PREFIX : ''}${row.boardKey}`,
+      boardId: `${row.boardHardcore === true ? HARDCORE_PREFIX : ''}${gameBoardKey(row.boardKey, Number(row.boardSeason ?? 0))}`,
       boardTitle: row.boardTitle ?? '',
       yourRank: row.yourRank ?? 0,
       theirRank: row.theirRank ?? 0,
@@ -267,7 +269,7 @@ export class Suggestions {
       SELECT pool.user_id AS "userId", profiles.display_name AS "displayName",
         profiles.avatar_kind AS "avatarKind", profiles.avatar_portrait AS "avatarPortrait", users.image,
         mutual.n AS mutual,
-        board.key AS "boardKey", board.hardcore AS "boardHardcore", board.title AS "boardTitle",
+        board.key AS "boardKey", board.hardcore AS "boardHardcore", board.season AS "boardSeason", board.title AS "boardTitle",
         near.your_rank AS "yourRank", near.their_rank AS "theirRank",
         chatted.at AS "chattedAt"
       FROM pool
