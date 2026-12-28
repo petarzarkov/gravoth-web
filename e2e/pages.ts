@@ -1,8 +1,9 @@
 /**
  * Cloudflare Pages, closely enough for the end-to-end run: serves a Pages build (`GRAVOTH_API_BASE` set, so it calls
- * the API on another origin) the way Pages does: a file if there is one, a folder's own index.html (/privacy/), the
- * app's index.html for any other path (Pages' single-page fallback, no 404.html), and the `_headers` rules, a later
- * rule's `! Name` detaching an earlier one's header.
+ * the API on another origin) the way Pages does: the `_redirects` first (a 200 serves another file at the same address),
+ * a file if there is one, a page without its ending (/boards is boards.html), a folder's own index.html (/privacy/),
+ * 404.html with a 404 for any other path, and the `_headers` rules, a later rule's `! Name` detaching an earlier one's
+ * header. `wrangler pages dev apps/web/dist` is Cloudflare's own, and answers the same.
  *
  *   bun e2e/pages.ts <dist> [port=3001]
  */
@@ -54,6 +55,29 @@ const withHeaders = (pathname: string, response: Response): Response => {
   return response;
 };
 
+/** `/builds/:id /app 200`: a `:name` is one part of the path. */
+const redirects = (
+  (await Bun.file(`${root}/_redirects`).exists())
+    ? await Bun.file(`${root}/_redirects`).text()
+    : ''
+)
+  .split('\n')
+  .filter((line) => line.trim() !== '')
+  .map((line) => {
+    const [from = '', to = '', status = '302'] = line.trim().split(/\s+/);
+    return {
+      pattern: new RegExp(`^${from.replace(/:[A-Za-z]\w*/g, '[^/]+')}$`),
+      to,
+      status: Number(status),
+    };
+  });
+
+const page = (path: string, status = 200): Response =>
+  new Response(Bun.file(path), {
+    status,
+    headers: { 'content-type': 'text/html; charset=utf-8' },
+  });
+
 const inside = (path: string) =>
   path === root || path.startsWith(`${root}${sep}`) ? path : undefined;
 
@@ -61,6 +85,14 @@ Bun.serve({
   port,
   async fetch(req) {
     const { pathname } = new URL(req.url);
+    const rule = redirects.find(({ pattern }) => pattern.test(pathname));
+    if (rule !== undefined)
+      return rule.status === 200
+        ? withHeaders(pathname, page(`${root}${rule.to}.html`))
+        : new Response(null, {
+            status: rule.status,
+            headers: { location: rule.to },
+          });
     const local = inside(
       resolve(root, `.${normalize(decodeURIComponent(pathname))}`),
     );
@@ -80,12 +112,11 @@ Bun.serve({
         );
       }
     }
-    return withHeaders(
-      pathname,
-      new Response(Bun.file(`${root}/index.html`), {
-        headers: { 'content-type': 'text/html; charset=utf-8' },
-      }),
-    );
+    if (local !== undefined && (await Bun.file(`${local}.html`).exists()))
+      return pathname.endsWith('/')
+        ? Response.redirect(pathname.replace(/\/+$/, ''), 308)
+        : withHeaders(pathname, page(`${local}.html`));
+    return withHeaders(pathname, page(`${root}/404.html`, 404));
   },
 });
 console.log(`pages  http://localhost:${port}  (${root})`);

@@ -13,6 +13,8 @@ services:
       PUBLIC_URL: http://localhost:3000
       # The Pages stand-in (e2e/pages.ts), as https://gravoth.petarzarkov.com is in production.
       CORS_ORIGIN: http://localhost:3001
+      # The site's copy is served here too, as production's was before it moved.
+      SITE_URL: ''
       TRUST_PROXY: 'false'
       LOG_LEVEL: debug
     depends_on:

@@ -454,14 +454,37 @@ gravoth-api.petarzarkov.com. The two are one site, so the API's session cookie
 goes with the site's credentialed calls, and the API trusts the site through
 `CORS_ORIGIN`.
 
-`apps/web` builds into `apps/web/dist`: `index.html`, content-hashed assets
-under `/assets/`, and `public/` (the screenshots, `/privacy/`). The server also
-serves that directory (`WEB_ROOT`), same origin:
+`apps/web/build.ts` writes `apps/web/dist`. `apps/web/src/site/pages.ts` is the
+one list of public pages, each with its title and description; from it come:
+
+- a real HTML file a page (`/boards/marks` is `boards/marks.html`): the app
+  drawn once in the build (`prerender.tsx`), with the page's own head
+  (`site/head.ts`: canonical link, link preview, icons, structured data). In
+  the browser the app takes that HTML over (`main.tsx`, `hydrateRoot`), so
+  nothing on a public page may differ between the build and the first draw: no
+  clock, no window, no query. Records and the session arrive after it;
+- `sitemap.xml` and `robots.txt`.
+
+The pages only a script can draw are `SITE_SCRIPT_PAGES`
+(`packages/contracts/src/site.ts`): personal ones, one hero's build, one
+player. They are `app.html`, marked `noindex`, and their code is fetched when
+they are opened. Any other address is `404.html` with a 404. A new route goes
+into one of the two lists, or `site.test.ts` fails.
+
+The API's own address is not a website: with `SITE_URL` set
+(`compose.prod.yml`), `SiteRedirect` answers everything outside `/api` with a
+permanent redirect to the same page on the site, and `robots.txt` lets a search
+engine follow it. Every answer under `/api` carries `X-Robots-Tag: noindex`
+(`ApiNoIndex`, and `AppErrorFilter` for errors). Before 2026-12-28 the API
+served the whole site to every browser, so search engines knew two copies of it.
+
+Without `SITE_URL` (development, `bun run e2e`) the server serves that directory
+(`WEB_ROOT`), same origin, as Pages does:
 
 - a folder with its own page (`/privacy/`) is served as that page;
-- `SpaShell` answers `index.html` for a browser asking for any path the site
-  owns (no route matched, `GET`, `Accept: text/html`, not under `/api`, no dot
-  in the last segment), with `no-cache` and the strict content security policy;
+- `SpaShell` answers the page's file, `app.html` or `404.html` for a browser (no
+  route matched, `GET`, `Accept: text/html`, not under `/api`, no dot in the
+  last segment), with `no-cache` and the strict content security policy;
 - dunx's `StaticFiles` serves the assets, a hashed name with a one-year
   immutable cache;
 - everything under `/api` is the API's, so a missing route there is still a

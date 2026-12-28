@@ -45,10 +45,11 @@ what CI runs.
   allows `style-src 'unsafe-inline'`; scripts stay `'self'` only.
 - **The website is gravoth.petarzarkov.com, on Cloudflare Pages** (CI deploys
   `main`), calling the API at gravoth-api.petarzarkov.com with credentials
-  (`API_BASE` from `GRAVOTH_API_BASE` at build). The API serves a same-origin
-  copy too (`apps/server/src/web/`): a folder's own page (`/privacy/`), else
-  `SpaShell`'s `index.html` for the paths the site owns, never under `/api` and
-  never for a file. Links to `/privacy/` are plain `<a>`s, not router links.
+  (`API_BASE` from `GRAVOTH_API_BASE` at build). A public page is real HTML from
+  the build, listed in `apps/web/src/site/pages.ts`; a page only a script draws
+  is in `SITE_SCRIPT_PAGES`; anything else is a 404. The API's address redirects
+  every page to the site (`SITE_URL`), never under `/api`. Links to `/privacy/`
+  are plain `<a>`s, not router links.
 - **CI/CD is one workflow** (`.github/workflows/ci.yml`): checks on every push,
   the GHCR image and the Pages deploy from `main`. The Pi is deployed by hand
   (`./deploy-pi.sh`, pulling those images) and only when the developer asks.

@@ -36,13 +36,24 @@ container, never in an image) it verifies each record's witness too.
 
 ## The website on Pages
 
-`apps/web/build.ts` with `GRAVOTH_API_BASE` set writes `dist/` for Pages: the
-app (`/`, the game's page; `/boards`, `/builds/<id>`, `/sign-in`, `/account`,
-`/friends`, `/delete-account`), `/privacy/` (the policy Play links to, a page
-of its own), `/terms/` (the terms of service, also a page of its own), the screenshots, and `_headers` (the content security policy
-allowing calls to the API only, the other security headers, a year's cache on
-the hashed assets). Pages answers any other path with `index.html` (there is no
-`404.html`), which is how the app's own paths load.
+`apps/web/build.ts` with `GRAVOTH_API_BASE` set writes `dist/` for Pages: one
+HTML file for each public page (`/`, `/boards` and every board, `/updates`,
+`/delete-account`, `/privacy/`, which Google Play links to, and `/terms/`),
+`app.html` for the pages only a script draws (`/builds/<id>`, `/players/<id>`,
+`/sign-in`, `/account`, `/friends`, `/admin/chat`), `404.html`, `sitemap.xml`,
+`robots.txt`, the pictures and icons, and two files for Pages: `_headers` (the
+content security policy allowing calls to the API only, the other security
+headers, a year's cache on the hashed assets, `noindex` on the `*.pages.dev`
+copies of the site) and `_redirects` (the script pages to `app.html`). Since
+there is a `404.html`, Pages answers an address it does not know with a real 404. To see it as Pages serves it: `wrangler pages dev apps/web/dist`.
+
+Cloudflare writes its managed lines above ours in `robots.txt` (search allowed,
+AI training not); the `Sitemap:` line stays.
+
+After a game release: `bun scripts/updates.ts <the game's checkout>` takes the
+new "What's new" text from the store listing, and the home page's points are
+`NEWEST` in `apps/web/src/content/updates.ts` (a test fails while they name an
+older version). New pictures: `scripts/site-pictures.py`.
 
 Sign-in works across the two origins because they are one site
 (`petarzarkov.com`): the session cookie is the API's, sent with the site's
@@ -52,19 +63,20 @@ better-auth). Google and Discord come back to the API
 (`https://gravoth-api.petarzarkov.com/api/auth/callback/<provider>`), which
 then sends the browser back to the site.
 
-The API still serves its own copy of the site at
-`https://gravoth-api.petarzarkov.com/` (same origin), which the end-to-end run
-and a Pages outage can fall back on.
+The API's own address sends every page to the site with a permanent redirect
+(`SITE_URL`, default `https://gravoth.petarzarkov.com`; `/api` is untouched). In
+a Pages outage, `SITE_URL=` (empty) in `~/gravoth/web/.env` and a restart serve
+the image's copy of the site there again.
 
 ## The stack
 
-| Service       | Container           | What it is                                                                                                                    |
-| ------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `app`         | `gravoth-api`       | `APP_IMAGE` (default `ghcr.io/petarzarkov/gravoth-web:main`): the API on :3000 (and its copy of the site). Migrations at boot |
-| `postgres`    | `gravoth-postgres`  | The database, on the private network only. Its password is set once, when the volume is first made                            |
-| `redis`       | `gravoth-redis`     | The cache, the rate limit, presence and the WebSocket relay; the app degrades without it and recovers when it is back         |
-| `validator`   | `gravoth-validator` | `VALIDATOR_IMAGE` (default `ghcr.io/petarzarkov/gravoth-validator:latest`): the rules checker                                 |
-| `cloudflared` | `gravoth-tunnel`    | The tunnel (profile `tunnel`): `gravoth-api.petarzarkov.com` → `http://app:3000`. No port is open on the Pi                   |
+| Service       | Container           | What it is                                                                                                                              |
+| ------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `app`         | `gravoth-api`       | `APP_IMAGE` (default `ghcr.io/petarzarkov/gravoth-web:main`): the API on :3000 (any other page is sent to the site). Migrations at boot |
+| `postgres`    | `gravoth-postgres`  | The database, on the private network only. Its password is set once, when the volume is first made                                      |
+| `redis`       | `gravoth-redis`     | The cache, the rate limit, presence and the WebSocket relay; the app degrades without it and recovers when it is back                   |
+| `validator`   | `gravoth-validator` | `VALIDATOR_IMAGE` (default `ghcr.io/petarzarkov/gravoth-validator:latest`): the rules checker                                           |
+| `cloudflared` | `gravoth-tunnel`    | The tunnel (profile `tunnel`): `gravoth-api.petarzarkov.com` → `http://app:3000`. No port is open on the Pi                             |
 
 Mail links and the OAuth redirect URIs are built from `PUBLIC_URL`
 (`https://gravoth-api.petarzarkov.com` by default).
