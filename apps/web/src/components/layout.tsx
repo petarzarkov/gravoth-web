@@ -74,6 +74,56 @@ const AccountLink = () => {
   );
 };
 
+/** What the bar of a phone has no room for, one tap away. The browser's own popover, so it opens without a script too. */
+const MENU_ID = 'site-menu';
+
+const MenuButton = () => (
+  <button
+    type="button"
+    className="menu-button narrow-only"
+    popoverTarget={MENU_ID}
+    aria-label="Menu"
+  >
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <path
+        d="M3 6h16M3 11h16M3 16h16"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  </button>
+);
+
+const Menu = ({ friends }: { friends: boolean }) => {
+  const { location } = useNavigation();
+  const pages = [
+    ['/database', 'Game database'],
+    ['/updates', 'Updates'],
+    ...(friends ? [['/friends', 'Friends'] as const] : []),
+  ] as const;
+  return (
+    <nav
+      id={MENU_ID}
+      popover="auto"
+      className="site-menu"
+      aria-label="More pages"
+      // A link here changes the page without loading it, so the menu closes itself.
+      onClick={(event) => event.currentTarget.hidePopover()}
+    >
+      {pages.map(([to, name]) => (
+        <Link
+          key={to}
+          to={to}
+          aria-current={location.pathname.startsWith(to) ? 'page' : undefined}
+        >
+          {name}
+        </Link>
+      ))}
+    </nav>
+  );
+};
+
 /**
  * The site's frame. `still` is a page no script takes over (the game database): it cannot know who is signed in, so it
  * links the account page, which sends a signed-out visitor to sign in.
@@ -87,6 +137,8 @@ export const Layout = ({
 }) => {
   const { session } = useSession();
   const [version, setVersion] = useState<string | null>(null);
+  const friends =
+    session !== null && session !== undefined && !isGuest(session);
 
   useEffect(() => {
     api
@@ -121,10 +173,10 @@ export const Layout = ({
               <NavLink to="/updates" className="wide-only">
                 Updates
               </NavLink>
-              {session !== null &&
-              session !== undefined &&
-              !isGuest(session) ? (
-                <NavLink to="/friends">Friends</NavLink>
+              {friends ? (
+                <NavLink to="/friends" className="wide-only friends-link">
+                  Friends
+                </NavLink>
               ) : null}
               {still ? (
                 <NavLink to="/account">Account</NavLink>
@@ -133,10 +185,12 @@ export const Layout = ({
               ) : (
                 <AccountLink />
               )}
+              <MenuButton />
             </Group>
           </Group>
         </Container>
       </AppShell.Header>
+      <Menu friends={friends} />
       <AppShell.Main component="div">
         <Container
           size="lg"
