@@ -362,6 +362,12 @@ body {
   max-width: 72ch;
 }
 
+/* A link inside a sentence is told by more than its colour. */
+.prose p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
