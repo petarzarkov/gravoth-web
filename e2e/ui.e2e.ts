@@ -216,13 +216,14 @@ await go('/');
 ok(
   'the home page says what Gravoth is, with the Play link',
   await until(
-    `${has('What Gravoth is')} && !!document.querySelector('a[href*="play.google.com/store/apps/details?id=com.petarzarkov.gravoth"]')`,
+    `${has('Gravoth, a dark-fantasy action RPG for Android')} && !!document.querySelector('a[href*="play.google.com/store/apps/details?id=com.petarzarkov.gravoth"]')`,
   ),
 );
+// The pictures load as a visitor scrolls to them, so the check asks for them at once.
 ok(
   'its screenshots load',
   await js(
-    `Promise.all([...document.querySelectorAll('.shot img')].map(i => i.decode().then(() => i.naturalWidth > 0, () => false))).then(r => r.length === 8 && r.every(Boolean))`,
+    `Promise.all([...document.querySelectorAll('.shot img')].map(i => { i.loading = 'eager'; return i.decode().then(() => i.naturalWidth > 0, () => false); })).then(r => r.length === 8 && r.every(Boolean))`,
   ),
 );
 const privacy = await fetch(`${base}/privacy/`);
