@@ -1,0 +1,29 @@
+{
+  "name": "Gravoth",
+  "short_name": "Gravoth",
+  "description": "The website of Gravoth, a dark-fantasy action RPG for Android: leaderboards, builds and updates.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "lang": "en",
+  "background_color": "#0c0a0d",
+  "theme_color": "#0c0a0d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.petarzarkov.gravoth",
+      "id": "com.petarzarkov.gravoth"
+    }
+  ]
+}
