@@ -183,7 +183,12 @@ const HeroCard = ({ entry }: { entry: PlayerHero }) => {
                       {formatScore(record.score, board.format)}
                     </Anchor>
                   )}
-                  <Badge size="xs" variant="light" color="gray">
+                  <Badge
+                    size="xs"
+                    variant="light"
+                    color="gray"
+                    style={{ flexShrink: 0 }}
+                  >
                     #{record.rank}
                   </Badge>
                 </Group>
