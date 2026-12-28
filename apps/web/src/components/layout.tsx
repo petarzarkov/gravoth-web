@@ -74,7 +74,17 @@ const AccountLink = () => {
   );
 };
 
-export const Layout = ({ children }: { children: ReactNode }) => {
+/**
+ * The site's frame. `still` is a page no script takes over (the game database): it cannot know who is signed in, so it
+ * links the account page, which sends a signed-out visitor to sign in.
+ */
+export const Layout = ({
+  children,
+  still = false,
+}: {
+  children: ReactNode;
+  still?: boolean;
+}) => {
   const { session } = useSession();
   const [version, setVersion] = useState<string | null>(null);
 
@@ -105,6 +115,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             </Link>
             <Group gap={4} wrap="nowrap" component="nav" aria-label="Main">
               <NavLink to="/boards">Boards</NavLink>
+              <NavLink to="/database" className="wide-only">
+                Database
+              </NavLink>
               <NavLink to="/updates" className="wide-only">
                 Updates
               </NavLink>
@@ -113,7 +126,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               !isGuest(session) ? (
                 <NavLink to="/friends">Friends</NavLink>
               ) : null}
-              {session === undefined ? null : session === null ? (
+              {still ? (
+                <NavLink to="/account">Account</NavLink>
+              ) : session === undefined ? null : session === null ? (
                 <NavLink to="/sign-in">Sign in</NavLink>
               ) : (
                 <AccountLink />
@@ -144,6 +159,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             </Text>
             <Anchor size="sm" c="dimmed" component={Link} to="/boards">
               Leaderboards
+            </Anchor>
+            <Anchor size="sm" c="dimmed" component={Link} to="/database">
+              Game database
             </Anchor>
             <Anchor size="sm" c="dimmed" component={Link} to="/updates">
               Updates

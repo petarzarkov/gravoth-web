@@ -148,6 +148,8 @@ export const Link = ({
     ) {
       return;
     }
+    // The game database is plain HTML of its own, not the app's: the browser opens it.
+    if (/^\/database(\/|$)/.test(to)) return;
     event.preventDefault();
     navigate(to);
   };

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { ROUTES } from './app.js';
 import { NEWEST, UPDATES } from './content/updates.js';
 import { matchPath } from './router.js';
+import { DATABASE_PAGES } from './site/database.js';
 import { APP_PAGES, SITE_PAGES, pageOf } from './site/pages.js';
 
 /** The Cloudflare Pages build, made once into a folder of its own. */
@@ -132,6 +133,7 @@ describe('the built pages', () => {
       for (const [, href] of html.matchAll(/ (?:href|src)="(\/[^"#?]*)/g)) {
         const path = href ?? '';
         if (pageOf(path) !== undefined || isScriptPage(path)) continue;
+        if (DATABASE_PAGES.some((one) => one.path === path)) continue;
         expect([page.path, path, existsSync(join(dist, path))]).toEqual([
           page.path,
           path,
@@ -167,7 +169,11 @@ describe('the built pages', () => {
     const sitemap = await file('sitemap.xml');
     expect(
       [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
-    ).toEqual(SITE_PAGES.map((page) => `${SITE_ORIGIN}${page.path}`));
+    ).toEqual(
+      [...SITE_PAGES, ...DATABASE_PAGES].map(
+        (page) => `${SITE_ORIGIN}${page.path}`,
+      ),
+    );
     const robots = await file('robots.txt');
     expect(robots).toContain(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`);
     expect(robots).not.toContain('Disallow');

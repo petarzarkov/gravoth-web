@@ -4,7 +4,9 @@
  * http://localhost:3000, `bun run dev`). The API needs
  * `CORS_ORIGIN=http://localhost:3001` so better-auth and the cross-site check
  * trust this origin. Production has no such server: `bun run build` writes
- * `dist/`, which the API serves itself.
+ * `dist/`, which the API serves itself. The game database is made by that
+ * build and has no page here: `bun run build`, then
+ * `bun e2e/pages.ts apps/web/dist 3001`.
  */
 import { normalize } from 'node:path';
 import index from './src/index.html';
@@ -41,6 +43,9 @@ const server = Bun.serve({
           `${import.meta.dir}/public${normalize(new URL(req.url).pathname)}`,
         ),
       ),
+    '/database/*': new Response(
+      'The game database is made by the build: see apps/web/dev.ts.',
+    ),
     '/*': index,
   },
 });

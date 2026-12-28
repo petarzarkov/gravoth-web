@@ -309,6 +309,11 @@ export const LandingPage = () => (
 
     <Section id="depth" title="What there is to do">
       <Facts facts={FEATURES} cols={{ base: 1, sm: 2, md: 3 }} />
+      <Text mt="md">
+        <Anchor component={Link} to="/database">
+          Every skill and support in the game database
+        </Anchor>
+      </Text>
     </Section>
 
     <Section id="questions" title="Questions">

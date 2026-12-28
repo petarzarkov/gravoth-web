@@ -6,6 +6,9 @@
  *   (`src/main.tsx`). `/boards` is `boards.html`, which Cloudflare Pages serves without the ending.
  * - `app.html` is the empty page for the ones only a script can draw (`SITE_SCRIPT_PAGES`: sign-in, an account, one
  *   hero's build), and `404.html` answers any address the site does not have, with a real 404.
+ * - The game database (`src/site/database.ts`: a page for every skill and support) is plain HTML: the site's frame and
+ *   styles, no app, and one small script for its search box (`src/database-search.ts`), which reads
+ *   `/database/search.json`.
  * - `sitemap.xml` and `robots.txt` come from the same list of pages.
  * - Every script and style is named by its content hash, so it can be cached forever; a page is always fetched fresh.
  * - `public/` (the pictures, the icons, the privacy policy at /privacy/, the terms of service at /terms/) is copied as
@@ -25,8 +28,9 @@ import {
 import { SITE_ORIGIN, SITE_SCRIPT_PAGES } from '@gravoth/contracts/site';
 import { cp, mkdir, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { renderPage } from './src/prerender.js';
+import { renderPage, renderStill } from './src/prerender.js';
 import { SITE_BOARDS } from './src/site/boards.js';
+import { DATABASE_PAGES, SEARCH_ENTRIES } from './src/site/database.js';
 import { headOf, plainHead } from './src/site/head.js';
 import {
   APP_PAGES,
@@ -34,6 +38,7 @@ import {
   NOT_FOUND_PAGE,
   SITE_PAGES,
   absolute,
+  type SitePage,
 } from './src/site/pages.js';
 
 const outdir = Bun.env['GRAVOTH_WEB_OUT'] ?? `${import.meta.dir}/dist`;
@@ -71,10 +76,19 @@ const fail = (message: string): never => {
   process.exit(1);
 };
 
-if (!result.success) {
-  for (const log of result.logs) console.error(log);
-  process.exit(1);
-}
+const searchScript = await Bun.build({
+  entrypoints: [`${import.meta.dir}/src/database-search.ts`],
+  outdir,
+  minify: true,
+  target: 'browser',
+  naming: 'assets/[name]-[hash].[ext]',
+});
+
+for (const { success, logs } of [result, searchScript])
+  if (!success) {
+    for (const log of logs) console.error(log);
+    process.exit(1);
+  }
 
 /** The text of every output of one kind. */
 const textOf = async (ending: string): Promise<string> =>
@@ -129,6 +143,21 @@ for (const page of APP_PAGES) {
   );
 }
 
+// The app's script gives way to the search box's; the styles are the same.
+const APP_SCRIPT = /<script type="module"[^>]*><\/script>/;
+const searchPath = searchScript.outputs[0]?.path.slice(outdir.length) ?? '';
+if (!APP_SCRIPT.test(template) || !searchPath.startsWith('/assets/'))
+  fail('the page has no script to take out, or the search box has none');
+for (const page of DATABASE_PAGES)
+  await write(
+    `${page.path.slice(1)}.html`,
+    pageHtml(headOf(page), `<div id="root">${renderStill(page)}</div>`).replace(
+      APP_SCRIPT,
+      () => `<script type="module" src="${searchPath}"></script>`,
+    ),
+  );
+await write('database/search.json', JSON.stringify(SEARCH_ENTRIES));
+
 // The policy and the terms are self-contained: their own title and description give way to the page table's.
 for (const page of FOLDER_PAGES) {
   const file = `${page.path.slice(1)}index.html`;
@@ -160,13 +189,14 @@ await write(
   ),
 );
 
+const PUBLIC: readonly SitePage[] = [...SITE_PAGES, ...DATABASE_PAGES];
 const xml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${SITE_PAGES.map(
+${PUBLIC.map(
   (page) =>
     `  <url><loc>${xml(absolute(page.path))}</loc>${page.changed === undefined ? '' : `<lastmod>${page.changed}</lastmod>`}</url>`,
 ).join('\n')}
@@ -248,12 +278,14 @@ https://:version.:project.pages.dev/*
   );
 }
 
-for (const output of result.outputs) {
+for (const output of [...result.outputs, ...searchScript.outputs]) {
   if (output.path.endsWith('.map')) continue;
   const kb = (output.size / 1024).toFixed(1);
   console.log(`${output.path.slice(outdir.length + 1).padEnd(48)} ${kb} KB`);
 }
-console.log(`${SITE_PAGES.length} public pages, app.html, 404.html, sitemap`);
+console.log(
+  `${PUBLIC.length} public pages (${DATABASE_PAGES.length} of the game database), app.html, 404.html, sitemap`,
+);
 console.log(
   apiBase === ''
     ? 'api: same origin'

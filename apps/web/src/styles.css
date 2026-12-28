@@ -825,3 +825,150 @@ body {
 .item-game .item-sockets-head {
   text-align: left;
 }
+
+/* The game database (pages/database.tsx): plain HTML with one search box. */
+.db-search {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.db-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  /* Under 16 px an iPhone zooms the page when the box is tapped. */
+  font: inherit;
+  font-size: 16px;
+  color: var(--mantine-color-text);
+  background: var(--mantine-color-body);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+.db-search-count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mantine-color-dimmed);
+}
+
+.db-search-count:not(:empty) {
+  margin-top: 6px;
+}
+
+.db-search-found,
+.db-links,
+.db-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-search-found:not([hidden]) {
+  margin-top: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.db-search-found a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  color: var(--gold);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.db-search-found li + li a {
+  border-top: 1px solid var(--edge);
+}
+
+.db-search-found a:hover,
+.db-search-found a:focus-visible {
+  background: rgba(255, 199, 89, 0.1);
+}
+
+.db-search-found span {
+  color: var(--mantine-color-dimmed);
+}
+
+.db-crumbs {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--mantine-color-dimmed);
+}
+
+.db-crumbs a {
+  color: var(--gold);
+}
+
+.db-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.db-links a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--mantine-color-text);
+  text-decoration: none;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+
+.db-links a:hover,
+.db-links a:focus-visible {
+  border-color: var(--gold);
+}
+
+.db-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+}
+
+.db-list a {
+  display: block;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.db-list span {
+  display: block;
+  max-width: 82ch;
+  color: var(--mantine-color-dimmed);
+}
+
+.db-facts,
+.db-tiers {
+  margin: 0;
+}
+
+.db-facts {
+  margin-top: 16px;
+}
+
+.db-facts > div,
+.db-tiers > div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+
+.db-facts dt,
+.db-tiers dt {
+  flex: 0 0 108px;
+  color: var(--mantine-color-dimmed);
+}
+
+.db-tiers dt {
+  flex-basis: 64px;
+  color: var(--gold);
+}
+
+.db-facts dd,
+.db-tiers dd {
+  margin: 0;
+}
