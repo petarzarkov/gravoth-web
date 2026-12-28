@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.16.0',
+  version: '0.17.0',
   points: [
-    "The dragon under the temple fights you himself: Act V's new last battle.",
-    'The first levels are slower. Monsters hit harder and last longer, and boss fights are longer with far fewer pauses.',
-    'Levels give life, damage and mana by themselves.',
-    'Fourteen new supports let a skill cast itself, such as on a critical hit or on a block.',
-    'Twice as many things to break, from a distance too.',
-    'Clearer quests and maps, a longer opening film and an ending film.',
+    'Thirty talents come in two versions, and ten main skills grow in one of two ways, three times.',
+    'Fourteen new skills, five of them channelled, and uniques that are worn for their power.',
+    'Monsters stand together as teams with a plan. Heavy blows stagger you, and you can freeze or break a boss.',
+    'A big atlas tree, encounters on the maps, four guardians and two new last bosses.',
+    'Every act ends with a choice of three gifts and holds an optional fight for a talent point.',
+    'Wells in the towns, search in the stash and the talents, and a dummy that measures your damage.',
   ],
 } as const;
 

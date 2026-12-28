@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "topLevel": 70,
   "skills": [
     {
@@ -34,8 +34,8 @@
       "stone": 5,
       "weapon": "a melee weapon",
       "tags": ["Attack", "Melee", "Area", "Channel"],
-      "first": "Hold to spin as you run, hitting all within 3 m 2.5 times per attack for 32% of weapon damage; builds to 60% more over 1.5 s.",
-      "top": "Hold to spin as you run, hitting all within 3 m 2.5 times per attack for 32% of weapon damage; builds to 60% more over 1.5 s.",
+      "first": "Channelled: spins as you run, hitting all within 3 m 2.5 times per attack for 32% of weapon damage; builds to 60% more over 1.5 s.",
+      "top": "Channelled: spins as you run, hitting all within 3 m 2.5 times per attack for 32% of weapon damage; builds to 60% more over 1.5 s.",
       "terms": "Needs a melee weapon, faster with attack speed; drains 7 mana a second (needs 7 to start); each level adds 1% more damage (4% at level 5)."
     },
     {
@@ -108,7 +108,7 @@
       "tags": ["Attack", "Projectile", "Bow"],
       "first": "Fires an arrow up to 18 m for 160% of weapon damage; it pierces 2 enemies.",
       "top": "Fires an arrow up to 18 m for 160% of weapon damage; it pierces 2 enemies.",
-      "terms": "Needs a bow, faster with attack speed; costs 3 mana; each level adds 1% more damage."
+      "terms": "Needs a bow, faster with attack speed; costs 3 mana; each level adds 1% more damage, 10% past level 57."
     },
     {
       "id": "scatter_shot",
@@ -119,8 +119,8 @@
       "weapon": "a bow",
       "tags": ["Attack", "Area", "Projectile", "Bow"],
       "first": "Fires 5 arrows in a 40° fan up to 12 m, each for 150% of weapon damage.",
-      "top": "Fires 5 arrows in a 40° fan up to 12 m, each for 150% of weapon damage.",
-      "terms": "Needs a bow, faster with attack speed; costs 5 mana; each level adds 1% more damage (1% at level 2)."
+      "top": "Fires 9 arrows in a 80° fan up to 12 m, each for 150% of weapon damage.",
+      "terms": "Needs a bow, faster with attack speed; costs 5 mana; each level adds 1% more damage, 10% past level 57 (1% at level 2); past level 57 every third level adds an arrow."
     },
     {
       "id": "rain_of_arrows",
@@ -132,7 +132,7 @@
       "tags": ["Attack", "Area", "Projectile", "Bow"],
       "first": "Arrows rain on a 3 m circle at the target up to 14 m away, 0.6 s after the release, for 225% of weapon damage.",
       "top": "Arrows rain on a 3 m circle at the target up to 14 m away, 0.6 s after the release, for 225% of weapon damage.",
-      "terms": "Needs a bow, faster with attack speed; costs 14 mana; each level adds 1% more damage (4% at level 5)."
+      "terms": "Needs a bow, faster with attack speed; costs 14 mana; each level adds 1% more damage, 10% past level 57 (4% at level 5)."
     },
     {
       "id": "vaulting_shot",
@@ -144,7 +144,7 @@
       "tags": ["Attack", "Movement", "Projectile", "Bow"],
       "first": "Hops 5 m back and fires an arrow up to 14 m for 170% of weapon damage that knocks the target back 2.5 m.",
       "top": "Hops 5 m back and fires an arrow up to 14 m for 170% of weapon damage that knocks the target back 2.5 m.",
-      "terms": "Goes in the movement slot; needs a bow; costs 8 mana; one charge, back after 3 s; each level adds 1% more damage (6% at level 7)."
+      "terms": "Goes in the movement slot; needs a bow; costs 8 mana; one charge, back after 3 s; each level adds 1% more damage, 10% past level 57 (6% at level 7)."
     },
     {
       "id": "ember_bolt",
@@ -586,8 +586,8 @@
       "stone": 20,
       "weapon": "a spear or javelin",
       "tags": ["Attack", "Area", "Projectile"],
-      "first": "Hold up to 1.2 s: 6-12 spectral javelins fall on a 3 m circle up to 14 m away for 140% of weapon damage; spends all Fury: 15% more damage, 2 more each.",
-      "top": "Hold up to 1.2 s: 6-12 spectral javelins fall on a 3 m circle up to 14 m away for 140% of weapon damage; spends all Fury: 15% more damage, 2 more each.",
+      "first": "Charges for up to 1.2 s: 6-12 spectral javelins fall on a 3 m circle up to 14 m away for 140% of weapon damage; spends all Fury: 15% more damage, 2 more each.",
+      "top": "Charges for up to 1.2 s: 6-12 spectral javelins fall on a 3 m circle up to 14 m away for 140% of weapon damage; spends all Fury: 15% more damage, 2 more each.",
       "terms": "Needs a spear or javelin, faster with attack speed; costs 14 mana; each level adds 4% more damage (76% at level 20)."
     },
     {
@@ -598,8 +598,8 @@
       "stone": 24,
       "weapon": "a spear or javelin",
       "tags": ["Spell", "Duration", "Physical", "Minion"],
-      "first": "Summons a Valkyrie with 60% of your life and energy shield, hitting for 90% of your weapon's base every 0.9 s, slamming 0 m around its target and taunting for 2 s; a cast at the maximum re-forms one at full life.",
-      "top": "Summons a Valkyrie with 60% of your life and energy shield, hitting for 90% of your weapon's base every 0.9 s, slamming 0 m around its target and taunting for 2 s; a cast at the maximum re-forms one at full life.",
+      "first": "Summons a Valkyrie with 60% of your life and energy shield, hitting for 90% of your weapon's base every 0.9 s, taunting what it hits for 2 s; a cast at the maximum re-forms one at full life.",
+      "top": "Summons a Valkyrie with 60% of your life and energy shield, hitting for 90% of your weapon's base every 0.9 s, taunting what it hits for 2 s; a cast at the maximum re-forms one at full life.",
       "terms": "Any weapon: your minions' life follows yours and their hits your weapon's base (a staff or wand in full, other weapons half); costs 18 mana; 6 s cooldown; each level adds 1% more minion damage (23% at level 24)."
     },
     {
@@ -673,6 +673,174 @@
       "first": "While on, you and your allies within 10 m get 0.49% of damage leeched as life and 0.41% of maximum life recovered on each kill.",
       "top": "While on, you and your allies within 10 m get 0.95% of damage leeched as life and 0.99% of maximum life recovered on each kill.",
       "terms": "Goes in the aura row (its slots open at levels 12, 30, 50 and 65), on while it sits there (tap to switch it off); reserves 20% of your maximum mana while on (a minor aura); each level adds 0.01 to its life leech bonus."
+    },
+    {
+      "id": "swathe",
+      "name": "Reaping Arc",
+      "style": "Melee",
+      "slot": "The main slot or a ring slot",
+      "stone": 6,
+      "weapon": "a melee weapon",
+      "tags": ["Attack", "Melee", "Area"],
+      "first": "Sweeps a 120° arc 3.8 m wide for 126% of weapon damage: 30% more past 2.2 m, 20% less closer to you.",
+      "top": "Sweeps a 120° arc 3.8 m wide for 126% of weapon damage: 30% more past 2.2 m, 20% less closer to you.",
+      "terms": "Needs a melee weapon, faster with attack speed; costs 5 mana; each level adds 1% more damage (5% at level 6)."
+    },
+    {
+      "id": "passing_bell",
+      "name": "Death Knell",
+      "style": "Melee",
+      "slot": "The main slot or a ring slot",
+      "stone": 12,
+      "weapon": "a melee weapon",
+      "tags": ["Attack", "Melee", "Area", "Slam"],
+      "first": "Strikes the ground 3 m around you for 92% of weapon damage. 1 s later the same spot tolls again, 5 m wide, for 140% of that.",
+      "top": "Strikes the ground 3 m around you for 92% of weapon damage. 1 s later the same spot tolls again, 5 m wide, for 140% of that.",
+      "terms": "Needs a melee weapon, faster with attack speed; costs 11 mana; each level adds 1% more damage (11% at level 12)."
+    },
+    {
+      "id": "let_them_come",
+      "name": "Reprisal",
+      "style": "Melee",
+      "slot": "The main slot or a ring slot",
+      "stone": 14,
+      "weapon": "a melee weapon",
+      "tags": ["Attack", "Melee", "Area", "Channel"],
+      "first": "Channelled: you set your feet and take 40% less damage. Let go to strike everyone within 3.5 m for 125% of weapon damage, 40% more for each blow you took (5 at most); a heavy one, 8% of your life or more, counts twice. A roll or a stagger loses it. Goes beside another main skill: alone it is slow.",
+      "top": "Channelled: you set your feet and take 40% less damage. Let go to strike everyone within 3.5 m for 125% of weapon damage, 40% more for each blow you took (5 at most); a heavy one, 8% of your life or more, counts twice. A roll or a stagger loses it. Goes beside another main skill: alone it is slow.",
+      "terms": "Needs a melee weapon, faster with attack speed; drains 4 mana a second (needs 4 to start); each level adds 1% more damage (13% at level 14)."
+    },
+    {
+      "id": "splinter_shaft",
+      "name": "Splinter Shot",
+      "style": "Bow",
+      "slot": "The main slot or a ring slot",
+      "stone": 8,
+      "weapon": "a bow",
+      "tags": ["Attack", "Area", "Projectile", "Bow"],
+      "first": "Fires an arrow up to 18 m for 105% of weapon damage. The third one in the same enemy within 4 s bursts the splinters: everyone within 3 m takes 165% of the hit.",
+      "top": "Fires an arrow up to 18 m for 105% of weapon damage. The third one in the same enemy within 4 s bursts the splinters: everyone within 3 m takes 165% of the hit.",
+      "terms": "Needs a bow, faster with attack speed; costs 4 mana; each level adds 1% more damage, 10% past level 57 (7% at level 8)."
+    },
+    {
+      "id": "pitch_pot",
+      "name": "Tar Bomb",
+      "style": "Bow",
+      "slot": "A ring slot",
+      "stone": 14,
+      "weapon": "a bow",
+      "tags": ["Attack", "Area", "Duration", "Bow", "Fire"],
+      "first": "Breaks a pot of tar up to 14 m away: 3 m of ground slows enemies 25% (bosses 12%) for 5 s. Your next hit with another skill on anyone in it lights it: everyone in it takes 205% of weapon damage as fire and burns. Goes beside your main bow skill: alone it only slows. Cast by a support it breaks under your target.",
+      "top": "Breaks a pot of tar up to 14 m away: 3 m of ground slows enemies 25% (bosses 12%) for 5 s. Your next hit with another skill on anyone in it lights it: everyone in it takes 205% of weapon damage as fire and burns. Goes beside your main bow skill: alone it only slows. Cast by a support it breaks under your target.",
+      "terms": "Needs a bow, faster with attack speed; costs 10 mana; 6 s cooldown; each level adds 1% more damage, 10% past level 57 (13% at level 14)."
+    },
+    {
+      "id": "full_draw",
+      "name": "Piercing Shot",
+      "style": "Bow",
+      "slot": "The main slot or a ring slot",
+      "stone": 10,
+      "weapon": "a bow",
+      "tags": ["Attack", "Channel", "Projectile", "Bow"],
+      "first": "Channelled: draw the bow and let go. A full draw flies 26 m through 3 enemies for 288% of weapon damage; a short one flies half as far, for a third. At full draw it flies by itself. A roll or a stagger loses it.",
+      "top": "Channelled: draw the bow and let go. A full draw flies 26 m through 3 enemies for 288% of weapon damage; a short one flies half as far, for a third. At full draw it flies by itself. A roll or a stagger loses it.",
+      "terms": "Needs a bow, faster with attack speed; drains 4 mana a second (needs 4 to start); each level adds 1% more damage, 10% past level 57 (9% at level 10)."
+    },
+    {
+      "id": "ash_wind",
+      "name": "Cinder Storm",
+      "style": "Spell",
+      "slot": "The main slot or a ring slot",
+      "stone": 12,
+      "weapon": "any weapon",
+      "tags": ["Spell", "Area", "Channel", "Fire"],
+      "first": "Channelled: burning ash whirls 2.5 m around you 3 times a second for 32% of your weapon's base as fire damage, with a 8% chance to cause Burning. In 2.5 s it grows to 4.5 m and 70% more damage. You walk at half speed.",
+      "top": "Channelled: burning ash whirls 2.5 m around you 3 times a second for 32% of your weapon's base as fire damage, with a 8% chance to cause Burning. In 2.5 s it grows to 4.5 m and 70% more damage. You walk at half speed.",
+      "terms": "Any weapon: a staff or wand gives its full base, other weapons 50%; faster with cast speed; drains 9 mana a second (needs 9 to start); each level adds 1% more damage (11% at level 12)."
+    },
+    {
+      "id": "called_due",
+      "name": "Elemental Rupture",
+      "style": "Spell",
+      "slot": "The main slot or a ring slot",
+      "stone": 18,
+      "weapon": "any weapon",
+      "tags": ["Spell", "Area", "Fire"],
+      "first": "A blow of fire on a 2.5 m circle up to 12 m away for 172% of your weapon's base as fire damage. It ends an enemy's burn, chill and shock and hits 30% harder for each. Goes beside skills that burn, chill or shock. Cast by a support it waits for an enemy with two of the three.",
+      "top": "A blow of fire on a 2.5 m circle up to 12 m away for 172% of your weapon's base as fire damage. It ends an enemy's burn, chill and shock and hits 30% harder for each. Goes beside skills that burn, chill or shock. Cast by a support it waits for an enemy with two of the three.",
+      "terms": "Any weapon: a staff or wand gives its full base, other weapons 50%; faster with cast speed; costs 12 mana; each level adds 1% more damage (17% at level 18)."
+    },
+    {
+      "id": "long_look",
+      "name": "Void Gaze",
+      "style": "Void",
+      "slot": "The main slot or a ring slot",
+      "stone": 10,
+      "weapon": "any weapon",
+      "tags": ["Spell", "Channel", "Void"],
+      "first": "Channelled: a line of void to one enemy up to 11 m away strikes all who stand in it 4 times a second for 24% of your weapon's base as void damage, with a 15% chance to Poison. 3 s on the same enemy bring 100% more damage; another one starts it again.",
+      "top": "Channelled: a line of void to one enemy up to 11 m away strikes all who stand in it 4 times a second for 24% of your weapon's base as void damage, with a 15% chance to Poison. 3 s on the same enemy bring 100% more damage; another one starts it again.",
+      "terms": "Any weapon: a staff or wand gives its full base, other weapons 50%; faster with cast speed; drains 6 mana a second (needs 6 to start); each level adds 1% more damage (9% at level 10)."
+    },
+    {
+      "id": "barrow_hands",
+      "name": "Grave Grasp",
+      "style": "Minion",
+      "slot": "The main slot or a ring slot",
+      "stone": 6,
+      "weapon": "any weapon",
+      "tags": ["Spell", "Area", "Duration", "Physical"],
+      "first": "Dead hands break out of a 2.5 m circle up to 12 m away and strike 3 times, 250% of your weapon's base as physical damage in all, slowing enemies 30% (bosses 15%). What raises your minions' damage raises theirs.",
+      "top": "Dead hands break out of a 2.5 m circle up to 12 m away and strike 3 times, 250% of your weapon's base as physical damage in all, slowing enemies 30% (bosses 15%). What raises your minions' damage raises theirs.",
+      "terms": "Any weapon: a staff or wand gives its full base, other weapons 50%; faster with cast speed; costs 12 mana; each level adds 1% more damage (5% at level 6)."
+    },
+    {
+      "id": "feed_the_dead",
+      "name": "Soul Siphon",
+      "style": "Minion",
+      "slot": "The main slot or a ring slot",
+      "stone": 14,
+      "weapon": "any weapon",
+      "tags": ["Spell", "Channel", "Void"],
+      "first": "Channelled: a thread drains one enemy 3 times a second for 22% of your weapon's base as void damage. Your minions heal 2% of their life a second and deal up to 30% more damage after 3 s. It snaps past 12 m. Goes beside Raise Dead and the other dead: without minions it does little.",
+      "top": "Channelled: a thread drains one enemy 3 times a second for 22% of your weapon's base as void damage. Your minions heal 2% of their life a second and deal up to 30% more damage after 3 s. It snaps past 12 m. Goes beside Raise Dead and the other dead: without minions it does little.",
+      "terms": "Any weapon: a staff or wand gives its full base, other weapons 50%; faster with cast speed; drains 6 mana a second (needs 6 to start); each level adds 1% more damage (13% at level 14)."
+    },
+    {
+      "id": "thread_the_needle",
+      "name": "Blade Rush",
+      "style": "Blades",
+      "slot": "The main slot or a ring slot",
+      "stone": 8,
+      "weapon": "a dagger",
+      "tags": ["Attack", "Melee"],
+      "first": "You dart up to 5 m through the enemies ahead and cut each one for 245% of weapon damage; +1 Edge.",
+      "top": "You dart up to 5 m through the enemies ahead and cut each one for 245% of weapon damage; +1 Edge.",
+      "terms": "Needs a dagger, faster with attack speed; costs 5 mana; each level adds 1% more damage (7% at level 8)."
+    },
+    {
+      "id": "crows_feet",
+      "name": "Caltrops",
+      "style": "Blades",
+      "slot": "A ring slot",
+      "stone": 12,
+      "weapon": "a dagger",
+      "tags": ["Attack", "Area", "Duration", "Trap"],
+      "first": "Scatters 6 iron spikes for 6 s. Who steps on one takes 140% of weapon damage, with a 100% chance to cause Bleeding, is slowed 30% (bosses 15%) and gives you an Edge. Goes beside your main dagger skill: it waits for enemies to come. Cast by a support the spikes fall under your target.",
+      "top": "Scatters 6 iron spikes for 6 s. Who steps on one takes 140% of weapon damage, with a 100% chance to cause Bleeding, is slowed 30% (bosses 15%) and gives you an Edge. Goes beside your main dagger skill: it waits for enemies to come. Cast by a support the spikes fall under your target.",
+      "terms": "Needs a dagger, faster with attack speed; costs 6 mana; 2.5 s cooldown; each level adds 1% more damage (11% at level 12)."
+    },
+    {
+      "id": "pitchfork",
+      "name": "Skewer",
+      "style": "Spear",
+      "slot": "The main slot or a ring slot",
+      "stone": 8,
+      "weapon": "a spear, javelin or polearm",
+      "tags": ["Attack", "Melee", "Area"],
+      "first": "Runs one enemy through, 3 m long, for 183% of weapon damage. The next thrust hurls it into the others: everyone within 3 m of it takes 75% of that.",
+      "top": "Runs one enemy through, 3 m long, for 183% of weapon damage. The next thrust hurls it into the others: everyone within 3 m of it takes 75% of that.",
+      "terms": "Needs a spear, javelin or polearm, faster with attack speed; costs 4 mana; each level adds 7% more damage up to level 20, none past it (49% at level 8)."
     }
   ]
 }

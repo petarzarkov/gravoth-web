@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "levelsPerTier": 10,
   "supports": [
     {
@@ -42,12 +42,22 @@
         "plague_javelin",
         "disengage",
         "skyfall",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
       "id": "concentrated_effect",
-      "name": "Concentrated Effect",
+      "name": "Narrow Grave",
       "stone": 3,
       "category": "Area",
       "fits": "skills with an area that can shrink",
@@ -81,12 +91,22 @@
         "flicker_cuts",
         "plague_javelin",
         "disengage",
-        "skyfall"
+        "skyfall",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
       "id": "brutality",
-      "name": "Brutality",
+      "name": "Bare Iron",
       "stone": 3,
       "category": "Damage",
       "fits": "damaging skills",
@@ -132,12 +152,24 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
       "id": "elemental_focus",
-      "name": "Elemental Focus",
+      "name": "Raw Elements",
       "stone": 3,
       "category": "Damage",
       "fits": "damaging skills",
@@ -183,7 +215,19 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -226,7 +270,16 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -258,12 +311,17 @@
         "summon_wraith",
         "bone_golem",
         "corpse_burst",
-        "call_the_valkyrie"
+        "call_the_valkyrie",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead"
       ]
     },
     {
       "id": "pierce",
-      "name": "Pierce",
+      "name": "Clean Through",
       "stone": 1,
       "category": "Pierce",
       "fits": "skills whose projectiles fly, not fall",
@@ -290,7 +348,9 @@
         "storm_javelin",
         "plague_javelin",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "splinter_shaft",
+        "full_draw"
       ]
     },
     {
@@ -322,12 +382,14 @@
         "storm_javelin",
         "plague_javelin",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "splinter_shaft",
+        "full_draw"
       ]
     },
     {
       "id": "barrage",
-      "name": "Barrage",
+      "name": "One by One",
       "stone": 6,
       "category": "Projectiles",
       "fits": "projectile attacks",
@@ -353,12 +415,14 @@
         "plague_javelin",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "splinter_shaft",
+        "full_draw"
       ]
     },
     {
       "id": "far_shot",
-      "name": "Far Shot",
+      "name": "From Afar",
       "stone": 6,
       "category": "Range",
       "fits": "skills whose projectiles fly, not fall",
@@ -385,7 +449,9 @@
         "storm_javelin",
         "plague_javelin",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "splinter_shaft",
+        "full_draw"
       ]
     },
     {
@@ -428,7 +494,16 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -479,7 +554,19 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -530,7 +617,19 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -581,7 +680,19 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "barrow_hands",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -643,7 +754,21 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -694,12 +819,26 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
       "id": "bloodthirst",
-      "name": "Bloodthirst",
+      "name": "Leech's Share",
       "stone": 6,
       "category": "Sustain",
       "fits": "damaging skills",
@@ -745,7 +884,21 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -768,11 +921,11 @@
     },
     {
       "id": "spell_echo",
-      "name": "Spell Echo",
+      "name": "Second Telling",
       "stone": 9,
       "category": "Echo",
       "fits": "damaging spells",
-      "needs": "needs a damaging spell (not a minion skill)",
+      "needs": "needs a damaging spell (not a minion or a channelled skill)",
       "firstTier": 1,
       "tiers": [
         "Repeats once at 40% less damage; 30% more mana cost.",
@@ -790,12 +943,14 @@
         "void_bolt",
         "withering_pool",
         "unravel",
-        "corpse_burst"
+        "corpse_burst",
+        "called_due",
+        "barrow_hands"
       ]
     },
     {
       "id": "ruthless",
-      "name": "Ruthless",
+      "name": "Third Blow",
       "stone": 9,
       "category": "Rhythm",
       "fits": "melee skills",
@@ -822,7 +977,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -856,7 +1016,9 @@
         "bulwark_shout",
         "shadowstep",
         "disengage",
-        "call_the_valkyrie"
+        "call_the_valkyrie",
+        "pitch_pot",
+        "crows_feet"
       ]
     },
     {
@@ -964,7 +1126,21 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -1018,7 +1194,21 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -1037,11 +1227,18 @@
         "70% increased skill duration; 10% less damage.",
         "76% increased skill duration; 10% less damage."
       ],
-      "skills": ["withering_pool", "plague_javelin", "call_the_valkyrie"]
+      "skills": [
+        "withering_pool",
+        "plague_javelin",
+        "call_the_valkyrie",
+        "pitch_pot",
+        "barrow_hands",
+        "crows_feet"
+      ]
     },
     {
       "id": "enfeeble",
-      "name": "Enfeeble",
+      "name": "Failing Strength",
       "stone": 4,
       "category": "Curse",
       "fits": "curses",
@@ -1077,7 +1274,7 @@
     },
     {
       "id": "despair",
-      "name": "Despair",
+      "name": "Lost Hope",
       "stone": 6,
       "category": "Curse",
       "fits": "curses",
@@ -1095,7 +1292,7 @@
     },
     {
       "id": "contagion",
-      "name": "Contagion",
+      "name": "Passed On",
       "stone": 9,
       "category": "Spread",
       "fits": "damaging skills",
@@ -1144,7 +1341,21 @@
         "skyfall",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -1826,24 +2037,58 @@
       "name": "Unbidden Rite",
       "stone": 8,
       "category": "Trigger",
-      "fits": "spells with a cooldown",
-      "needs": "needs a spell with a cooldown (not movement)",
+      "fits": "skills",
+      "needs": "needs a skill that can cast itself (a war cry takes Unbidden Cry)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 10% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 9% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 8% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 7% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 6% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 5% less damage.",
-        "Casts itself as time in a fight fills its charge (about two thirds as often as on its cooldown) when an enemy is within 8 m; 4% less damage."
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 10% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 9% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 8% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 7% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 6% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 5% less damage; its casts cost no mana while three quarters of your mana is held back.",
+        "Casts itself as time in a fight fills its charge (about two thirds as often as it could) when an enemy is within 8 m; 4% less damage; its casts cost no mana while three quarters of your mana is held back."
       ],
       "skills": [
+        "cleave",
+        "ground_slam",
+        "rend",
+        "quick_shot",
+        "scatter_shot",
+        "rain_of_arrows",
+        "ember_bolt",
+        "frost_nova",
+        "storm_call",
         "warding_sigil",
+        "void_bolt",
+        "withering_pool",
+        "hollow_mark",
         "unravel",
+        "raise_dead",
         "summon_wraith",
         "bone_golem",
-        "call_the_valkyrie"
+        "corpse_burst",
+        "puncture",
+        "flicker_cuts",
+        "eviscerate",
+        "cutpurses_toss",
+        "fan_of_knives",
+        "jab",
+        "javelin_toss",
+        "storm_javelin",
+        "plague_javelin",
+        "charged_thrust",
+        "call_the_valkyrie",
+        "thunderstroke",
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -1924,7 +2169,7 @@
       "stone": 10,
       "category": "Echo",
       "fits": "damaging melee skills",
-      "needs": "needs a melee strike (not a channel or a movement skill)",
+      "needs": "needs a melee strike (not a channelled or a movement skill)",
       "firstTier": 1,
       "tiers": [
         "Each strike lands again 0.25 s later at 50% less damage; 10% less attack speed; 20% more mana cost.",
@@ -1944,7 +2189,11 @@
         "eviscerate",
         "jab",
         "charged_thrust",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -1976,7 +2225,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2008,7 +2262,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2040,7 +2299,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2072,7 +2336,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2104,7 +2373,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2137,7 +2411,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2169,7 +2448,12 @@
         "jab",
         "charged_thrust",
         "disengage",
-        "thunderstroke"
+        "thunderstroke",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "thread_the_needle",
+        "pitchfork"
       ]
     },
     {
@@ -2346,7 +2630,21 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2397,7 +2695,21 @@
         "disengage",
         "skyfall",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "let_them_come",
+        "splinter_shaft",
+        "pitch_pot",
+        "full_draw",
+        "ash_wind",
+        "called_due",
+        "long_look",
+        "barrow_hands",
+        "feed_the_dead",
+        "thread_the_needle",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2723,13 +3035,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when your critical strikes fill its charge; 20% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 18% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 16% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 14% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 12% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 10% less damage when it does.",
-        "Casts itself when your critical strikes fill its charge; 8% less damage when it does."
+        "Casts itself when your critical strikes fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your critical strikes fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -2766,7 +3078,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2778,13 +3098,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when the burns you cause fill its charge; 20% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 18% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 16% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 14% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 12% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 10% less damage when it does.",
-        "Casts itself when the burns you cause fill its charge; 8% less damage when it does."
+        "Casts itself when the burns you cause fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the burns you cause fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -2821,7 +3141,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2833,13 +3161,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when your freezes and chills fill its charge; 20% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 18% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 16% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 14% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 12% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 10% less damage when it does.",
-        "Casts itself when your freezes and chills fill its charge; 8% less damage when it does."
+        "Casts itself when your freezes and chills fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your freezes and chills fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -2876,7 +3204,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2888,13 +3224,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when the shocks you cause fill its charge; 20% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 18% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 16% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 14% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 12% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 10% less damage when it does.",
-        "Casts itself when the shocks you cause fill its charge; 8% less damage when it does."
+        "Casts itself when the shocks you cause fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the shocks you cause fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -2931,7 +3267,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2943,13 +3287,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when the bleeds you cause fill its charge; 20% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 18% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 16% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 14% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 12% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 10% less damage when it does.",
-        "Casts itself when the bleeds you cause fill its charge; 8% less damage when it does."
+        "Casts itself when the bleeds you cause fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the bleeds you cause fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -2986,7 +3330,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -2998,12 +3350,12 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 2,
       "tiers": [
-        "Casts itself when your poisons fill its charge; 18% less damage when it does.",
-        "Casts itself when your poisons fill its charge; 16% less damage when it does.",
-        "Casts itself when your poisons fill its charge; 14% less damage when it does.",
-        "Casts itself when your poisons fill its charge; 12% less damage when it does.",
-        "Casts itself when your poisons fill its charge; 10% less damage when it does.",
-        "Casts itself when your poisons fill its charge; 8% less damage when it does."
+        "Casts itself when your poisons fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your poisons fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your poisons fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your poisons fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your poisons fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your poisons fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3040,7 +3392,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3052,13 +3412,13 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 1,
       "tiers": [
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 20% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 18% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 16% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 14% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 12% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 10% less damage when it does.",
-        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 8% less damage when it does."
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 20% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your kills (a boss: every 5% of his life) fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3095,7 +3455,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3107,12 +3475,12 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 2,
       "tiers": [
-        "Casts itself when your stuns fill its charge; 18% less damage when it does.",
-        "Casts itself when your stuns fill its charge; 16% less damage when it does.",
-        "Casts itself when your stuns fill its charge; 14% less damage when it does.",
-        "Casts itself when your stuns fill its charge; 12% less damage when it does.",
-        "Casts itself when your stuns fill its charge; 10% less damage when it does.",
-        "Casts itself when your stuns fill its charge; 8% less damage when it does."
+        "Casts itself when your stuns fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your stuns fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your stuns fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your stuns fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your stuns fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your stuns fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3149,7 +3517,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3161,12 +3537,12 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 2,
       "tiers": [
-        "Casts itself when your blocks fill its charge; 18% less damage when it does.",
-        "Casts itself when your blocks fill its charge; 16% less damage when it does.",
-        "Casts itself when your blocks fill its charge; 14% less damage when it does.",
-        "Casts itself when your blocks fill its charge; 12% less damage when it does.",
-        "Casts itself when your blocks fill its charge; 10% less damage when it does.",
-        "Casts itself when your blocks fill its charge; 8% less damage when it does."
+        "Casts itself when your blocks fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your blocks fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your blocks fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your blocks fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your blocks fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when your blocks fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3203,7 +3579,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3215,11 +3599,11 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 3,
       "tiers": [
-        "Casts itself when the metres your movement skill takes you fill its charge; 16% less damage when it does.",
-        "Casts itself when the metres your movement skill takes you fill its charge; 14% less damage when it does.",
-        "Casts itself when the metres your movement skill takes you fill its charge; 12% less damage when it does.",
-        "Casts itself when the metres your movement skill takes you fill its charge; 10% less damage when it does.",
-        "Casts itself when the metres your movement skill takes you fill its charge; 8% less damage when it does."
+        "Casts itself when the metres your movement skill takes you fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the metres your movement skill takes you fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the metres your movement skill takes you fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the metres your movement skill takes you fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the metres your movement skill takes you fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3256,7 +3640,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3268,12 +3660,12 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 2,
       "tiers": [
-        "Casts itself when the life you lose to enemies fills its charge; 18% less damage when it does.",
-        "Casts itself when the life you lose to enemies fills its charge; 16% less damage when it does.",
-        "Casts itself when the life you lose to enemies fills its charge; 14% less damage when it does.",
-        "Casts itself when the life you lose to enemies fills its charge; 12% less damage when it does.",
-        "Casts itself when the life you lose to enemies fills its charge; 10% less damage when it does.",
-        "Casts itself when the life you lose to enemies fills its charge; 8% less damage when it does."
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the life and energy shield you lose to enemies fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3310,7 +3702,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3322,11 +3722,11 @@
       "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
       "firstTier": 3,
       "tiers": [
-        "Casts itself when you fall under 35% of your life, once in 10 s; 16% less damage when it does.",
-        "Casts itself when you fall under 35% of your life, once in 10 s; 14% less damage when it does.",
-        "Casts itself when you fall under 35% of your life, once in 10 s; 12% less damage when it does.",
-        "Casts itself when you fall under 35% of your life, once in 10 s; 10% less damage when it does.",
-        "Casts itself when you fall under 35% of your life, once in 10 s; 8% less damage when it does."
+        "Casts itself when you fall under 35% of your life, once in 10 s; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when you fall under 35% of your life, once in 10 s; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when you fall under 35% of your life, once in 10 s; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when you fall under 35% of your life, once in 10 s; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when you fall under 35% of your life, once in 10 s; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3363,7 +3763,15 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3375,11 +3783,11 @@
       "needs": "needs a skill that can cast itself and raises no minions",
       "firstTier": 3,
       "tiers": [
-        "Casts itself when the deaths of your raised minions fill its charge; 16% less damage when it does.",
-        "Casts itself when the deaths of your raised minions fill its charge; 14% less damage when it does.",
-        "Casts itself when the deaths of your raised minions fill its charge; 12% less damage when it does.",
-        "Casts itself when the deaths of your raised minions fill its charge; 10% less damage when it does.",
-        "Casts itself when the deaths of your raised minions fill its charge; 8% less damage when it does."
+        "Casts itself when the deaths of your raised minions fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the deaths of your raised minions fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the deaths of your raised minions fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the deaths of your raised minions fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the deaths of your raised minions fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3412,7 +3820,15 @@
         "plague_javelin",
         "charged_thrust",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     },
     {
@@ -3424,12 +3840,12 @@
       "needs": "needs a skill that can cast itself (not a war cry)",
       "firstTier": 2,
       "tiers": [
-        "Casts itself when the war cries you shout yourself fill its charge; 18% less damage when it does.",
-        "Casts itself when the war cries you shout yourself fill its charge; 16% less damage when it does.",
-        "Casts itself when the war cries you shout yourself fill its charge; 14% less damage when it does.",
-        "Casts itself when the war cries you shout yourself fill its charge; 12% less damage when it does.",
-        "Casts itself when the war cries you shout yourself fill its charge; 10% less damage when it does.",
-        "Casts itself when the war cries you shout yourself fill its charge; 8% less damage when it does."
+        "Casts itself when the war cries you shout yourself fill its charge; 18% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the war cries you shout yourself fill its charge; 16% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the war cries you shout yourself fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the war cries you shout yourself fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the war cries you shout yourself fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the war cries you shout yourself fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
       ],
       "skills": [
         "cleave",
@@ -3462,7 +3878,191 @@
         "charged_thrust",
         "call_the_valkyrie",
         "thunderstroke",
-        "forked_lance"
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
+      ]
+    },
+    {
+      "id": "cast_on_curse",
+      "name": "Cast on Curse",
+      "stone": 34,
+      "category": "Trigger",
+      "fits": "skills",
+      "needs": "needs a skill that can cast itself (not a curse)",
+      "firstTier": 4,
+      "tiers": [
+        "Casts itself when the enemies you curse, and the cursed that die, fill its charge; 14% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the enemies you curse, and the cursed that die, fill its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the enemies you curse, and the cursed that die, fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the enemies you curse, and the cursed that die, fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
+      ],
+      "skills": [
+        "cleave",
+        "war_cry",
+        "ground_slam",
+        "rend",
+        "rallying_cry",
+        "quick_shot",
+        "scatter_shot",
+        "rain_of_arrows",
+        "ember_bolt",
+        "frost_nova",
+        "storm_call",
+        "warding_sigil",
+        "void_bolt",
+        "withering_pool",
+        "unravel",
+        "raise_dead",
+        "summon_wraith",
+        "bone_golem",
+        "corpse_burst",
+        "hunters_call",
+        "bulwark_shout",
+        "puncture",
+        "flicker_cuts",
+        "eviscerate",
+        "cutpurses_toss",
+        "fan_of_knives",
+        "jab",
+        "javelin_toss",
+        "storm_javelin",
+        "plague_javelin",
+        "charged_thrust",
+        "call_the_valkyrie",
+        "thunderstroke",
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
+      ]
+    },
+    {
+      "id": "cast_while_channelling",
+      "name": "Cast while Channelling",
+      "stone": 43,
+      "category": "Trigger",
+      "fits": "skills",
+      "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
+      "firstTier": 5,
+      "tiers": [
+        "Casts itself when the time you channel with an enemy near fills its charge; 12% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the time you channel with an enemy near fills its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the time you channel with an enemy near fills its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
+      ],
+      "skills": [
+        "cleave",
+        "war_cry",
+        "ground_slam",
+        "rend",
+        "rallying_cry",
+        "quick_shot",
+        "scatter_shot",
+        "rain_of_arrows",
+        "ember_bolt",
+        "frost_nova",
+        "storm_call",
+        "warding_sigil",
+        "void_bolt",
+        "withering_pool",
+        "hollow_mark",
+        "unravel",
+        "raise_dead",
+        "summon_wraith",
+        "bone_golem",
+        "corpse_burst",
+        "hunters_call",
+        "bulwark_shout",
+        "puncture",
+        "flicker_cuts",
+        "eviscerate",
+        "cutpurses_toss",
+        "fan_of_knives",
+        "jab",
+        "javelin_toss",
+        "storm_javelin",
+        "plague_javelin",
+        "charged_thrust",
+        "call_the_valkyrie",
+        "thunderstroke",
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
+      ]
+    },
+    {
+      "id": "cast_on_evade",
+      "name": "Cast on Evade",
+      "stone": 52,
+      "category": "Trigger",
+      "fits": "skills",
+      "needs": "needs a skill that can cast itself (not a movement skill, an aura, a potion or a channel)",
+      "firstTier": 6,
+      "tiers": [
+        "Casts itself when the attacks that miss you fill its charge; 10% less damage when it does. Two of these at most for your hero, one of each kind.",
+        "Casts itself when the attacks that miss you fill its charge; 8% less damage when it does. Two of these at most for your hero, one of each kind."
+      ],
+      "skills": [
+        "cleave",
+        "war_cry",
+        "ground_slam",
+        "rend",
+        "rallying_cry",
+        "quick_shot",
+        "scatter_shot",
+        "rain_of_arrows",
+        "ember_bolt",
+        "frost_nova",
+        "storm_call",
+        "warding_sigil",
+        "void_bolt",
+        "withering_pool",
+        "hollow_mark",
+        "unravel",
+        "raise_dead",
+        "summon_wraith",
+        "bone_golem",
+        "corpse_burst",
+        "hunters_call",
+        "bulwark_shout",
+        "puncture",
+        "flicker_cuts",
+        "eviscerate",
+        "cutpurses_toss",
+        "fan_of_knives",
+        "jab",
+        "javelin_toss",
+        "storm_javelin",
+        "plague_javelin",
+        "charged_thrust",
+        "call_the_valkyrie",
+        "thunderstroke",
+        "forked_lance",
+        "swathe",
+        "passing_bell",
+        "splinter_shaft",
+        "pitch_pot",
+        "called_due",
+        "barrow_hands",
+        "crows_feet",
+        "pitchfork"
       ]
     }
   ]
