@@ -473,7 +473,14 @@ box; it reads `/database/search.json` when the box is first used and forgives
 typing errors (`site/search.ts`). An address is made of the game's id
 (`/database/supports/cast-on-critical`), which never changes, not of the name.
 The lists (`src/content/database/*.json`) come from a released version of the
-game, in the words of its own cards: `scripts/database.sh`.
+game, in the words of its own cards, and the icons
+(`public/img/database/<skills|supports>/<id>-<64|128>.webp`) are the game's:
+`scripts/database.sh` makes both. An icon beside its name has an empty `alt`, so
+a screen reader does not read the name twice; on the entry's page it has one.
+
+The bar has room on a phone for Boards and the account. Everything else is in
+its menu (`Menu` in `components/layout.tsx`), a browser popover, so it also
+opens on the database's pages, which have no React.
 
 The pages only a script can draw are `SITE_SCRIPT_PAGES`
 (`packages/contracts/src/site.ts`): personal ones, one hero's build, one

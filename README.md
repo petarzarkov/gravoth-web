@@ -87,8 +87,8 @@ offline heroes, the checker down; `e2e/presence.e2e.ts`: friends' online status
 in the list and the conversations, its switch, Redis stopped; `e2e/redis.e2e.ts`:
 Redis restarted under the running app, the rate limit and the cache back without
 a restart) and the website in headless Chrome
-(`e2e/ui.e2e.ts`, the player page, the friends page's suggestions and the chat
-moderation page too). No OAuth client is needed: Google and Discord are simply
+(`e2e/site.e2e.ts`: the game database and a phone's menu; `e2e/ui.e2e.ts`: the
+player page, the friends page's suggestions and the chat moderation page too). No OAuth client is needed: Google and Discord are simply
 not offered. It needs Docker, Chrome and port 3000 free.
 
 ## Deploying

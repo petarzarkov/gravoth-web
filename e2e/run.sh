@@ -17,8 +17,8 @@
 #    after a lost answer, two phones' offline heroes, the boards it feeds, the checker down), e2e/presence.e2e.ts (friends'
 #    online status in the friends list and conversations, the switch that hides it, Redis stopped), e2e/redis.e2e.ts (Redis
 #    stopped and started under the running app: the rate limit still applies while it is down and counts in Redis again
-#    once it is back, the cache writes there again, no app restart) and e2e/ui.e2e.ts (the website in headless Chrome,
-#    built for Cloudflare Pages and served by e2e/pages.ts on :3001, calling the API on :3000 across origins, as
+#    once it is back, the cache writes there again, no app restart), and e2e/site.e2e.ts (the game database, its search
+#    and icons, a phone's menu) and e2e/ui.e2e.ts (everything else), the website in headless Chrome (built for Cloudflare Pages and served by e2e/pages.ts on :3001, calling the API on :3000 across origins, as
 #    gravoth.petarzarkov.com calls gravoth-api in production; the chat moderation page among it).
 # 4. Takes it all down again, volumes included, unless KEEP=1.
 #
@@ -105,6 +105,7 @@ if command -v "${CHROME:-google-chrome}" >/dev/null; then
   (cd apps/web && GRAVOTH_API_BASE=http://localhost:3000 GRAVOTH_WEB_OUT="$TMP/pages" bun run build >/dev/null)
   bun e2e/pages.ts "$TMP/pages" 3001 & PAGES=$!
   sleep 1
+  bun e2e/site.e2e.ts || status=1
   bun e2e/ui.e2e.ts || status=1
   kill "$PAGES" 2>/dev/null || true
 else

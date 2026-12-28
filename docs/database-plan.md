@@ -30,8 +30,9 @@ For each: a list in `scripts/database/Program.cs`, its pages in
 - Lists marked `Known` hold content that may not be live yet; `Available`,
   `Live` and `All` can differ. Check each list's comment before exporting it.
 - Export a released version, never a branch.
-- Only items have pictures here today (`public/img/items`,
-  `src/item-icons.json`); the skills have none.
+- Pictures: `scripts/database/icons.py` cuts the game's icons for skills and
+  supports; talents, rites, gems and jewels have theirs in the same folder of
+  the game (`Art/UI/Icons`), items here already (`public/img/items`).
 
 ### Rules
 
@@ -44,8 +45,6 @@ For each: a list in `scripts/database/Program.cs`, its pages in
 - Whether small talent nodes get a page each, or only notables and keystones.
 - How much to say about monsters and quests without spoiling them.
 - What stands in for a picture where there is none.
-- Where the database goes in the menu on a phone. The header has no room for a
-  third link at 360 px, so it is in the footer and on the start page.
 
 ## The look
 
