@@ -91,20 +91,3 @@ gold, never dark text on gold.
 Pictures so far, on the development machine only: the site before this work in
 `~/ai/m5-scratch/web170_look/before`, and as it is now in
 `~/ai/m5-scratch/web170_look/after`.
-
-## The end-to-end run is behind the game
-
-`bun run e2e` cannot pass today, with or without the work on the public pages:
-
-- `e2e/savegen/Program.cs` sets `PitBestCleared` and `PitUnlockedFloor`, which
-  the game removed after v0.14.9, so it stops at the first step with a current
-  checkout of the game. With `GAME_REPO` holding v0.14.9 it runs.
-- It then expects a realm to fill the `pit_floor` board. That board is frozen
-  (decision 313), so its checks fail and the browser run stops at the board's
-  first row, before the build, player, moderation and deletion pages.
-- The moderation checks can fail with "no player is named Mod...": the name
-  with that run's suffix was not saved. The cause is not known.
-
-Compared on 2026-12-28 with v0.14.9's rules, the commit before the public pages
-and the one after fail the same checks. The fix is to move the saves and checks
-to the Ruin boards.
