@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.17.0',
+  version: '0.18.0',
   points: [
-    'Thirty talents come in two versions, and ten main skills grow in one of two ways, three times.',
-    'Fourteen new skills, five of them channelled, and uniques that are worn for their power.',
-    'Monsters stand together as teams with a plan. Heavy blows stagger you, and you can freeze or break a boss.',
-    'A big atlas tree, encounters on the maps, four guardians and two new last bosses.',
-    'Every act ends with a choice of three gifts and holds an optional fight for a talent point.',
-    'Wells in the towns, search in the stash and the talents, and a dummy that measures your damage.',
+    'Monsters are harder from level 6 on, and a champion is a real fight.',
+    'Monsters prowl round you, go down on a knee when they are stunned, and strong ones fall slowly.',
+    'Real cuts from the right and the left, and weapons that lie in the hand.',
+    'You hear what you hit and what you hit it with. The four shouts are new, for heroes and heroines.',
+    'New menus in ember and plum. Every point of the atlas says plainly what it does.',
+    'New bodies for Brann and Morak, and better ground and stone in Act 5.',
   ],
 } as const;
 
