@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.18.0',
+  version: '0.18.1',
   points: [
-    'Monsters are harder from level 6 on, and a champion is a real fight.',
-    'Monsters prowl round you, go down on a knee when they are stunned, and strong ones fall slowly.',
-    'Real cuts from the right and the left, and weapons that lie in the hand.',
-    'You hear what you hit and what you hit it with. The four shouts are new, for heroes and heroines.',
-    'New menus in ember and plum. Every point of the atlas says plainly what it does.',
-    'New bodies for Brann and Morak, and better ground and stone in Act 5.',
+    'Heroes and monsters run straight, with their knees over their feet, and a shield stays upright on the arm.',
+    'Packs are more dangerous from level 6: they run in, strike sooner and shake off a stun.',
+    'Hounds, wolves, rats, crabs and other beasts face the way they run, and their skin no longer tears.',
+    "Lucan and the Keeper last longer. In Lucan's hall people of ice turn after him, and his water moves.",
+    'Walls and floors have their full relief again in the towns, the crypts and the dens.',
+    'Two champions of one pack can no longer keep each other immortal.',
   ],
 } as const;
 
