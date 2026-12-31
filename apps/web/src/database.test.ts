@@ -87,7 +87,7 @@ describe('the lists', () => {
 
 describe('the search', () => {
   test('a name comes first, whole or half typed, any case and mark', () => {
-    expect(found('Pierce')[0]).toBe('Pierce');
+    expect(found('Clean Through')[0]).toBe('Clean Through');
     expect(found('leap')[0]).toBe('Leap Slam');
     expect(found("hunter's call")[0]).toBe("Hunter's Call");
     expect(found('HUNTERS')[0]).toBe("Hunter's Call");
@@ -97,7 +97,7 @@ describe('the search', () => {
   test('forgives typing errors, more in a longer word and none in a short one', () => {
     expect(found('whirlwnid')[0]).toBe('Whirlwind');
     expect(found('withring pool')[0]).toBe('Withering Pool');
-    expect(found('concetrated')).toContain('Concentrated Effect');
+    expect(found('elemntal rupture')[0]).toBe('Elemental Rupture');
     expect(found('valkirye')[0]).toBe('Call the Valkyrie');
     expect(typos('abc', 'abd')).toBe(1);
     expect(found('zz')).toEqual([]);

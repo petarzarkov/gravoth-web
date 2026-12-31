@@ -1,3 +1,4 @@
+import addresses from '../content/database/addresses.json' with { type: 'json' };
 import skillList from '../content/database/skills.json' with { type: 'json' };
 import supportList from '../content/database/supports.json' with { type: 'json' };
 import { HOME_CRUMB, type SitePage } from './pages.js';
@@ -47,8 +48,11 @@ export const LEVELS_PER_TIER = supportList.levelsPerTier;
 /** The version of the game the lists are from. */
 export const DATABASE_VERSION = skillList.version;
 
+/** Skills whose id keeps a name no player ever saw: they were renamed before their first release. icons.py reads it too. */
+const FIRST_NAMES: Readonly<Record<string, string>> = addresses;
+
 /** The game's id never changes, a name may: so an address is made of the id. */
-const slug = (id: string): string => id.replaceAll('_', '-');
+const slug = (id: string): string => FIRST_NAMES[id] ?? id.replaceAll('_', '-');
 export const skillPath = (skill: Skill): string =>
   `/database/skills/${slug(skill.id)}`;
 export const supportPath = (support: Support): string =>

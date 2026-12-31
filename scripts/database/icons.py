@@ -39,6 +39,7 @@ def picture(icons: Path, kind: str, entry: dict) -> Image.Image:
 
 def main() -> None:
     icons, lists, out = (Path(arg) for arg in sys.argv[1:4])
+    addresses = json.loads((lists / "addresses.json").read_text(encoding="utf-8"))
     for kind in ("skills", "supports"):
         folder = out / kind
         shutil.rmtree(folder, ignore_errors=True)
@@ -47,7 +48,7 @@ def main() -> None:
             image = picture(icons, kind, entry)
             for size in SIZES:
                 small = image if image.size == (size, size) else image.resize((size, size), Image.Resampling.LANCZOS)
-                small.save(folder / f"{entry['id'].replace('_', '-')}-{size}.webp", "WEBP", quality=82, method=6)
+                small.save(folder / f"{addresses.get(entry['id'], entry['id'].replace('_', '-'))}-{size}.webp", "WEBP", quality=82, method=6)
 
 
 main()

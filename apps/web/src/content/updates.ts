@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.16.0',
+  version: '0.18.1',
   points: [
-    "The dragon under the temple fights you himself: Act V's new last battle.",
-    'The first levels are slower. Monsters hit harder and last longer, and boss fights are longer with far fewer pauses.',
-    'Levels give life, damage and mana by themselves.',
-    'Fourteen new supports let a skill cast itself, such as on a critical hit or on a block.',
-    'Twice as many things to break, from a distance too.',
-    'Clearer quests and maps, a longer opening film and an ending film.',
+    'Heroes and monsters run straight, with their knees over their feet, and a shield stays upright on the arm.',
+    'Packs are more dangerous from level 6: they run in, strike sooner and shake off a stun.',
+    'Hounds, wolves, rats, crabs and other beasts face the way they run, and their skin no longer tears.',
+    "Lucan and the Keeper last longer. In Lucan's hall people of ice turn after him, and his water moves.",
+    'Walls and floors have their full relief again in the towns, the crypts and the dens.',
+    'Two champions of one pack can no longer keep each other immortal.',
   ],
 } as const;
 
