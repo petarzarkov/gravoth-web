@@ -1,0 +1,1 @@
+ALTER TABLE "heroes" ADD COLUMN "unranked" boolean DEFAULT false NOT NULL;

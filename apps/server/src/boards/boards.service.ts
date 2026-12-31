@@ -368,9 +368,11 @@ export class Boards {
           outcome.row.verdict === 'flagged' && outcome.row.score === body.score,
       });
     }
-    // With BOARDS_ONLINE_ONLY an offline hero's entry is on no board (decision 227), so it has no rank; nor has a flagged one.
+    // With BOARDS_ONLINE_ONLY an offline hero's entry is on no board (decision 227), so it has no rank; nor has a flagged
+    // one, nor an unranked hero's.
     const rank =
       row.verdict === 'flagged' ||
+      owner.unranked ||
       (!owner.online && this.config.get('boards').onlineOnly)
         ? null
         : (await this.countBefore(

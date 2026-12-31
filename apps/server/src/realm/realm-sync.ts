@@ -41,7 +41,8 @@ const e = leaderboardEntry;
  * - a new build when its snapshot changed (Core's BuildSnapshotJson from `/saves/snapshot`, with the checker's own
  *   numbers and build card, at the hero's next revision);
  * - its board records from the realm (the save's witnessed bests: ranked, plausible, a witness the checker does not
- *   refuse), each written as a verified entry with that build when it beats the hero's entry there.
+ *   refuse), each written as a verified entry with that build when it beats the hero's entry there. None for a hero
+ *   marked `unranked` by hand in the database; this read never writes that mark, so an upload cannot take it off.
  *
  * Online heroes no longer in the realm are retired (their builds and records stay). A realm that does not read flags
  * every online hero of the account; a checker that is down or older than the game leaves the realm unchecked until
@@ -190,7 +191,7 @@ export class RealmSync {
         checked,
         stored.gameVersion ?? '0.0.0',
       );
-      if (build !== undefined && !row.flagged)
+      if (build !== undefined && !row.flagged && !row.unranked)
         await this.records(row, build, checked, boards, now);
     }
     await this.db

@@ -42,7 +42,8 @@ const { card: _card, ...buildColumns } = getTableColumns(heroBuild);
 /**
  * Player pages (decision 226): all of a player's heroes, the way the boards show one (its newest build, extras and
  * all) with the records it holds and its rank on each. Anyone may look, a guest's heroes included; a hidden profile
- * (`publicProfile` false) shows its page to friends and the player only, and to anyone else it is no player at all.
+ * (`publicProfile` false) shows its page to friends and the player only, and to anyone else it is no player at all. A
+ * hero marked `unranked` is on the player's own view only, friends included in everyone else.
  */
 export class PlayerPages {
   constructor(
@@ -66,7 +67,13 @@ export class PlayerPages {
     const heroes = await this.db
       .select()
       .from(hero)
-      .where(and(eq(hero.userId, userId), isNull(hero.retiredAt)));
+      .where(
+        and(
+          eq(hero.userId, userId),
+          isNull(hero.retiredAt),
+          caller === userId ? undefined : eq(hero.unranked, false),
+        ),
+      );
     const ids = heroes.map((row) => row.id);
     const builds = new Map(
       (ids.length === 0

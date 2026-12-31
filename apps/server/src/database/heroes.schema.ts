@@ -38,6 +38,11 @@ export { HERO_CLASSES, type HeroClass };
  * (`realm_character_id`, once per player); only online heroes stand on the boards, and a `flagged` one (the checker
  * found it implausible, `flag_note` says why) never does.
  *
+ * `unranked`: a hero kept off every public page (a ready-made test hero beside earned ones, say): no board takes or
+ * shows an entry of his, his builds open for his owner only, and his owner's page leaves him out for everyone else. Set
+ * by hand in the database only. No upload writes it (`flagged` is worked out anew at each), so it holds until it is
+ * taken off by hand; his bests in the realm then reach the boards at the next upload.
+ *
  * `retired_at` (decision 226): the hero is gone from the phone (deleted, or moved), so its player page leaves it out;
  * its builds and board records stay. `POST /api/heroes/active` sets and clears it.
  *
@@ -65,6 +70,8 @@ export const hero = pgTable(
     /** Decision 227: the rules checker found the hero implausible: kept for review, never on the boards. */
     flagged: boolean('flagged').notNull().default(false),
     flagNote: text('flag_note'),
+    /** Off every public page, by hand in the database only: no route and no upload writes it. */
+    unranked: boolean('unranked').notNull().default(false),
     retiredAt: timestamp('retired_at', { withTimezone: true }),
     /** Decision 229: the phone holding an offline hero; null for an online hero and a hero no phone has claimed. */
     deviceId: text('device_id'),

@@ -112,6 +112,15 @@ export class HeroesController {
   }
 }
 
+/** Who asks on a public route: the session's player, or nobody. */
+const callerOf = async (
+  auth: Auth,
+  req: Request,
+): Promise<string | undefined> =>
+  req.headers.has('authorization') || req.headers.has('cookie')
+    ? (await auth.api.getSession({ headers: req.headers }))?.user.id
+    : undefined;
+
 /**
  * Decision 226: a player page, all of a player's heroes with their builds and records. Public; a hidden profile's
  * page is 404 `PLAYER_NOT_FOUND` to anyone but a friend and the player, so the read still knows the caller when there
@@ -127,22 +136,24 @@ export class PlayersController {
 
   @Get('/:userId', player)
   async page({ req, params }: Input<typeof player>): Promise<PlayerPage> {
-    const caller =
-      req.headers.has('authorization') || req.headers.has('cookie')
-        ? (await this.auth.api.getSession({ headers: req.headers }))?.user.id
-        : undefined;
-    return this.pages.page(params.userId, caller);
+    return this.pages.page(params.userId, await callerOf(this.auth, req));
   }
 }
 
-/** A build card by id: what a board row opens, on the game's BOARDS and on the website. Public. */
+/**
+ * A build card by id: what a board row opens, on the game's BOARDS and on the website. Public, but an `unranked` hero's
+ * is 404 `BUILD_NOT_FOUND` to anyone but his player, so the read knows the caller when there is one.
+ */
 @Public()
 @Controller('builds')
 export class BuildsController {
-  constructor(private readonly builds: Builds) {}
+  constructor(
+    private readonly builds: Builds,
+    private readonly auth: Auth,
+  ) {}
 
   @Get('/:id', byId)
-  card({ params }: Input<typeof byId>): Promise<BuildCard> {
-    return this.builds.card(params.id);
+  async card({ req, params }: Input<typeof byId>): Promise<BuildCard> {
+    return this.builds.card(params.id, await callerOf(this.auth, req));
   }
 }

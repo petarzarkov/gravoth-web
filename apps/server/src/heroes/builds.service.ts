@@ -195,8 +195,8 @@ export class Builds {
     return { build: raced, created: false };
   }
 
-  /** The build card for `GET /api/builds/:id`. */
-  async card(id: string): Promise<BuildCard> {
+  /** The build card for `GET /api/builds/:id`. An `unranked` hero's opens for his owner only. */
+  async card(id: string, caller?: string): Promise<BuildCard> {
     const [row] = await this.db
       .select({
         build: heroBuild,
@@ -220,7 +220,7 @@ export class Builds {
       .leftJoin(profile, eq(profile.userId, hero.userId))
       .where(eq(heroBuild.id, id))
       .limit(1);
-    if (row === undefined)
+    if (row === undefined || (row.hero.unranked && row.hero.userId !== caller))
       throw new HttpError(HttpStatusCode.NOT_FOUND, 'BUILD_NOT_FOUND');
     const visible = row.profile?.publicProfile === true;
     return {

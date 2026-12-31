@@ -92,6 +92,13 @@
       "when": 1797759145248,
       "tag": "0012_supporter_entitlements",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798699201660,
+      "tag": "0013_hero_unranked",
+      "breakpoints": true
     }
   ]
 }
