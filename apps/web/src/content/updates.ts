@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.18.1',
+  version: '0.18.2',
   points: [
-    'Heroes and monsters run straight, with their knees over their feet, and a shield stays upright on the arm.',
-    'Packs are more dangerous from level 6: they run in, strike sooner and shake off a stun.',
-    'Hounds, wolves, rats, crabs and other beasts face the way they run, and their skin no longer tears.',
-    "Lucan and the Keeper last longer. In Lucan's hall people of ice turn after him, and his water moves.",
-    'Walls and floors have their full relief again in the towns, the crypts and the dens.',
-    'Two champions of one pack can no longer keep each other immortal.',
+    "Danger marks are quieter and the same on every floor, and life bars have the rank's colour.",
+    'Champions come in two kinds: blue groups who fight together, and yellow leaders with their pack.',
+    'The forge is new: your item on the anvil, and every job shows its price and its risk before you pay.',
+    'Rares carry up to six lines, and jewels go into Jewel Sockets.',
+    'Kriso the Gravelord fights with moves of his own.',
+    'New ground in four places of Act 1, lighter towns, and new effects for the most used skills.',
   ],
 } as const;
 
