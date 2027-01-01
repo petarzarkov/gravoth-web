@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.18.2',
+  version: '0.18.3',
   points: [
-    "Danger marks are quieter and the same on every floor, and life bars have the rank's colour.",
-    'Champions come in two kinds: blue groups who fight together, and yellow leaders with their pack.',
-    'The forge is new: your item on the anvil, and every job shows its price and its risk before you pay.',
-    'Rares carry up to six lines, and jewels go into Jewel Sockets.',
-    'Kriso the Gravelord fights with moves of his own.',
-    'New ground in four places of Act 1, lighter towns, and new effects for the most used skills.',
+    'More than fifty monsters and bosses wear bodies by real artists, shown whole.',
+    'Castellan Voss fights with moves of his own: a long charge, a thrown shield and three cuts.',
+    "The First King, the Oracle's Keeper, the First Cantor and Kriso the Gravelord look new.",
+    'Monsters are harder from level 1: packs run in and strike sooner, and no single blow is held back.',
+    'Only skills that say so push a monster, and bosses stand their ground.',
+    "New cliffs on the Kings' Stair, and feet that stand on stairs as you see them.",
   ],
 } as const;
 
