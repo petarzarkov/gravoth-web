@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.18.3',
+  version: '0.18.4',
   points: [
-    'More than fifty monsters and bosses wear bodies by real artists, shown whole.',
-    'Castellan Voss fights with moves of his own: a long charge, a thrown shield and three cuts.',
-    "The First King, the Oracle's Keeper, the First Cantor and Kriso the Gravelord look new.",
-    'Monsters are harder from level 1: packs run in and strike sooner, and no single blow is held back.',
-    'Only skills that say so push a monster, and bosses stand their ground.',
-    "New cliffs on the Kings' Stair, and feet that stand on stairs as you see them.",
+    'New heroes find their feet sooner: every start says how it plays, and an early find fits your weakest spot.',
+    'The stone soldiers of Act 4 are statues in helmet and cape, and the Bone Champion has a body of his own.',
+    'The bosses of the summit, Ser Lucan and Vaelgrim stand in their own colours.',
+    'A curse no longer paints your hero: the outline shows which one it is.',
+    'The character page explains everything that protects you.',
+    'Blue groups on maps ask more of you, and leapers can be seen and heard coming.',
   ],
 } as const;
 
