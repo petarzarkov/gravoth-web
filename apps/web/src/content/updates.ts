@@ -14,14 +14,14 @@ export const UPDATES: readonly Update[] = list;
 
 /** The newest release in points, for the home page: the same facts as its text, one a line. */
 export const NEWEST = {
-  version: '0.18.4',
+  version: '0.18.5',
   points: [
-    'New heroes find their feet sooner: every start says how it plays, and an early find fits your weakest spot.',
-    'The stone soldiers of Act 4 are statues in helmet and cape, and the Bone Champion has a body of his own.',
-    'The bosses of the summit, Ser Lucan and Vaelgrim stand in their own colours.',
-    'A curse no longer paints your hero: the outline shows which one it is.',
-    'The character page explains everything that protects you.',
-    'Blue groups on maps ask more of you, and leapers can be seen and heard coming.',
+    'The game saves by itself on long hunts, and quest rewards are paid before the film.',
+    'Selling and salvaging ask first when a piece is locked, holds gems or is better than yours.',
+    'The green arrow no longer sends archers to a maul that stops their skills.',
+    'A phone call opens the menu instead of leaving you in the fight.',
+    'The Drowned Choir can be beaten again.',
+    'Low graphics show the first wild places in their right colours.',
   ],
 } as const;
 
