@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.18.6",
+    "date": "2027-01-02",
+    "name": "Broken Ground",
+    "text": "Enemy warnings have no red outline any more: the ground itself darkens and breaks where a blow will land, and shows if it is fire, frost, bile or stone. You see when a monster bleeds, is poisoned, frostbitten or shocked. Twelve skills look like steel, bronze and lightning. Bosses' waves are dust, ice, bone and coal. Level, quest, chest and loot have new effects without the glare. In Ashfall the smoke is grey again, and no post hides your hero."
+  },
+  {
     "version": "0.18.5",
     "date": "2027-01-02",
     "name": "Safekeeping",
